@@ -1173,6 +1173,24 @@ button {
     color:var(--label-2);margin:0 auto 18px;max-width:30em}
   .jempty .btn-share{max-width:280px;margin:0 auto}
 
+  /* ---- park passport: one stamp per park, grey until visited ---------- */
+  .passport-sum{margin:0 0 8px;color:var(--label-2);font-size:var(--fs-footnote);line-height:var(--lh-footnote);letter-spacing:var(--ls-footnote)}
+  .stampgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:var(--stack) 8px;margin-top:8px}
+  .stamp{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:var(--ctl);padding:4px 2px;
+    background:none;border:0;cursor:pointer;color:var(--label-2);font:inherit;-webkit-tap-highlight-color:transparent}
+  .stamp:active{opacity:.6}
+  .stamp-seal{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;
+    background:var(--fill);color:var(--label-3);border:2px dashed var(--sep);
+    font-size:var(--fs-title3);line-height:1;font-weight:800;letter-spacing:.04em;transition:transform .2s}
+  .stamp-name{font-size:var(--fs-caption1);line-height:var(--lh-caption1);text-align:center;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .stamp.on{color:var(--label)}
+  .stamp.on .stamp-seal{background:var(--tint);color:var(--on-tint);border:2px solid var(--tint);
+    box-shadow:inset 0 0 0 3px var(--tint),inset 0 0 0 5px var(--on-tint);transform:rotate(-8deg)}
+  .stamp.stamp-in .stamp-seal{animation:stampIn .32s cubic-bezier(.3,1.4,.5,1)}
+  @keyframes stampIn{0%{transform:scale(1.35) rotate(0)}100%{transform:scale(1) rotate(-8deg)}}
+  @media (prefers-reduced-motion: reduce){ .stamp-seal{transition:none} .stamp.stamp-in .stamp-seal{animation:none} }
+
   /* ---- saved photos grid ---------------------------------------------- */
   .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
   .pcell{position:relative;aspect-ratio:1;border-radius:var(--r-xs);overflow:hidden;background:var(--fill);
