@@ -51,7 +51,7 @@ function sitesOf(pid,cg){
 /* ================= state ================= */
 let state={site:{},campground:{},trail:{}};
 const KEY='ontario-scout-v2';
-var APP_VERSION='1.0';
+var APP_VERSION='1.1';
 /* true inside the iPhone app: Bridge.swift sets window.Capacitor before this file runs */
 var IN_APP=!!window.Capacitor;
 
@@ -100,6 +100,9 @@ var FR={
   'EV charging':'Recharge pour véhicules électriques',
   /* tabs and screens */
   'Guide':'Guide','Journal':'Journal','More':'Plus','Profile':'Profil','Photos':'Photos',
+  'Passport':'Passeport','Park passport':'Passeport des parcs','parks stamped':'parcs estampillés',
+  'Tap a park to stamp it. Parks you rate, note or photograph are stamped for you.':'Touchez un parc pour l’estampiller. Les parcs que vous évaluez, annotez ou photographiez sont estampillés pour vous.',
+  'Stamped by your journal':'Estampillé par votre journal','Stamped':'Estampillé','Not yet visited':'Pas encore visité',
   'Parks':'Parcs','Shared with you':'Partagé avec vous',
   /* search */
   'Search':'Recherche','Search parks and sites':'Chercher parcs et emplacements',
@@ -776,7 +779,7 @@ document.getElementById('backBtn').addEventListener('click',function(){
       try{ localStorage.removeItem(KEY); }catch(e){}
       /* "erase everything" must take the favourites and the display name too,
          or the Parks screen still shows a populated Favourites section after */
-      ['oncamp-favs','outdoors-profile','site-journal-theme','site-journal-theme-vars','site-journal-unlocks','site-journal-sort','site-journal-group','site-journal-origin','site-journal-jfilter'].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+      ['oncamp-favs','onsite-passport','outdoors-profile','site-journal-theme','site-journal-theme-vars','site-journal-unlocks','site-journal-sort','site-journal-group','site-journal-origin','site-journal-jfilter'].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
       try{ indexedDB.deleteDatabase('scout-photos'); }catch(e){}
       /* land back at the very top, exactly like a fresh open */
       try{ history.scrollRestoration='manual'; }catch(e){}
@@ -794,7 +797,7 @@ document.getElementById('backBtn').addEventListener('click',function(){
     window.parkResetSync(); }
 })();
 (function(){ /* backup: the whole journal travels as one JSON file, ratings, notes, photos, themes and all */
-  var BK_KEYS=['ontario-scout-v2','oncamp-favs','outdoors-profile','site-journal-theme','site-journal-theme-vars','site-journal-unlocks','site-journal-sort','site-journal-group','site-journal-origin'];
+  var BK_KEYS=['ontario-scout-v2','oncamp-favs','onsite-passport','outdoors-profile','site-journal-theme','site-journal-theme-vars','site-journal-unlocks','site-journal-sort','site-journal-group','site-journal-origin'];
   var eb=document.getElementById('exportBtn'), ib=document.getElementById('importBtn'), fi=document.getElementById('importInput');
   if(!eb||!ib||!fi) return;
   /* the Account view carries a second pair of rows wired to the same actions */
@@ -1418,7 +1421,7 @@ function campCard(it){
 }
 /* ---- receive a shared review (#/shared/<data>) ---- */
 function showShared(item){
-  ['view-parks','view-park','view-favs','view-journal','view-more','view-photos','view-about','view-search'].forEach(function(id){ var el=document.getElementById(id); if(el) el.hidden=true; });
+  ['view-parks','view-park','view-favs','view-journal','view-more','view-photos','view-passport','view-about','view-search'].forEach(function(id){ var el=document.getElementById(id); if(el) el.hidden=true; });
   var sec=document.getElementById('view-shared'); if(!sec) return;
   sec.hidden=false;
   var tb=document.getElementById('tabbar');
@@ -1687,6 +1690,48 @@ function fillAboutStats(){
     '<a class="ios-row ios-row--plain" href="https://katsuma.ca/" target="_blank" rel="noopener">'+
     '<span class="ios-row-body"><span class="ios-row-title">katsuma.ca</span></span>'+CHEV_RIGHT+'</a>';
 }
+/* ---- park passport (More, Passport) ----
+   One stamp per park, the way the paper Ontario Parks passport works:
+   greyed out until visited, in colour once you have been. A park is stamped
+   by the Journal (visitedParkIds) or by a tap; the nine Algonquin
+   campgrounds share one Algonquin stamp. Taps are kept in 'onsite-passport'
+   as a list of stamp ids, and travel with backups. */
+var PASSPORT_KEY='onsite-passport';
+function passportLoad(){ try{ var a=JSON.parse(localStorage.getItem(PASSPORT_KEY)||'[]'); return Array.isArray(a)?a.map(String):[]; }catch(e){ return []; } }
+function passportSave(a){ try{ localStorage.setItem(PASSPORT_KEY,JSON.stringify(a)); }catch(e){} }
+function stampIdOf(pid){ return /^algonquin/.test(pid)?'algonquin':pid; }
+function passportStamps(){ var seen={}, out=[];
+  PARKS.forEach(function(p){ var id=stampIdOf(p.id); if(seen[id]) return; seen[id]=1;
+    out.push({id:id,name:id==='algonquin'?'Algonquin':p.name}); });
+  return out.sort(function(a,b){ return a.name.localeCompare(b.name); }); }
+function passportState(){ var auto={}, hand={};
+  visitedParkIds().forEach(function(pid){ auto[stampIdOf(pid)]=1; });
+  passportLoad().forEach(function(id){ hand[id]=1; });
+  return {auto:auto,hand:hand}; }
+function passportTally(){ var st=passportState(), list=passportStamps();
+  var n=list.filter(function(s){ return st.auto[s.id]||st.hand[s.id]; }).length;
+  return {n:n,total:list.length}; }
+function renderPassportCount(){ var el=document.getElementById('passportCountValue'); if(!el) return;
+  var t=passportTally(); el.textContent=t.n+'/'+t.total; }
+function stampInitials(name){ var w=name.replace(/[^A-Za-z\u00C0-\u017F' ]/g,' ').split(/\s+/).filter(function(x){ return x&&!/^(of|the|and|de|la|le|du|des)$/i.test(x); });
+  return (w.length>1?w[0][0]+w[1][0]:(w[0]||'?').slice(0,2)).toUpperCase(); }
+function renderPassport(){ var box=document.getElementById('passportGrid'), sum=document.getElementById('passportSum'); if(!box) return;
+  var st=passportState(), list=passportStamps(), n=0;
+  box.innerHTML=list.map(function(s){ var on=!!(st.auto[s.id]||st.hand[s.id]); if(on) n++;
+    var label=s.name+', '+(st.auto[s.id]?TL('Stamped by your journal'):on?TL('Stamped'):TL('Not yet visited'));
+    return '<button type="button" class="stamp'+(on?' on':'')+'" data-stamp="'+esc(s.id)+'" aria-pressed="'+on+'" aria-label="'+esc(label)+'">'
+      +'<span class="stamp-seal" aria-hidden="true">'+esc(stampInitials(s.name))+'</span>'
+      +'<span class="stamp-name">'+esc(s.name)+'</span></button>'; }).join('');
+  if(sum) sum.textContent=n+'/'+list.length+' '+TL('parks stamped'); }
+(function(){ var box=document.getElementById('passportGrid'); if(!box) return;
+  box.addEventListener('click',function(ev){ var b=ev.target.closest('[data-stamp]'); if(!b) return;
+    var id=b.getAttribute('data-stamp'), st=passportState();
+    if(st.auto[id]){ haptic('select'); showThemeToast('Stamped by your journal'); return; }
+    var a=passportLoad(), i=a.indexOf(id);
+    if(i>=0) a.splice(i,1); else a.push(id);
+    passportSave(a); haptic(i>=0?'select':'medium'); renderPassport();
+    var nb=box.querySelector('[data-stamp="'+id+'"]'); if(nb&&i<0&&!reduceMotion()) nb.classList.add('stamp-in'); }); })();
+
 /* ---- saved photos (More, Your data, Photos) ---- */
 /* 'outdoors-profile' once held a display name for an avatar the app no
    longer has. The key is left alone (backups still carry it); nothing reads it. */
@@ -1733,6 +1778,10 @@ async function renderPhotosScreen(){
   if(pb) pb.addEventListener('click',function(){ buzz(6); showTab('photos'); });
   var bk=document.getElementById('photosBack');
   if(bk) bk.addEventListener('click',function(){ buzz(6); showTab('more'); });
+  var ppb=document.getElementById('passportRowBtn');
+  if(ppb) ppb.addEventListener('click',function(){ buzz(6); showTab('passport'); });
+  var ppk=document.getElementById('passportBack');
+  if(ppk) ppk.addEventListener('click',function(){ buzz(6); showTab('more'); });
   var ab=document.getElementById('aboutRowBtn');
   if(ab) ab.addEventListener('click',function(){ buzz(6); showTab('about'); });
   var abk=document.getElementById('aboutBack');
@@ -1918,8 +1967,8 @@ function renderJournal(){ var box=document.getElementById('journalBody'); if(!bo
 
 /* ---- shared footer tab bar ---- */
 var LAST_TAB_BEFORE_SEARCH='guide';
-var TAB_SECTIONS={guide:'view-parks',favs:'view-favs',journal:'view-journal',more:'view-more',photos:'view-photos',about:'view-about',search:'view-search'};
-var ALL_VIEWS=['view-parks','view-park','view-favs','view-journal','view-more','view-shared','view-photos','view-about','view-search'];
+var TAB_SECTIONS={guide:'view-parks',favs:'view-favs',journal:'view-journal',more:'view-more',photos:'view-photos',passport:'view-passport',about:'view-about',search:'view-search'};
+var ALL_VIEWS=['view-parks','view-park','view-favs','view-journal','view-more','view-shared','view-photos','view-passport','view-about','view-search'];
 var learnRendered=false;
 function setHeaderHidden(h){ var el=document.getElementById('iosHeader'); if(el) el.hidden=!!h; }
 /* blended headers: transparent at rest, frosted only once content actually runs
@@ -1954,8 +2003,8 @@ function showTab(tab){
     target.hidden=false;
     /* More's own screens push in from the right and back out to it, as in Settings */
     if(!reduceMotion()){
-      if((tab==='photos'||tab==='about')&&fromTab==='more'){ void target.offsetWidth; target.classList.add('view-anim','push'); }
-      else if(tab==='more'&&(fromTab==='photos'||fromTab==='about')){ void target.offsetWidth; target.classList.add('view-anim','pop'); } }
+      if((tab==='photos'||tab==='passport'||tab==='about')&&fromTab==='more'){ void target.offsetWidth; target.classList.add('view-anim','push'); }
+      else if(tab==='more'&&(fromTab==='photos'||fromTab==='passport'||fromTab==='about')){ void target.offsetWidth; target.classList.add('view-anim','pop'); } }
   }
   setHeaderHidden(false);
   setTabActive(tab);
@@ -1965,10 +2014,11 @@ function showTab(tab){
   requestAnimationFrame(function(){ try{ window.scrollTo(0,0); }catch(e){} });
   if(tab==='guide'){ renderParks(); }
   if(tab==='favs'){ renderFavs(); }
-  if(tab==='more'){ if(typeof renderAppearancePanel==='function') renderAppearancePanel(); renderPhotoCount();
+  if(tab==='more'){ if(typeof renderAppearancePanel==='function') renderAppearancePanel(); renderPhotoCount(); renderPassportCount();
     if(!learnRendered){ renderLearn(); learnRendered=true; } }
   if(tab==='journal'){ renderJournal(); }
   if(tab==='photos'){ renderPhotosScreen(); }
+  if(tab==='passport'){ renderPassport(); }
   if(tab==='about'){ fillAboutStats(); }
 }
 function openSettings(){ showTab('more'); }
