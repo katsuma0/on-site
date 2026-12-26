@@ -113,7 +113,7 @@ if(window.__onNativeTabs) document.documentElement.classList.add('native-tabs');
       <button class="gclear" id="gclear" aria-label="Clear search" data-i18n-aria="Clear search">✕</button>
     </div>
     <div id="gresults" class="gresults" hidden></div>
-    <p class="search-hint" id="searchHint" data-i18n="Every park, campground, site and trail in the guide.">Every park, campground, site and trail in the guide.</p>
+    <p class="search-hint" id="searchHint" data-i18n="Every park, campground, site and trail in the guide, plus your own notes and tags.">Every park, campground, site and trail in the guide, plus your own notes and tags.</p>
   </div>
 </section>
 
@@ -124,6 +124,10 @@ if(window.__onNativeTabs) document.documentElement.classList.add('native-tabs');
 
 <section id="view-journal" class="tabscreen" hidden>
   <h1 class="screen-title" data-i18n="Journal">Journal</h1>
+  <div class="wrap"><div class="segmented" id="journalSeg" role="group" aria-label="Journal" data-i18n-aria="Journal">
+    <button class="seg-opt on" type="button" data-jview="ratings" aria-pressed="true" data-i18n="Ratings">Ratings</button>
+    <button class="seg-opt" type="button" data-jview="trips" aria-pressed="false" data-i18n="Trips">Trips</button>
+  </div></div>
   <div class="wrap" id="journalBody"></div>
   <p id="jfLive" class="sr-only" role="status" aria-live="polite"></p>
 </section>
@@ -158,6 +162,16 @@ if(window.__onNativeTabs) document.documentElement.classList.add('native-tabs');
   <div class="wrap"><div class="pgrid" id="photosGrid"></div></div>
 </section>
 
+<section id="view-friends" class="tabscreen" hidden>
+  <div class="wrap">
+    <button class="acct-back" id="friendsBack" type="button"><svg aria-hidden="true"><use href="assets/icons.svg#chevron-left"/></svg><span data-i18n="More">More</span></button>
+  </div>
+  <h1 class="screen-title" data-i18n="Friends">Friends</h1>
+  <p class="screen-sub" data-i18n="Swap ratings with the people you camp with.">Swap ratings with the people you camp with.</p>
+  <div class="wrap" id="friendsBody"></div>
+  <input type="file" id="friendInput" accept=".json,application/json" hidden>
+</section>
+
 <div class="backdrop" id="backdrop"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Rate" data-i18n-aria="Rate">
   <div class="grabber"></div>
@@ -178,6 +192,8 @@ if(window.__onNativeTabs) document.documentElement.classList.add('native-tabs');
     <button class="want-btn" id="wantBtn" aria-pressed="false"><span class="wstar" aria-hidden="true">★</span> Wishlist</button>
     <button class="want-btn" id="trailerBtn" type="button" aria-pressed="false">Trailer site</button>
   </div>
+  <div class="tagstrip" id="tagStrip" role="group" aria-label="Tags" data-i18n-aria="Tags"></div>
+  <div class="facts" id="siteFacts" hidden></div>
   <button class="extra-toggle" id="extraToggle" type="button" aria-expanded="false" aria-controls="noteBlock" hidden><span data-i18n="Add a note or photo">Add a note or photo</span></button>
   <div id="noteBlock" tabindex="-1">
   <label class="fld" for="d-notes" id="notesLabel" data-i18n="Notes">Notes</label>
@@ -211,9 +227,20 @@ if(window.__onNativeTabs) document.documentElement.classList.add('native-tabs');
   <div class="kind" style="margin-bottom:12px" id="legalTitle">Legal</div>
   <div class="legalbody" id="legalBody"></div>
 </div>
+<div class="sheet" id="planSheet" role="dialog" aria-modal="true" aria-labelledby="planTitle" data-focus-self>
+  <div class="grabber"></div>
+  <div class="plan-head">
+    <button class="acct-back" id="planBack" type="button" hidden><svg aria-hidden="true"><use href="assets/icons.svg#chevron-left"/></svg><span data-i18n="Back">Back</span></button>
+    <div class="plan-names"><div class="kind" id="planKind"></div><h2 class="d-title" id="planTitle"></h2></div>
+    <button class="jf-clear" id="planAct" type="button" hidden></button>
+  </div>
+  <div id="planBody"></div>
+  <div class="sheet-foot" id="planFoot"></div>
+</div>
 <div class="sheet" id="versionsSheet" role="dialog" aria-modal="true" aria-label="Versions" data-i18n-aria="Versions" data-focus-self>
   <div class="grabber"></div>
   <div class="kind" style="margin-bottom:12px">Versions</div>
+  <div class="verline"><span class="vv">v1.1</span>Trips with booking reminders and a packing list, site tags, a park filter, friends’ ratings, search in your notes, parks near you, and a Home Screen widget</div>
   <div class="verline"><span class="vv">v1.0</span>The first App Store release: a native Liquid Glass tab bar, Apple Maps with every park, and the look of iOS itself</div>
   <div class="verline"><span class="vv">v0.239</span>The new ON site icon</div>
   <div class="verline"><span class="vv">v0.238</span>A Journal park’s “sites rated” line wraps in French instead of trailing off</div>
@@ -306,6 +333,12 @@ if(window.__onNativeTabs) document.documentElement.classList.add('native-tabs');
       <span class="ios-tile ios-tile--orange"><svg aria-hidden="true"><use href="assets/icons.svg#image"/></svg></span>
       <span class="ios-row-body"><span class="ios-row-title" data-i18n="Photos">Photos</span></span>
       <span class="ios-row-value tnum" id="photoCountValue"></span>
+      <span class="ios-chevron"><svg aria-hidden="true"><use href="assets/icons.svg#chevron-right"/></svg></span>
+    </button>
+    <button class="ios-row" id="friendsRowBtn" type="button">
+      <span class="ios-tile ios-tile--orange"><svg aria-hidden="true"><use href="assets/icons.svg#users"/></svg></span>
+      <span class="ios-row-body"><span class="ios-row-title" data-i18n="Friends’ ratings">Friends’ ratings</span></span>
+      <span class="ios-row-value tnum" id="friendCountValue"></span>
       <span class="ios-chevron"><svg aria-hidden="true"><use href="assets/icons.svg#chevron-right"/></svg></span>
     </button>
     <div class="ios-row">

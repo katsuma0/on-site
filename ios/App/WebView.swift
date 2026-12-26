@@ -16,7 +16,9 @@
      - iPhone search: the page sends its parks to ParkIndexer, and WebRouter
        opens the one picked in search.
      - the native tab bar: the page reports its tab and its sheets
-       ("chrome"), and ShellState draws the bar to match. */
+       ("chrome"), and ShellState draws the bar to match.
+     - booking reminders and the widget: the page sends its lists to
+       BookingReminders and WidgetFeed. */
 
 import SwiftUI
 import WebKit
@@ -91,6 +93,25 @@ final class WebRouter {
         run("typeof window.onsiteSearch === 'function' && (window.onsiteSearch(\(Self.literal(query))), true)")
     }
 
+    /// A tapped booking reminder, or the widget's trip.
+    func openTrip(_ id: String) {
+        run("typeof window.onsiteOpenTrip === 'function' && window.onsiteOpenTrip(\(Self.literal(id)))")
+    }
+
+    func open(widgetLink url: URL) {
+        guard url.scheme == "onsite",
+              let id = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first(where: { $0.name == "id" })?.value else { return }
+        switch url.host {
+        case "trip":
+            openTrip(id)
+        case "site":
+            run("typeof window.onsiteOpenEntry === 'function' && window.onsiteOpenEntry(\(Self.literal(id)))")
+        default:
+            break
+        }
+    }
+
     func pageDidLoad() {
         guard let script = pendingScript else { return }
         pendingScript = nil
@@ -118,7 +139,7 @@ final class WebRouter {
 
 final class WebCoordinator: NSObject, WKNavigationDelegate, WKUIDelegate,
                             WKScriptMessageHandler, WKDownloadDelegate {
-    static let messageNames = ["share", "haptic", "spotlight", "appearance", "chrome"]
+    static let messageNames = ["share", "haptic", "spotlight", "appearance", "chrome", "reminders", "widget"]
     static let startURL = URL(string: "app://localhost/index.html")!
 
     weak var webView: WKWebView?
@@ -293,6 +314,10 @@ final class WebCoordinator: NSObject, WKNavigationDelegate, WKUIDelegate,
         case "chrome":
             // the page's tab and whether a sheet covers it, for the tab bar
             if let body = message.body as? [String: Any] { ShellState.shared.apply(chrome: body) }
+        case "reminders":
+            BookingReminders.shared.update(from: message.body)
+        case "widget":
+            WidgetFeed.update(from: message.body)
         default:
             break
         }

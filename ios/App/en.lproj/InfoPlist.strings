@@ -2,3 +2,4 @@
 "NSCameraUsageDescription" = "Add photos of a campsite to your journal.";
 "NSPhotoLibraryUsageDescription" = "Pick campsite photos from your library for your journal.";
 "NSPhotoLibraryAddUsageDescription" = "Save campsite photos to your photo library when you choose to.";
+"NSLocationWhenInUseUsageDescription" = "Find the provincial parks closest to you. Your location stays on this device.";

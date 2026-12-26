@@ -6,13 +6,19 @@
    iOS 26, with Apple Maps on its Map tab (TabShell, ShellState,
    ParkMapView).
    iPhone search hands the app a park (or a query, with Search in App) as a
-   user activity; WebRouter passes it to the page once the page is ready. */
+   user activity; WebRouter passes it to the page once the page is ready. A
+   tapped booking reminder (Reminders.swift) and a tapped widget (Widget/)
+   arrive the same way. */
 
 import SwiftUI
 import CoreSpotlight
 
 @main
 struct OnApp: App {
+    init() {
+        BookingReminders.shared.activate()
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -28,6 +34,8 @@ struct OnApp: App {
                         WebRouter.shared.search(query)
                     }
                 }
+                // the Home Screen widget; no other app can send this link
+                .onOpenURL { url in WebRouter.shared.open(widgetLink: url) }
         }
     }
 }

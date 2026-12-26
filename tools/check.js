@@ -133,6 +133,10 @@ try {
   var mvs = (pbx.match(/MARKETING_VERSION = [^;]+;/g) || []).map(function (m) { return m.replace(/MARKETING_VERSION = |;/g, ''); });
   if (mvs.length && mvs.every(function (v) { return v === appV; })) ok('MARKETING_VERSION ' + mvs.join(', ') + ' matches APP_VERSION ' + appV);
   else bad('MARKETING_VERSION', mvs.join(', ') + ' vs APP_VERSION ' + appV);
+  /* the App Store rejects an app whose widget carries another build number */
+  var builds = (pbx.match(/CURRENT_PROJECT_VERSION = [^;]+;/g) || []).map(function (b) { return b.replace(/CURRENT_PROJECT_VERSION = |;/g, ''); });
+  if (builds.length && builds.every(function (b) { return b === builds[0]; })) ok('the app and its widget share build ' + builds[0]);
+  else bad('CURRENT_PROJECT_VERSION differs between targets', builds.join(', '));
   var loop = pbx.match(/for item in ([^;]+?); do/);
   if (!loop) bad('Bundle Web App', 'copy list not found');
   else {
@@ -141,10 +145,10 @@ try {
   }
   var refs = [], re = /isa = PBXFileReference;[^}]*?path = ("?)([^";]+)\1; sourceTree = "<group>"/g, m;
   while ((m = re.exec(pbx))) refs.push(m[2]);
-  var gone = refs.filter(function (r) { return !fs.existsSync(rel('ios/App/' + r)); });
+  var gone = refs.filter(function (r) { return !fs.existsSync(rel('ios/App/' + r)) && !fs.existsSync(rel('ios/Widget/' + r)); });
   if (gone.length) bad('project references missing files', gone.join(', ')); else ok('all ' + refs.length + ' files the project references exist');
   var strings = fs.readFileSync(rel('ios/App/en.lproj/InfoPlist.strings'), 'utf8'), drift = [];
-  ['NSCameraUsageDescription', 'NSPhotoLibraryUsageDescription', 'NSPhotoLibraryAddUsageDescription'].forEach(function (k) {
+  ['NSCameraUsageDescription', 'NSPhotoLibraryUsageDescription', 'NSPhotoLibraryAddUsageDescription', 'NSLocationWhenInUseUsageDescription'].forEach(function (k) {
     var inProj = (pbx.match(new RegExp('INFOPLIST_KEY_' + k + ' = "([^"]+)";')) || [])[1];
     var inStr = (strings.match(new RegExp('"' + k + '" = "([^"]+)";')) || [])[1];
     if (!inProj || inProj !== inStr) drift.push(k);

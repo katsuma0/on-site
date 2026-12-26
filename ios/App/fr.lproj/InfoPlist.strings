@@ -2,3 +2,4 @@
 "NSCameraUsageDescription" = "Ajoutez des photos d’un emplacement à votre journal.";
 "NSPhotoLibraryUsageDescription" = "Choisissez des photos d’emplacements dans votre photothèque pour votre journal.";
 "NSPhotoLibraryAddUsageDescription" = "Enregistrez des photos d’emplacements dans votre photothèque quand vous le choisissez.";
+"NSLocationWhenInUseUsageDescription" = "Trouvez les parcs provinciaux les plus proches de vous. Votre position reste sur cet appareil.";

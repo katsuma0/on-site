@@ -1,7 +1,7 @@
 # Submitting ON site to the App Store
 
 Everything App Store Connect will ask for, with the answer already worked
-out and checked against the app as it is in this repo (v1.0).
+out and checked against the app as it is in this repo (v1.1).
 
 Checked against the App Review Guidelines last updated 16 October 2026 and the
 Program License Agreement revised 13 October 2026. On the day you submit,
@@ -15,16 +15,22 @@ paste it as it is.
 
 Done in the repo:
 
-- Version 1.0, build 2. `MARKETING_VERSION` matches `APP_VERSION` in
-  `app.js`, and `node tools/check.js` fails if they ever drift.
+- Version 1.1, build 3, the same in the app and its widget.
+  `MARKETING_VERSION` matches `APP_VERSION` in `app.js`, and
+  `node tools/check.js` fails if they ever drift.
+- New in 1.1: trips with a booking reminder and a packing list, site tags, a
+  park filter, a booking shortlist, friends' ratings, search in your notes,
+  Near me on the map, and a Home Screen and Lock Screen widget. The Swift for
+  these was written without a Mac, so build it and go through section 3
+  before you archive.
 - The system tab bar (UITabBarController: Liquid Glass on iOS 26, the
   standard bar on iOS 17 and 18) and a native Map tab: Apple Maps with all 116 visitable provincial
   parks.
 - Privacy, terms and support pages inside the app (More, then Legal),
   written for the app: only the map's images use the network, and
   everything else works in airplane mode.
-- Permission prompts in English and French, including the one for Save to
-  Photos.
+- Permission prompts in English and French: camera, photos, Save to Photos
+  and location.
 - Parks in the Home Screen search (Core Spotlight), with Search in App.
 - One window on iPad, iOS 17 or later, launch screen in the app's own colour
   for light and dark.
@@ -32,7 +38,8 @@ Done in the repo:
 - Nothing hidden apart from the two read-only consoles, disclosed in the
   review notes below.
 
-Left for you, in order: test in Xcode, archive and upload, fill in App Store
+Left for you, in order: set the team on both targets (section 3), update
+https://katsuma.ca/privacy.html (section 5, App Privacy), test in Xcode, archive and upload, fill in App Store
 Connect, take screenshots, submit. The checklist at the end has every step.
 
 ## 1. Before you open Xcode
@@ -60,7 +67,9 @@ Connect, take screenshots, submit. The checklist at the end has every step.
 | --- | --- |
 | Display name | `ON site` |
 | Bundle ID | `ca.katsuma.onsite` (fixed forever after the first upload) |
-| Version / build | `MARKETING_VERSION = 1.0`, `CURRENT_PROJECT_VERSION = 2` |
+| Widget bundle ID | `ca.katsuma.onsite.widget` |
+| App Group | `group.ca.katsuma.onsite`, shared by the app and the widget |
+| Version / build | `MARKETING_VERSION = 1.1`, `CURRENT_PROJECT_VERSION = 3`, on both targets |
 | Minimum iOS | 17.0 |
 | Devices | iPhone and iPad (`TARGETED_DEVICE_FAMILY = 1,2`) |
 | iPhone orientation | Portrait. iPad: all four. |
@@ -83,7 +92,10 @@ screenshots (section 7).
    Swift language version at Swift 5.
 3. Select the ONsite target, open **Signing & Capabilities**, tick
    **Automatically manage signing** and choose your paid team, not
-   "(Personal Team)". Keep the bundle ID above.
+   "(Personal Team)". Keep the bundle ID above. Then do the same for the
+   **ONsiteWidget** target. Both list the App Group
+   `group.ca.katsuma.onsite`: if it is red, press the refresh button under
+   App Groups and Xcode registers it.
 4. Run it on a real iPhone (Developer Mode must be on: Settings, Privacy &
    Security, Developer Mode).
 
@@ -127,6 +139,26 @@ Then go through this list on the iPhone, and on an iPad if you have one:
 - [ ] An official park link, the katsuma.ca links and on-fishing open in
       Safari.
 - [ ] Force-quit and relaunch: everything is still there.
+- [ ] Map, **Near me**: the location prompt reads as in section 6, then the
+      five closest parks appear with straight-line distances. Tap one: the
+      map goes to it. Delete the app, reinstall and tap **Don't Allow**: an
+      alert explains, and the rest of the map still works.
+- [ ] Journal, Trips, **Plan a trip**: pick a park and an arrival date about
+      seven months away. **Opens** shows the day five months before, 7 a.m.
+      Turn on **Remind me**: iOS asks about notifications. To see one arrive,
+      set the arrival so booking opens tomorrow, and leave the phone overnight.
+      Tap the notification: the trip opens.
+- [ ] Say no to notifications: the switch goes back off and says why.
+- [ ] Packing list: tick items, add your own, remove one. Switch to
+      RV/trailer under Appearance: the trailer items appear.
+- [ ] Booking shortlist: share it, and Messages shows plain text.
+- [ ] More, **Friends' ratings**: share your ratings to Files, then add that
+      same file. A dot shows on those sites and your own scores do not
+      change. Remove it again.
+- [ ] Add the small and the medium widget, and the Lock Screen one. With a
+      trip coming up they count the days; without one they show a photo of a
+      site you rated highly. Tap it: the trip or the site opens. **Reset all
+      data** empties it.
 - [ ] iPad: portrait, landscape and a resized window; Export a backup and the
       rating's share button each open the share sheet as a popover pointing
       at the button that was tapped.
@@ -143,8 +175,9 @@ Then go through this list on the iPhone, and on an iPad if you have one:
    it through TestFlight (internal testing needs no review) and run the list
    in section 3 once more on that exact build.
 5. Every later upload needs a higher build number: raise
-   `CURRENT_PROJECT_VERSION` (2, 3, ...). A new app version raises
-   `APP_VERSION` in `app.js` and `MARKETING_VERSION` together.
+   `CURRENT_PROJECT_VERSION` on both targets. A new app version raises
+   `APP_VERSION` in `app.js` and `MARKETING_VERSION` together. App Store
+   Connect refuses an upload whose widget and app numbers differ.
 
 ## 5. App Store Connect
 
@@ -161,9 +194,10 @@ Apps, then the plus button, then New App.
 | SKU | `onsite-ios` |
 | User access | Full access |
 
-Rename the version on the record to **1.0**. If you already added an earlier
-build (0.239) to this version or submitted it, remove it from review first
-(App Review, then the submission, then Remove), then attach the 1.0 build.
+If 1.0 is already on the store, add a new version, **1.1**, and use the
+What's New text below. If it is not, rename the version on the record to
+**1.1** and attach the 1.1 build; if an earlier build is in review, remove it
+first (App Review, then the submission, then Remove).
 
 ### App Information
 
@@ -179,8 +213,10 @@ Age rating questionnaire. Answer **None** or **No** to every question:
 - Parental controls, age assurance: **No**. Neither exists in the app.
 - Unrestricted web access: **No**. There is no in-app browser; links leave
   for Safari.
-- User-generated content, messaging and chat: **No**. Notes and photos stay
-  on the device, and nobody else ever sees them.
+- User-generated content, messaging and chat: **No**. There is no feed and no
+  service. Notes and photos stay on the device unless the person sends a file
+  or a line of text themselves, and a friend's ratings arrive only as a file
+  the person chooses to open.
 - Advertising: **No**.
 - Medical or treatment information: **None**. Health or wellness topics:
   **No**. The Learn notes are outdoor safety (bears, ticks, campfires, cold
@@ -214,9 +250,22 @@ Why that answer is true:
   container and are never transmitted.
 - The Home Screen search index lives on the device. Only the guide's own park
   names and regions go into it, never anything the person wrote.
-- A backup file goes only where the person sends it, through the share sheet.
+- A backup, a ratings file, a shortlist or a calendar file goes only where the
+  person sends it, through the share sheet.
+- Location is read once, only when Near me is tapped, compared with the map's
+  pins on the device, and forgotten. It is never stored or sent. Apple counts
+  data as collected only when it leaves the device, so it is not declared.
+- Booking reminders are local notifications, scheduled on the device. There is
+  no push service.
+- The widget reads a small copy of the next trips and one photo from the App
+  Group on the device.
 - There is no tracking, so no App Tracking Transparency prompt and no
   `NSUserTrackingUsageDescription`.
+
+https://katsuma.ca/privacy.html lives in the `katsuma0.github.io` repo and
+still has the 1.0 text. Before submitting, bring it in line with the in-app
+policy (More, Legal, Privacy policy): location for Near me, notifications for
+booking reminders, the widget's copy, and friends' files.
 
 Skip the **Accessibility Nutrition Labels** for now. They can only be
 published once a version is live. After launch, claim only what a full
@@ -231,12 +280,14 @@ text sizes stop well short of the 200% Apple asks for.
 Walk the campground, rate each site out of five, and next year you will know which one to book.
 ```
 
-**Description** (1,641 of 4,000):
+**Description** (2,148 of 4,000):
 
 ```text
 Choosing a campsite you have never seen is a gamble. Some are lovely, some back onto the road, and a year later you cannot remember which was which. ON site is the notebook for that.
 
-Walk a campground and rate each site out of five. Add a note or a photo, and mark the ones worth booking again. You can rate the campgrounds, the trails and the park itself too.
+Walk a campground and rate each site out of five. Tag it quiet, shady or close to the water, add a note or a photo, and mark the ones worth booking again. You can rate the campgrounds, the trails and the park itself too.
+
+Then plan the next one. Pick a park and a date, and the app shows the morning booking opens, reminds you that day, keeps a shortlist of your best sites for when one is taken, and holds the packing list.
 
 The guide covers Ontario's provincial parks: 124 parks, 372 campgrounds and about 20,000 individual campsites, including backcountry sites at parks like Killarney, French River and The Massasauga, plus 211 trails. Algonquin's interior is not in the app yet.
 
@@ -246,6 +297,11 @@ Your journal is yours. Everything stays on your device. There is no account, no 
 
 Also in the app:
 • A map of every visitable provincial park, with your favourites and the parks you have rated marked
+• The parks closest to you, when you ask
+• A filter for what a park has, from showers to a pet beach
+• A widget that counts down to your next trip
+• Friends' ratings beside your own, swapped as a file, no account needed
+• Search across your own notes and tags
 • Favourites, for the parks you keep going back to
 • A journal of everything you have rated, with filters and sorting for finding the sites worth booking
 • Trailer sites marked as such, counted or set aside to suit how you camp
@@ -268,17 +324,32 @@ provincial,camping,campground,ratings,journal,offline,trails,tent,trailer,notes,
 | --- | --- |
 | Support URL | `https://katsuma.ca/support.html` |
 | Marketing URL | `https://katsuma.ca/projects/on-site/` (optional) |
-| Version | `1.0` |
+| Version | `1.1` |
 | Copyright | `2026 Katsuma Onishi` (no ©; Apple adds it. Use your legal name.) |
-| Build | The 1.0 build you tested through TestFlight |
+| Build | The 1.1 build you tested through TestFlight |
 | Sign-in required | Unticked |
 | Contact | Your name, an email you check, and a phone number as `+1 ...` |
 | Version release | **Manually release this version** |
 
-What's New is not shown for a first version. Leave the standard Apple
-licence agreement (EULA) in place.
+**What's New** (only shown for an update):
 
-**App Review notes** (2,797 of 4,000 bytes):
+```text
+Plan the next trip, not just remember the last one.
+
+• Trips: pick a park and a date, see the morning booking opens, and get a reminder
+• A packing list for tents or trailers
+• A shortlist of your best sites, for when your first pick is taken
+• Tags for a site: quiet, shady, close to the water and more
+• Filter parks by what they have
+• Swap ratings with the friends you camp with
+• Search your own notes
+• Parks near you, on the map
+• A widget that counts down to your next trip
+```
+
+Leave the standard Apple licence agreement (EULA) in place.
+
+**App Review notes** (3,587 of 4,000 bytes):
 
 ```text
 ON site is a private campsite journal for Ontario's provincial parks. You rate each campsite out of five, add notes and photos, and mark the sites worth booking again.
@@ -294,11 +365,14 @@ To test (airplane mode is fine, and is the main use case):
 4. On the Grundy Lake page, tap Favourite. The park now appears in the Favourites tab.
 5. Leave the app, swipe down on the Home Screen and type Killbear. Tap the ON site result: the app opens on Killbear.
 6. More, Your data, Export a backup: the share sheet offers a .json file.
-7. Map tab: tap the Killbear pin, then Open park: the park opens on the Parks tab.
+7. Map tab: tap the Killbear pin, then Open park: the park opens on the Parks tab. Tap Near me for the five closest parks.
+8. Journal tab, Trips, Plan a trip: choose Killbear and an arrival date about seven months away. The sheet shows the day booking opens on the official site. Turn on Remind me, or open the packing list.
+9. Add the ON site widget to the Home Screen: it counts down to that trip.
+10. More, Friends' ratings: exports your own scores as a file, and shows a friend's file beside yours. Files are sent by the user; there is no service, feed or account.
 
 Hidden diagnostics (guideline 2.5.19): typing the single word debugsearch or statsearch in the Parks search field shows a read-only text card. debugsearch lists diagnostics (parks loaded, a search self-test, recent script errors); statsearch lists counts of the user's own ratings. Neither changes data, unlocks anything or contacts a server. There are no other hidden features.
 
-Permissions: the camera and photos are requested only when the user attaches or saves a photo, and declining leaves everything else working. The app never asks for location.
+Permissions: the camera and photos are requested only when the user attaches or saves a photo. Location (when in use) is requested only when the user taps Near me on the Map tab; it is read once, used on the device to list the five closest parks, and never stored or sent. Notifications are requested only when the user turns on Remind me for a trip; they are local, one per trip. Declining any of them leaves everything else working.
 
 Not affiliated with Ontario Parks or the Government of Ontario. The app says so under More and in its terms, and directs booking to the official site.
 ```
@@ -316,8 +390,11 @@ is for.
 | `NSCameraUsageDescription` | Add photos of a campsite to your journal. | Ajoutez des photos d’un emplacement à votre journal. |
 | `NSPhotoLibraryUsageDescription` | Pick campsite photos from your library for your journal. | Choisissez des photos d’emplacements dans votre photothèque pour votre journal. |
 | `NSPhotoLibraryAddUsageDescription` | Save campsite photos to your photo library when you choose to. | Enregistrez des photos d’emplacements dans votre photothèque quand vous le choisissez. |
+| `NSLocationWhenInUseUsageDescription` | Find the provincial parks closest to you. Your location stays on this device. | Trouvez les parcs provinciaux les plus proches de vous. Votre position reste sur cet appareil. |
 
-The app never requests location, contacts, tracking or notifications.
+The app also asks for notifications, with iOS's own wording, and only when
+someone turns on Remind me for a trip. It never requests contacts, calendars
+or tracking.
 
 ## 7. Screenshots
 
@@ -333,8 +410,8 @@ transparency (check with `sips -g hasAlpha file.png`).
 | iPad 13-inch | iPad Pro 13-inch | 2064 × 2752 | Required while iPad is supported |
 
 A good set: the Map tab with its pins, the parks list, a campground's site
-grid with scores, the rating sheet with a note and a photo, the Journal with
-its filters, and a park page.
+grid with scores, the rating sheet with tags, a note and a photo, a trip with
+its booking day, the Journal with its filters, and the widget.
 iPhone Duo screenshots become required in April 2027, for builds made with
 the iOS 27.1 SDK or later.
 
@@ -343,18 +420,22 @@ the iOS 27.1 SDK or later.
 - **4.2, minimum functionality.** The notes above say plainly which parts
   are a WKWebView and which are native (the tab bar and the MapKit map), and
   list what the app does that a website cannot: a full offline guide in the
-  binary, Apple Maps with every park, Home Screen search, camera, Save to
-  Photos, the share sheet, haptics, system language and appearance.
+  binary, Apple Maps with every park and the closest ones, a widget, booking
+  reminders, Home Screen search, camera, Save to Photos, the share sheet,
+  haptics, system language and appearance.
 - **2.5.19 and 2.3.1, hidden features.** The only ones are `debugsearch` and
   `statsearch`, read-only, disclosed in the notes. Nothing else is hidden,
   dormant or switched on remotely. Keep it that way, or add any new one to the
   notes before submitting.
 - **2.5.2, self-contained.** All code ships in the bundle. The app downloads
   no code; the only thing it loads is Apple Maps' own map images.
-- **1.2, user-generated content.** Does not apply: there is no service and no
-  other users. The only things that leave the device are a backup file and a
-  rating shared as plain text, both sent by the person themselves through the
-  share sheet.
+- **1.2, user-generated content.** Does not apply: there is no service, no
+  feed and no strangers. What leaves the device is a file (a backup, or your
+  ratings for a friend) or plain text (a rating, a shortlist), sent by the
+  person themselves through the share sheet. A friend's file is opened by
+  hand, shown beside your own ratings, and can be removed at any time.
+- **4.5.4, notifications.** Booking reminders are local, asked for by the
+  person per trip, and never promotional.
 - **5.1.1, privacy.** The policy is linked in App Store Connect and inside the
   app (More, Legal, Privacy policy). There are no accounts, so 5.1.1(v)
   account deletion does not apply, and More, Your data, Reset all data deletes
@@ -381,7 +462,7 @@ the iOS 27.1 SDK or later.
 
 ## 10. Submit, then release
 
-1. On the version page, check the build is the 1.0 one you tested, the
+1. On the version page, check the build is the 1.1 one you tested, the
    contact details are current and the notes are pasted.
 2. Open https://katsuma.ca/privacy.html, https://katsuma.ca/support.html and
    the marketing page on your phone over cellular, to be sure they load.
@@ -397,7 +478,9 @@ the iOS 27.1 SDK or later.
 - [ ] Digital Services Act: not a trader
 - [ ] Xcode 26 or later installed, Apple Account added
 - [ ] Your current journal exported, ready to import into the app
-- [ ] Signing team chosen; User Script Sandboxing still off
+- [ ] Signing team chosen on both targets, App Group registered; User Script
+      Sandboxing still off
+- [ ] https://katsuma.ca/privacy.html updated for 1.1
 - [ ] Device test list in section 3 passed on iPhone (and iPad)
 - [ ] Archive contains `Web/index.html`; validated and uploaded
 - [ ] TestFlight build passes the same list

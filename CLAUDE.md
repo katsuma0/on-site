@@ -37,8 +37,8 @@ before a big change.
   `export_to_app.py --all` writes `parks-data.json`.
 - `tools/check.js`: the zero-dependency check. Run `node tools/check.js`
   before every commit.
-- `ios/`: the Xcode project (`ONsite.xcodeproj`), the Swift shell in `App/`
-  and the logo in `Logo/`: `ONsite-logo.png` (yellow on green) is the source
+- `ios/`: the Xcode project (`ONsite.xcodeproj`), the Swift shell in `App/`,
+  the widget in `Widget/` (its own target) and the logo in `Logo/`: `ONsite-logo.png` (yellow on green) is the source
   of the app icon and the web icons, `ONsite-logo-transparent.png` is the green
   wordmark on a clear ground.
 - `DESIGN.md`, `FORMAT-SPEC.md`, `SEARCH-SPEC.md`: historical specs from
@@ -48,7 +48,8 @@ before a big change.
 
 1. Bump `APP_VERSION` in `app.js` (`1.N` since the App Store release).
 2. Set `MARKETING_VERSION` to the same number in
-   `ios/ONsite.xcodeproj/project.pbxproj` (Debug and Release).
+   `ios/ONsite.xcodeproj/project.pbxproj` (Debug and Release, for the app and
+   the widget: four places).
 3. Bump `CACHE` in `service-worker.js` to `scout-v` plus the version as
    major × 1000 + minor, plus 2 (0.239 went with `scout-v241`, 1.0 goes with
    `scout-v1002`, 1.1 with `scout-v1003`).
@@ -59,7 +60,7 @@ before a big change.
    permission strings.
 
 For an App Store upload, also raise `CURRENT_PROJECT_VERSION` (the build
-number) for every upload.
+number) for every upload, in the same four places.
 
 ## Updating park data
 
@@ -84,7 +85,8 @@ Parks.
   campgrounds, ON site, on-fishing) are not translated. The language follows
   the device on first launch and can be changed under More, Appearance.
 - **Never rename storage keys.** localStorage: `ontario-scout-v2` (ratings,
-  notes, wishlist, pins), `oncamp-favs`, `outdoors-profile`,
+  notes, tags, wishlist, pins, `trips` and `pack`), `onsite-friends` (friends'
+  ratings, never mixed into yours), `oncamp-favs`, `outdoors-profile`,
   `outdoors-appearance`, `oncamp-lang`, `site-journal-jfilter`,
   `oncamp-pins-to-favs` (a one-time migration marker). IndexedDB:
   `scout-photos`. The retired `site-journal-theme*`, `-unlocks`, `-sort`,
@@ -97,16 +99,19 @@ Parks.
   - `refreshParksFromNetwork` returns at once, the bundled data is the truth;
   - the only network use is the native Map tab (Apple Maps images). Links
     open in Safari.
-  - The page talks to the shell through five message handlers: `share`,
+  - The page talks to the shell through seven message handlers: `share`,
     `haptic`, `spotlight` (`postSpotlight()`, the parks for the Home Screen
     search), `appearance` (`postAppearance()`, theme and language) and
     `chrome` (`nativeChrome()`: the tab the page shows and whether a sheet
-    or the photo viewer covers it).
+    or the photo viewer covers it), `reminders` (`postReminders()`, the whole
+    list of booking reminders to file) and `widget` (`postWidget()`, the next
+    trips and one photo). `postShell()` sends the last two after a change.
   - The tab bar is the system UITabBarController (`ios/App/TabShell.swift`,
     Liquid Glass on iOS 26, never a custom imitation): the bridge sets `window.__onNativeTabs`, the page stamps
     `html.native-tabs` and hides its own `#tabbar`, and the shell calls
-    `window.onsiteShowTab`, `onsiteOpenPark`, `onsiteShowRegion` and
-    `onsiteMapState`. The web version keeps its own bar and has no Map tab.
+    `window.onsiteShowTab`, `onsiteOpenPark`, `onsiteShowRegion`,
+    `onsiteMapState`, `onsiteOpenTrip`, `onsiteOpenEntry` and
+    `onsiteReminderState`. The web version keeps its own bar and has no Map tab.
   - The Map tab is native MapKit (`ios/App/ParkMapView.swift`); its pins are
     `ios/App/MapParks.swift`, generated from the owner's
     ontario-parks-visitable.csv (116 parks, `guideID` links a pin to a park
@@ -122,7 +127,9 @@ Parks.
 - **Keep the 4+ age rating.** The Learn notes are prevention-only outdoor
   safety. No medical or treatment advice, nothing graphic.
 - **Privacy is a promise.** No analytics, no third-party code, no account, no
-  network calls from the app. If that ever changes, the in-app privacy page
+  network calls from the app. Location is read once, only on a Near me tap,
+  and never stored or sent to the page. Notifications are local and asked for
+  only when Remind me is turned on. If any of that ever changes, the in-app privacy page
   (`LEGAL_PAGES` in `app.js`), https://katsuma.ca/privacy.html (repo
   `katsuma0/katsuma0.github.io`) and the App Store privacy answers all change
   with it.
@@ -147,8 +154,9 @@ Parks.
   scroll with the list, never pinned under the floating top bar; search is the
   header button), Map (in the app only), Favourites (favourite parks, sites
   you hearted, and parks you have visited that are not already favourites),
-  Journal (everything rated, with filters and sorting), More (Learn,
-  Appearance, Your data with Photos and Visibility first, About as a row
+  Journal (Ratings, everything rated with filters and sorting, and Trips),
+  More (Learn, Appearance, Your data with Photos, Friends' ratings and
+  Visibility first, About as a row
   that opens its own screen (the story and the guide's counts), Legal, and
   one closing line: "Not affiliated with Ontario Parks."). There is no
   Profile; the old display name key is kept untouched.
@@ -156,11 +164,33 @@ Parks.
   campground, Rate this park, or a park row in Parks, Favourites or the
   Journal lifts out of a blurred screen with a glass menu. Sites and rating
   buttons get a 0 to 5 strip for a quick rating; park rows get Open, Add to
-  or Remove from favourites, and Official page. The page asks the shell for
+  or Remove from favourites, Plan a trip, and Official page. The page asks the shell for
   a named haptic (`haptic('medium')` on lift, `'select'` on a choice).
 - In the app nothing selects on a long press (only fields take text). The
   top bar has no frosted panel: its buttons float as glass circles and the
   content fades under the status bar.
+- Trips (`state.trips`): a park, dates, and if known a campground and site.
+  Everything about one lives in the plan sheet (`openPlan`, `#planSheet`),
+  which also draws the packing list, the booking shortlist, the park filter
+  and a friend. A trip saves itself once it has a park and an arrival date.
+- Booking opens five months before arrival at 7 a.m. Eastern (`bookingDay`;
+  a day that month does not have moves to the 1st of the next). The reminder
+  is 15 minutes before: a local notification in the app, a calendar file on
+  the web. The sheet always says to check the official site.
+- The shortlist (`shortlist()`) is wishlist sites, then your best scores, then
+  friends' picks. It shares as plain text.
+- Site tags (`SITE_TAGS`) are a fixed list of facts about a site, on the
+  rating sheet and in the Journal's filters. Never stars, never colours.
+- Friends' ratings come and go as a file under More. They show as a dot on the
+  chip and a line on the rating sheet, and never touch your own scores,
+  progress or averages. Everything in such a file is untrusted: `readRatings`
+  keeps only known keys, and names and notes are escaped.
+- The Filter chip on Parks narrows the list by facilities (`PARK_HAS`). The
+  Parks search also finds your own notes and tags.
+- Near me is in the app only: the five closest parks, straight-line
+  distances, never driving times.
+- The widget shows the next trip, or a photo of a well-rated site without
+  one.
 - The map's park card has Open in Maps: Apple Maps or Google Maps (the app,
   else the web page).
 - Motion follows UIKit: rows flash and fade, buttons spring, segmented
@@ -178,7 +208,7 @@ Parks.
   only wishlist: the solid orange star everywhere (site chips use an orange
   ring).
 - A park can be favourited only from its own page (the Favourite pill).
-- Rating sheet: 0 to 5 dots, Wishlist, Trailer site, then "Add a note or
+- Rating sheet: 0 to 5 dots, Wishlist, Trailer site, tags, then "Add a note or
   photo" (the keyboard never opens by itself). The line being typed always
   stays above the keyboard. Done stays reachable at the bottom, with Clear
   beside it and the share button at the left: `shareRating()` sends plain
@@ -197,7 +227,7 @@ Parks.
 
 ## Skipped or declined (do not re-suggest)
 
-- Maps of any kind (removed in v0.234), driving times, park themes and
+- Maps on the web version (removed in v0.234), driving times, park themes and
   unlockables, sample or dummy data, the dedication page, the bear report
   (the on-wildlife app is not active), sharing review cards as images (a
   rating shares as text), a Version row or an on-fishing link in More, and

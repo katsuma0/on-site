@@ -51,7 +51,7 @@ function sitesOf(pid,cg){
 /* ================= state ================= */
 let state={site:{},campground:{},trail:{}};
 const KEY='ontario-scout-v2';
-var APP_VERSION='1.0';
+var APP_VERSION='1.1';
 /* true inside the iPhone app: Bridge.swift sets window.Capacitor before this file runs */
 var IN_APP=!!window.Capacitor;
 
@@ -133,7 +133,7 @@ var FR={
   'Loading':'Chargement',
   'of':'sur','sites rated':'emplacements évalués','site rated':'emplacement évalué','wishlist site':'emplacement en liste de souhaits','wishlist sites':'emplacements en liste de souhaits','average':'de moyenne',
   'Saved to your journal':'Enregistré dans votre journal','Saved to your favourites':'Ajouté à vos favoris',
-  'Site':'Emplacement','Every park, campground, site and trail in the guide.':'Chaque parc, terrain, emplacement et sentier du guide.',
+  'Site':'Emplacement','Every park, campground, site and trail in the guide, plus your own notes and tags.':'Chaque parc, terrain, emplacement et sentier du guide, plus vos propres notes et étiquettes.',
   /* guide and park screens */
   'All parks A to Z':'Tous les parcs de A à Z','All regions':'Toutes les régions',
   'Wishlist':'Liste de souhaits','Share':'Partager','Copied.':'Copié.','Top sites':'Meilleurs emplacements','Stats':'Statistiques',
@@ -223,6 +223,59 @@ var FR={
   'sites marked as trailer sites':'emplacements marqués pour roulottes','site marked as a trailer site':'emplacement marqué pour roulottes',
   'trailer marks removed':'marques pour roulottes retirées','trailer mark removed':'marque pour roulottes retirée',
   'Undo':'Annuler','Undone.':'Annulé.','trailer mark':'marque pour roulottes','trailer marks':'marques pour roulottes',
+  /* tags */
+  'Tags':'Étiquettes','Shady':'Ombragé','Sunny':'Ensoleillé','Quiet':'Calme','Flat':'Plat','Roomy':'Spacieux',
+  'Near water':'Près de l’eau','Near washrooms':'Près des toilettes','Noisy':'Bruyant','Buggy':'Moustiques','Sloped':'En pente','Muddy':'Boueux',
+  'tagged site':'emplacement étiqueté','tagged sites':'emplacements étiquetés',
+  /* what a park has */
+  'Filter':'Filtrer','What the park has':'Ce que le parc offre','Ways to camp':'Façons de camper','Comforts':'Commodités',
+  'On the water':'Sur l’eau','Around the park':'Dans le parc','parks':'parcs','park':'parc',
+  'No parks match. Try fewer filters or another region.':'Aucun parc ne correspond. Essayez moins de filtres ou une autre région.',
+  'Your notes and tags':'Vos notes et étiquettes','What parks have':'Ce que les parcs offrent',
+  /* trips */
+  'Trips':'Séjours','Trip':'Séjour','Past trip':'Séjour passé','Plan a trip':'Planifier un séjour','Plan a trip here':'Planifier un séjour ici',
+  'Coming up':'À venir','Past':'Passés','Now':'En cours','Today':'Aujourd’hui','Tomorrow':'Demain',
+  'No trips yet':'Aucun séjour pour l’instant',
+  'Plan one to see when booking opens, keep a packing list and count the days. Add past stays too.':'Planifiez-en un pour voir quand les réservations ouvrent, garder une liste de bagages et compter les jours. Ajoutez aussi vos séjours passés.',
+  'Choose a park':'Choisir un parc','Not chosen':'Non choisi','Arrive':'Arrivée','Leave':'Départ',
+  'Pick a park and an arrival date and the trip is saved.':'Choisissez un parc et une date d’arrivée, et le séjour est enregistré.',
+  'Open this site':'Ouvrir cet emplacement','Rate this site':'Noter cet emplacement',
+  'Booking':'Réservation','Booked':'Réservé','Opens':'Ouverture','7 a.m.':'7 h','Booking is open':'Réservations ouvertes','Booking opens':'Ouverture des réservations',
+  'Booking for these dates is open.':'Les réservations sont ouvertes pour ces dates.',
+  'Ontario Parks opens bookings five months before you arrive, at 7 a.m. Eastern. Check their site, the rule can change.':'Parcs Ontario ouvre les réservations cinq mois avant l’arrivée, à 7 h, heure de l’Est. Vérifiez sur leur site, la règle peut changer.',
+  'Remind me':'Me le rappeler','That morning, 15 minutes before':'Ce matin-là, 15 minutes avant',
+  'Add a reminder to my calendar':'Ajouter un rappel à mon calendrier','Open the file to add it to your calendar.':'Ouvrez le fichier pour l’ajouter à votre calendrier.',
+  'Book with Ontario Parks':'Réserver auprès de Parcs Ontario','First on your shortlist':'Premier de votre liste',
+  'Notifications are off for ON site. Turn them on in the Settings app.':'Les notifications sont désactivées pour ON site. Activez-les dans l’app Réglages.',
+  'Trip saved.':'Séjour enregistré.','Trip deleted.':'Séjour supprimé.','Delete trip':'Supprimer','Tap again to delete':'Touchez encore pour supprimer',
+  'Stayed here':'Séjour ici',
+  /* the booking shortlist */
+  'Booking shortlist':'Liste de réservation','booking shortlist':'liste de réservation',
+  'Your wishlist first, then the sites rated 4 or 5, best first.':'D’abord votre liste de souhaits, puis les emplacements notés 4 ou 5, les meilleurs en premier.',
+  'Star a site or rate one 4 or 5 and it shows up here.':'Ajoutez une étoile à un emplacement ou notez-en un 4 ou 5 et il apparaît ici.',
+  /* packing */
+  'Packing list':'Liste de bagages','packed':'prêts','Untick all':'Tout décocher','Edit':'Modifier','Finish editing':'Terminer','Add':'Ajouter','Add an item':'Ajouter un article',
+  'Bring back removed items':'Rétablir les articles retirés','Remove':'Retirer','Back':'Retour',
+  'Sleep':'Dormir','Trailer':'Roulotte','Kitchen':'Cuisine','Clothing':'Vêtements','At the site':'Sur l’emplacement','Your items':'Vos articles',
+  'Tent and pegs':'Tente et piquets','Tarp and rope':'Bâche et corde','Sleeping pads':'Matelas de sol','Sleeping bags':'Sacs de couchage','Pillows':'Oreillers',
+  'Headlamps and batteries':'Lampes frontales et piles','Levelling blocks':'Cales de nivellement','Wheel chocks':'Cales de roues',
+  'Power cord and adapter':'Cordon d’alimentation et adaptateur','Water hose':'Tuyau d’eau','Sewer hose and gloves':'Tuyau d’égout et gants',
+  'Stove and fuel':'Réchaud et combustible','Lighter or matches':'Briquet ou allumettes','Cooler and ice':'Glacière et glace','Water jug':'Cruche d’eau',
+  'Pots and utensils':'Casseroles et ustensiles','Plates, cups and cutlery':'Assiettes, tasses et couverts','Dish soap and cloth':'Savon à vaisselle et linge','Garbage bags':'Sacs à ordures',
+  'Rain jacket':'Imperméable','Warm layers':'Vêtements chauds','Closed shoes':'Chaussures fermées','Swimsuit and towel':'Maillot de bain et serviette','Toiletries':'Articles de toilette',
+  'Camp chairs':'Chaises de camping','First aid kit':'Trousse de premiers soins','Bug spray':'Chasse-moustiques','Sunscreen':'Crème solaire',
+  'Booking confirmation':'Confirmation de réservation','Firewood, bought near the park':'Bois de chauffage, acheté près du parc',
+  /* friends' ratings */
+  'Friends':'Amis','Friends’ ratings':'Évaluations d’amis','Swap ratings with the people you camp with.':'Échangez vos évaluations avec les gens avec qui vous campez.',
+  'Add a friend’s ratings':'Ajouter les évaluations d’un ami','From a file they send you':'À partir d’un fichier qu’il vous envoie',
+  'Share my ratings':'Partager mes évaluations','Scores, tags and notes. No photos and no trips.':'Notes, étiquettes et commentaires. Ni photos ni séjours.',
+  'Added':'Ajoutées','entry':'entrée','entries':'entrées','Tap again':'Touchez encore','Removed.':'Retiré.','Ratings shared.':'Évaluations partagées.',
+  'A dot on a site means a friend rated it. Open the site to see what they said. Their ratings never change yours.':'Un point sur un emplacement signifie qu’un ami l’a noté. Ouvrez l’emplacement pour voir son avis. Ses évaluations ne changent jamais les vôtres.',
+  'Rate a site first, then share.':'Notez d’abord un emplacement, puis partagez.','No ON site ratings in that file.':'Aucune évaluation ON site dans ce fichier.',
+  'Whose ratings are these?':'À qui sont ces évaluations ?','Their name':'Son nom',
+  'Shown beside their ratings. Use the same name again to replace an earlier file.':'Affiché à côté de ses évaluations. Réutilisez le même nom pour remplacer un fichier précédent.',
+  'Those ratings could not be saved. Your device storage may be full.':'Ces évaluations n’ont pas pu être enregistrées. Le stockage de votre appareil est peut-être plein.',
+  'That file holds a friend’s ratings. Add it under Friends’ ratings.':'Ce fichier contient les évaluations d’un ami. Ajoutez-le sous Évaluations d’amis.',
   /* more screen: sections, data rows */
   'About':'À propos','Learn':'Apprendre','Your data':'Vos données',
   'Export a backup':'Exporter une sauvegarde','Import a backup':'Importer une sauvegarde',
@@ -252,7 +305,7 @@ function setLang(v){
   try{ if(learnRendered&&typeof renderLearn==='function') renderLearn(); }catch(e){}
   try{ var vf=document.getElementById('view-favs'); if(vf&&!vf.hidden) renderFavs(); }catch(e){}
   try{ var bl=document.getElementById('backLabel'); if(bl) bl.textContent=TL(PARK_HOST_LABEL[parkHost]||'All Parks'); }catch(e){}
-  postAppearance(); postSpotlight();
+  postAppearance(); postSpotlight(); postShell();
 }
 /* translate every tagged node in the static markup */
 function applyLang(){
@@ -276,6 +329,8 @@ function load(){ try{ const v=localStorage.getItem(KEY); if(v) state=Object.assi
      and stays in the record; the stats console still counts it */
   if(!Array.isArray(state.pins)) state.pins=[];
   if(!state.touched||typeof state.touched!=='object'||Array.isArray(state.touched)) state.touched={};
+  if(!Array.isArray(state.trips)) state.trips=[];
+  if(!state.pack||typeof state.pack!=='object'||Array.isArray(state.pack)) state.pack={own:[],off:[]};
   delete state.eggQE2; }   /* the Wildlands was once hidden behind a search; it is an ordinary park now */
 let saveTimer=null;
 function persistNow(){ clearTimeout(saveTimer); saveTimer=null; try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
@@ -399,12 +454,12 @@ function onGSearch(){ const gq=document.getElementById('gq'), q=gq.value;
   const rbox=document.getElementById('gresults'), hint=document.getElementById('searchHint');
   if(!q.trim()){ rbox.hidden=true; rbox.innerHTML=''; if(hint) hint.hidden=false; return; }
   rbox.hidden=false; if(hint) hint.hidden=true;
-  const results=searchAll(q);
+  const results=searchAll(q).concat(searchMine(q),searchHas(q));
   if(!results.length){ rbox.innerHTML='<div class="gnone">'+TL('No matches. Try a park, a campground, or Hemlock 112.')+'</div>'; return; }
   /* grouped by kind, the way Settings answers a search: a small label, then
      the rows it owns. The ranked order inside each group is left alone. */
-  const groupLabel={park:'Parks',cg:'Campgrounds',site:'Sites',trail:'Trails'};
-  const order=['park','cg','site','trail'];
+  const groupLabel={park:'Parks',mine:'Your notes and tags',has:'What parks have',cg:'Campgrounds',site:'Sites',trail:'Trails'};
+  const order=['park','mine','has','cg','site','trail'];
   let ghtml='';
   order.forEach(function(kind){
     const rows=results.filter(r=>r.type===kind);
@@ -480,13 +535,15 @@ function renderStats(){
   ]);
 }
 function gotoResult(r){
+  if(r.type==='has'){ parkHas=[r.has]; regionFilter='All'; clearGSearch(); showTab('guide'); return; }
   /* the park replaces the search screen and back returns to the tab the
      search began on (Parks when that was not a list of parks) */
   var hostTab=(LAST_TAB_BEFORE_SEARCH==='favs'||LAST_TAB_BEFORE_SEARCH==='journal')?LAST_TAB_BEFORE_SEARCH:'guide';
   LAST_TAB_BEFORE_SEARCH=hostTab;
   var vs=document.getElementById('view-search'); if(vs) vs.hidden=true; setTabActive(hostTab);
   clearGSearch(); openPark(r.parkId,TAB_SECTIONS[hostTab]);
-  if(r.type==='cg') expandCg(r.cgName);
+  if(r.type==='mine') openEntrySheet(r.k,r.kind);
+  else if(r.type==='cg') expandCg(r.cgName);
   else if(r.type==='site'){ expandCg(r.cgName); openSheet('site',keyOf(r.parkId,r.cgName,r.label),r.cgName,r.label); }
   else if(r.type==='trail'){ openSheet('trail',trailKey(r.trailName),r.trailName); } }
 function wireGlobalSearch(){ const gq=document.getElementById('gq');
@@ -513,7 +570,9 @@ function regionOrder(){ const found=new Set(PARKS.map(broadOf));
 /* Parks tab: My parks (touched parks, most recent first), then every park in
    one A to Z list with sticky letter heads and a Contacts style letter rail. */
 function regionChipsHtml(){
-  return '<div class="filters">'+regionOrder().map(function(r){
+  var n=parkHas.length;
+  return '<div class="filters"><button class="fchip fchip--has'+(n?' on':'')+'" type="button" id="hasBtn" aria-haspopup="dialog">'+
+    '<svg width="15" height="15" aria-hidden="true"><use href="assets/icons.svg#sliders"/></svg><span class="fct">'+TL('Filter')+(n?' \u00b7 '+n:'')+'</span></button>'+regionOrder().map(function(r){
     return '<button class="fchip'+(r===regionFilter?' on':'')+'" type="button" data-region="'+r+'">'+
       '<span class="fct">'+(r==='All'?TL('All regions'):TL(r))+'</span></button>'; }).join('')+'</div>';
 }
@@ -659,8 +718,10 @@ function renderParks(){ const box=document.getElementById('parkList'); if(!box) 
      the Parks list is the guide itself: every park, A to Z. */
   /* all parks, one flat alphabetical list split by first letter */
   html+=regionChipsHtml();
-  const shown=((regionFilter==='All')?visible:visible.filter(p=>broadOf(p)===regionFilter))
+  const shown=parksWith(parkHas,regionFilter)
     .slice().sort((a,b)=>a.name.localeCompare(b.name));
+  if(parkHas.length) html+='<div class="jf-summary"><span>'+shown.length+'/'+visible.length+' '+TL('parks')+' \u00b7 '+parkHas.map(TL).join(', ')+'</span>'+
+    '<button class="jf-clear" type="button" id="hasClear">'+TL('Clear filters')+'</button></div>';
   const letters=[], byLetter={};
   shown.forEach(p=>{ const L=p.name[0].toUpperCase();
     if(!byLetter[L]){ byLetter[L]=[]; letters.push(L); } byLetter[L].push(p); });
@@ -672,10 +733,12 @@ function renderParks(){ const box=document.getElementById('parkList'); if(!box) 
         return parkRowHtml(p,st,sub,st.rated>0?st.rated+' '+TL('rated'):''); }).join('')+
       '</div></div>';
   });
-  if(!shown.length) html+='<div class="empty">No parks in this region.</div>';
+  if(!shown.length) html+='<div class="empty">'+TL('No parks match. Try fewer filters or another region.')+'</div>';
   box.innerHTML=html;
   box.querySelectorAll('[data-park]').forEach(b=>b.addEventListener('click',()=>{ if(b.hasAttribute('data-site')) openFavSite(b.dataset.park,b.dataset.cg,b.dataset.site); else openPark(b.dataset.park); }));
   box.querySelectorAll('.fchip[data-region]').forEach(b=>b.addEventListener('click',()=>{ regionFilter=b.dataset.region; buzz(6); renderParks(); }));
+  const hb=document.getElementById('hasBtn'); if(hb) hb.addEventListener('click',()=>{ buzz(6); openPlan('has'); });
+  const hc=document.getElementById('hasClear'); if(hc) hc.addEventListener('click',()=>{ buzz(6); parkHas=[]; renderParks(); });
   renderAzRail(letters);
 }
 /* the letter rail: fixed at the right edge, tap or drag to jump to a letter */
@@ -732,6 +795,7 @@ function openPark(pid,host){
     </div>
     <div class="seclabel">${p.dayuse?TL('Rating'):TL('Park rating')}</div>
     <button class="trail" id="parkRate"><div class="tr-left"><div class="tr-name">${TL('Rate this park')}</div></div><span class="tr-rate" id="prVal" hidden></span></button>
+    <div id="parkTrips"></div>
     <div id="parkProg"></div>
     ${p.dayuse?'':'<div class="seclabel">'+TL('Campgrounds')+'</div>'}
     <div id="cgs"></div>
@@ -742,7 +806,7 @@ function openPark(pid,host){
     ${p.dayuse?'':`<div id="statsWrap" hidden><div class="seclabel">${TL('Stats')}</div>
     <details class="statscard"><summary>${TL('Park stats')}<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></summary><div class="statsbody" id="statsBody"></div></details></div>`}
 `;
-  renderCgs(); renderTrails(); wireParkControls(); updatePark(); renderGlance();
+  renderCgs(); renderTrails(); wireParkControls(); renderParkTrips(); updatePark(); renderGlance();
   document.getElementById('parkTitle').addEventListener('click',function(){ onParkNameTap(p); });
   if(vpark.hidden) homeScrollY=window.scrollY||document.documentElement.scrollTop||0;
   setHeaderHidden(true);
@@ -773,10 +837,13 @@ document.getElementById('backBtn').addEventListener('click',function(){
       if(!armed){ armed=true; rb.classList.add('armed'); rbT.textContent=TL('Tap again to erase everything');
         t=setTimeout(function(){ armed=false; rb.classList.remove('armed'); rbT.textContent=TL('Reset all data'); },4000); return; }
       clearTimeout(t);
+      /* a save still waiting its 250ms would be flushed by the reload below and
+         write the erased journal straight back */
+      clearTimeout(saveTimer); saveTimer=null;
       try{ localStorage.removeItem(KEY); }catch(e){}
       /* "erase everything" must take the favourites and the display name too,
          or the Parks screen still shows a populated Favourites section after */
-      ['oncamp-favs','outdoors-profile','site-journal-theme','site-journal-theme-vars','site-journal-unlocks','site-journal-sort','site-journal-group','site-journal-origin','site-journal-jfilter'].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+      ['oncamp-favs','outdoors-profile','site-journal-theme','site-journal-theme-vars','site-journal-unlocks','site-journal-sort','site-journal-group','site-journal-origin','site-journal-jfilter','onsite-friends'].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
       try{ indexedDB.deleteDatabase('scout-photos'); }catch(e){}
       /* land back at the very top, exactly like a fresh open */
       try{ history.scrollRestoration='manual'; }catch(e){}
@@ -793,8 +860,16 @@ document.getElementById('backBtn').addEventListener('click',function(){
       clearTimeout(t); await wipeParkData(curPark.id); window.parkResetSync(); });
     window.parkResetSync(); }
 })();
+/* hand a file over: the share sheet where there is one, else a download */
+function downloadFile(file,done){ if(window.Capacitor){ showThemeToast('Sharing is not available right now. Try again.'); return; }
+  var url=URL.createObjectURL(file), a=document.createElement('a'); a.href=url; a.download=file.name;
+  document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); },1200); if(done) showThemeToast(done); }
+function deliverFile(file,done){
+  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+    return navigator.share({files:[file]}).then(function(){ showThemeToast(done); }).catch(function(err){ if(err&&err.name==='AbortError') return; downloadFile(file,done); }); }
+  downloadFile(file,done); return Promise.resolve(); }
 (function(){ /* backup: the whole journal travels as one JSON file, ratings, notes, photos, themes and all */
-  var BK_KEYS=['ontario-scout-v2','oncamp-favs','outdoors-profile','site-journal-theme','site-journal-theme-vars','site-journal-unlocks','site-journal-sort','site-journal-group','site-journal-origin'];
+  var BK_KEYS=['ontario-scout-v2','oncamp-favs','onsite-friends','outdoors-profile','site-journal-theme','site-journal-theme-vars','site-journal-unlocks','site-journal-sort','site-journal-group','site-journal-origin'];
   var eb=document.getElementById('exportBtn'), ib=document.getElementById('importBtn'), fi=document.getElementById('importInput');
   if(!eb||!ib||!fi) return;
   /* the Account view carries a second pair of rows wired to the same actions */
@@ -808,17 +883,9 @@ document.getElementById('backBtn').addEventListener('click',function(){
     return {app:'site-journal',format:1,appVersion:APP_VERSION,exported:new Date().toISOString(),data:data,photos:photos}; }); }
   function backupName(){ var d=new Date(); function p(n){ return (n<10?'0':'')+n; }
     return 'ON site backup '+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.json'; }
-  function exportDone(){ showThemeToast(TL('Backup exported. Keep it somewhere safe.')); }
-  function downloadFile(file){ if(window.Capacitor){ showThemeToast('Sharing is not available right now. Try again.'); return; }
-    var url=URL.createObjectURL(file); var a=document.createElement('a'); a.href=url; a.download=file.name;
-    document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); },1200); exportDone(); }
-  function deliver(file){
-    if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-      return navigator.share({files:[file]}).then(exportDone).catch(function(err){ if(err&&err.name==='AbortError') return; downloadFile(file); }); }
-    downloadFile(file); return Promise.resolve(); }
   var exBusy=false;
   function doExport(){ if(exBusy) return; exBusy=true;
-    buildBackup().then(function(payload){ var file=new File([JSON.stringify(payload)],backupName(),{type:'application/json'}); return deliver(file); })
+    buildBackup().then(function(payload){ var file=new File([JSON.stringify(payload)],backupName(),{type:'application/json'}); return deliverFile(file,'Backup exported. Keep it somewhere safe.'); })
       .catch(function(){ showThemeToast('Could not build the backup. Try again.'); })
       .then(function(){ exBusy=false; }); }
   exportRows.forEach(function(b){ b.addEventListener('click',doExport); });
@@ -834,6 +901,7 @@ document.getElementById('backBtn').addEventListener('click',function(){
   fi.addEventListener('change',function(){
     var f=fi.files&&fi.files[0]; if(!f) return;
     f.text().then(function(txt){ var p=null; try{ p=JSON.parse(txt); }catch(e){}
+      if(p&&p.app==='site-journal'&&p.kind==='ratings'){ showThemeToast('That file holds a friend’s ratings. Add it under Friends’ ratings.'); return; }
       if(!p||p.app!=='site-journal'||!p.data||typeof p.data['ontario-scout-v2']!=='string'){ showThemeToast('That file is not an ON site backup.'); return; }
       var n=0; try{ var s=JSON.parse(p.data['ontario-scout-v2']), rv=!!(s&&s.gear==='rv');
         ['site','campground','trail'].forEach(function(t){ var m=s&&s[t]||{}; for(var k in m){ var e=m[k]; if(e&&typeof e.score==='number'&&(t!=='site'||rv||!e.trailer)) n++; } }); }catch(e){}
@@ -842,7 +910,7 @@ document.getElementById('backBtn').addEventListener('click',function(){
       armT=setTimeout(disarmImport,6000); })
       .catch(function(){ showThemeToast('Could not read that file.'); }); });
   function applyBackup(p){
-    try{ clearTimeout(saveTimer); }catch(e){}
+    clearTimeout(saveTimer); saveTimer=null;   /* or the reload would flush the old journal over the restored one */
     /* track every write: a failed localStorage.setItem (quota) or an errored/
        aborted IndexedDB transaction must not be reported as a clean restore */
     var lsOk=true;
@@ -945,11 +1013,13 @@ function chipAria(k,s){ const v=sc('site',k);
     +(v!=null?', '+v+'/5':(skipSite(k)?'':', '+TL('not rated')))
     +(trailerOf(k)?', '+TL(skipSite(k)?'trailer site, set aside':'trailer site'):'')
     +(wantOf(k)?', '+TL('wishlist'):'')
+    +(tagsOf(k).length?', '+tagsOf(k).map(tagLabel).join(', '):'')
     +(noteOf('site',k)?', '+TL('has a note'):'')
-    +(photoKeys.has(k)?', '+TL('has a photo'):''); }
+    +(photoKeys.has(k)?', '+TL('has a photo'):'')
+    +friendsFor('site',k).filter(f=>f.s!=null).map(f=>', '+f.name+' '+f.s+'/5').join(''); }
 function makeChip(cg,s){ const k=keyOf(curPark.id,cg.id,s), skip=skipSite(k), c=skip?null:scoreColor(sc('site',k));   /* set aside: no score colour */
   const b=document.createElement('button'); b.className='site'+(c?' rated':'')+(wantOf(k)?' wanted':'')+((noteOf('site',k)||photoKeys.has(k))?' marked':'')+(trailerOf(k)?' trailer':'')+(skip?' aside':''); b.dataset.key=k; b.dataset.site=s; if(c) b.style.background=c;
-  b.innerHTML=chipInner(cg,s); b.setAttribute('aria-label',chipAria(k,s)); b.addEventListener('click',()=>openSheet('site',k,cg.id,s)); return b; }
+  b.innerHTML=chipInner(cg,s); friendDot(b,k); b.setAttribute('aria-label',chipAria(k,s)); b.addEventListener('click',()=>openSheet('site',k,cg.id,s)); return b; }
 function refreshChip(k){ const b=document.querySelector(`.site[data-key="${CSS.escape(k)}"]`); if(!b) return;
   const parts=k.split('#'), cg=CG_BY_ID(parts[1]), s=parts.slice(2).join('#'), skip=skipSite(k), c=skip?null:scoreColor(sc('site',k));
   b.classList.toggle('rated',!!c); b.classList.toggle('wanted',wantOf(k)); b.classList.toggle('marked',!!(noteOf('site',k)||photoKeys.has(k))); b.classList.toggle('trailer',trailerOf(k)); b.classList.toggle('aside',skip); b.style.background=c||''; b.innerHTML=chipInner(cg,s); b.setAttribute('aria-label',chipAria(k,s)); }
@@ -982,13 +1052,15 @@ function wireParkControls(){
 /* anything this park holds that Reset would erase: a rating, note or mark, or a photo */
 function parkHasData(pid){ var pre=pid+'#', hit=false;
   ['site','campground','trail'].forEach(function(b){ var o=state[b]||{}; for(var k in o){ if(k.indexOf(pre)===0){ hit=true; break; } } });
+  if(!hit) hit=allTrips().some(function(t){ return t.pid===pid; });
   if(!hit) photoKeys.forEach(function(k){ if(String(k).indexOf(pre)===0) hit=true; });
   return hit; }
 async function wipeParkData(pid){
   ['site','campground','trail'].forEach(b=>{ if(!state[b]) return;
     Object.keys(state[b]).forEach(k=>{ if(k.indexOf(pid+'#')===0) delete state[b][k]; }); });
   if(Array.isArray(state.pins)){ const i=state.pins.indexOf(pid); if(i>=0) state.pins.splice(i,1); }
-  persist();
+  state.trips=(state.trips||[]).filter(t=>!t||t.pid!==pid);
+  persist(); postShell();
   try{ const db=await openDB(); await new Promise(res=>{ const tx=db.transaction(STORE,'readwrite'); const st=tx.objectStore(STORE);
     const rq=st.getAllKeys(); rq.onsuccess=()=>{ (rq.result||[]).forEach(k=>{ if(String(k).indexOf(pid+'#')===0) st.delete(k); }); };
     tx.oncomplete=()=>res(); tx.onerror=()=>res(); }); }catch(e){}
@@ -1079,6 +1151,7 @@ function renderSheetBody(type,k,cgId,site){ cur={type,k,cg:cgId,site,trailName:(
   /* keep the card short for one-handed rating: notes + photos stay tucked away
      unless this item already has one, so the rating row sits low in the thumb's reach */
   setExtraOpen(!!(noteOf(type,k)&&String(noteOf(type,k)).trim()) || photoKeys.has(k));
+  paintTags(); paintFacts();
   updateSiteNav();
 }
 function openSheet(type,k,cgId,site){ renderSheetBody(type,k,cgId,site);
@@ -1165,7 +1238,7 @@ function siteNav(dir){ if(_sheetBusy||!canSiteNav(dir)) return; if(typeof buzz==
   function clampRot(d){ let r=d/22; if(r>MAXROT) r=MAXROT; if(r<-MAXROT) r=-MAXROT; return r; }
   pane.addEventListener('touchstart',function(e){
     tracking=false; if(_sheetBusy||cur.type!=='site'||e.touches.length!==1) return;
-    if(e.target.closest('textarea,input,a')) return;
+    if(e.target.closest('textarea,input,a,.tagstrip')) return;   /* the tags scroll sideways on their own */
     if(siteSeqInfo().seq.length<2) return;
     if(_springAnim){ _springAnim.cancel(); }   /* re-grab mid-snap-back */
     sx=e.touches[0].clientX; sy=e.touches[0].clientY; dx=0; vel=0; lastX=sx; lastT=Date.now();
@@ -1194,13 +1267,13 @@ function siteNav(dir){ if(_sheetBusy||!canSiteNav(dir)) return; if(typeof buzz==
 function closeSheet(){ var was=sheet.classList.contains('on'); backdrop.classList.remove('on'); sheet.classList.remove('on'); sheet.style.transform=''; unlockScroll(); if(was) sheetA11yClose(); }
 function ensure(){ if(!state[cur.type][cur.k]) state[cur.type][cur.k]={score:null,note:''}; return state[cur.type][cur.k]; }
 function flashSaved(){}
-function afterChange(){ touchPark(cur.k.split('#')[0]); persist();
+function afterChange(){ touchPark(cur.k.split('#')[0]); persist(); renderParkTrips();
   if(cur.type==='site'){ refreshChip(cur.k); refreshCgHeader(cur.cg); updatePark(); renderGlance(); }
   else if(cur.type==='trail'){ refreshTrailCard(cur.trailName); }
   else { refreshCgHeader(cur.cg); refreshParkRate(); } }
 function setScore(v){ const e=ensure(); e.score=(e.score===v?null:v); buzz(9); paintDots(); flashSaved(); afterChange(); }
 document.getElementById('wantBtn').addEventListener('click',function(){ const e=ensure(); e.want=!e.want; buzz(9);
-  this.setAttribute('aria-pressed',e.want); this.innerHTML=WANT_STAR+TL('Wishlist'); if(e.want&&e.score==null) showThemeToast(TL('Added to your wishlist.')); flashSaved(); touchPark(cur.k.split('#')[0]); persist(); if(cur.site) refreshChip(cur.k); renderGlance(); });
+  this.setAttribute('aria-pressed',e.want); this.innerHTML=WANT_STAR+TL('Wishlist'); if(e.want&&e.score==null) showThemeToast(TL('Added to your wishlist.')); flashSaved(); touchPark(cur.k.split('#')[0]); persist(); if(cur.site) refreshChip(cur.k); renderGlance(); renderParkTrips(); });
 /* ---- Trailer site: the right half of the toggle row ----
    One tap labels the site; the label and a rating live side by side, and the
    Equipment setting decides whether the site counts. A labelled card says so
@@ -1216,7 +1289,7 @@ function paintTrailer(){ const tb=document.getElementById('trailerBtn'), ctx=doc
   else dots.removeAttribute('aria-describedby'); }
 /* a site with nothing saved at all: the only kind the bulk action touches */
 function siteBlank(k){ const e=state.site[k];
-  return (!e||(e.score==null&&!e.want&&!e.trailer&&!(e.note&&String(e.note).trim())))&&!photoKeys.has(k)&&!isFav('sites',k); }
+  return (!e||emptyShell(e))&&!photoKeys.has(k)&&!isFav('sites',k); }
 function trailerOthers(){ const out={blank:[],flagged:[]}; if(cur.type!=='site'||!curPark) return out; const cg=CG_BY_ID(cur.cg); if(!cg) return out;
   sitesOf(curPark.id,cg).forEach(s=>{ const k=keyOf(curPark.id,cg.id,s); if(k===cur.k) return;
     if(trailerOf(k)) out.flagged.push(k); else if(siteBlank(k)) out.blank.push(k); });
@@ -1256,7 +1329,7 @@ function layoutFoot(){ const f=document.querySelector('#sheet .sheet-foot'), b=d
   const below=function(el){ return el.offsetTop+el.offsetHeight/2>s.offsetTop+s.offsetHeight; };
   if(b&&!b.hidden&&(below(c)||below(d))) f.classList.add('stacked'); }
 window.addEventListener('resize',function(){ if(sheet&&sheet.classList.contains('on')) layoutFoot(); },{passive:true});
-function emptyShell(e){ return !!e&&e.score==null&&!e.want&&!e.trailer&&!(e.note&&String(e.note).trim()); }
+function emptyShell(e){ return !!e&&e.score==null&&!e.want&&!e.trailer&&!(e.tags&&e.tags.length)&&!(e.note&&String(e.note).trim()); }
 document.getElementById('trailerBtn').addEventListener('click',function(){
   if(cur.type!=='site'||!curPark) return;
   const e=ensure(), k=cur.k, ctx=document.getElementById('d-ctx'), hadCtx=!!(ctx&&ctx.textContent);
@@ -1366,7 +1439,7 @@ document.getElementById('d-notes').addEventListener('input',e=>{ autoGrowNotes(e
     delete state[cur.type][cur.k];
     const cnta=document.getElementById('d-notes'); cnta.value=''; autoGrowNotes(cnta);
     const wb=document.getElementById('wantBtn'); wb.setAttribute('aria-pressed',false); wb.innerHTML=WANT_STAR+TL('Wishlist');
-    paintDots(); paintTrailer(); flashSaved(); afterChange(); updateFootAll(); updateSiteNav();
+    paintDots(); paintTrailer(); paintTags(); flashSaved(); afterChange(); updateFootAll(); updateSiteNav();
   });
 })();
 document.getElementById('doneBtn').addEventListener('click',closeSheet);
@@ -1387,6 +1460,7 @@ function ratingShareText(){
   else if(!own) bits.push(cur.cg);   /* a campground or a trail; the park itself adds nothing */
   if(score!=null) bits.push(score+'/5');
   if(cur.type==='site'&&wantOf(cur.k)) bits.push(TL('Wishlist'));
+  if(cur.type==='site') tagsOf(cur.k).forEach(function(t){ bits.push(tagLabel(t)); });
   return bits.join(' \u00b7 ')+'\nON site';
 }
 function copyShareText(text){
@@ -1418,7 +1492,7 @@ function campCard(it){
 }
 /* ---- receive a shared review (#/shared/<data>) ---- */
 function showShared(item){
-  ['view-parks','view-park','view-favs','view-journal','view-more','view-photos','view-about','view-search'].forEach(function(id){ var el=document.getElementById(id); if(el) el.hidden=true; });
+  ['view-parks','view-park','view-favs','view-journal','view-more','view-photos','view-about','view-friends','view-search'].forEach(function(id){ var el=document.getElementById(id); if(el) el.hidden=true; });
   var sec=document.getElementById('view-shared'); if(!sec) return;
   sec.hidden=false;
   var tb=document.getElementById('tabbar');
@@ -1437,7 +1511,7 @@ function showShared(item){
 }
 /* every overlay at once: the rate sheet, the photo viewer, legal, versions */
 function closeOverlays(){
-  closeSheet(); document.getElementById('lightbox').classList.remove('on');
+  closeSheet(); closePlan(); document.getElementById('lightbox').classList.remove('on');
   var ls=document.getElementById('legalSheet'); if(ls&&ls.classList.contains('on')) closeLegal();
   var vs=document.getElementById('versionsSheet'); if(vs&&vs.classList.contains('on')) closeVersions(); }
 /* Escape must dismiss every overlay, not only the rate sheet, or a keyboard
@@ -1737,6 +1811,10 @@ async function renderPhotosScreen(){
   if(ab) ab.addEventListener('click',function(){ buzz(6); showTab('about'); });
   var abk=document.getElementById('aboutBack');
   if(abk) abk.addEventListener('click',function(){ buzz(6); showTab('more'); });
+  var fr=document.getElementById('friendsRowBtn');
+  if(fr) fr.addEventListener('click',function(){ buzz(6); showTab('friends'); });
+  var fbk=document.getElementById('friendsBack');
+  if(fbk) fbk.addEventListener('click',function(){ buzz(6); showTab('more'); });
 })();
 
 /* ---- journal tab: everything rated, grouped by park ---- */
@@ -1749,10 +1827,10 @@ function journalStats(){ var sites=0, sum=0, n=0;
 function journalEntries(){ var byPark={};
   function push(pid,en){ if(!PARK_BY_ID[pid]) return; (byPark[pid]=byPark[pid]||[]).push(en); }
   var o=state.site||{}, k, e;
-  for(k in o){ e=o[k]; if(!e) continue; var rated=(typeof e.score==='number')&&siteCounts(k);   /* a set-aside trailer site's score stays out of the journal */
-    if(!rated&&!e.want&&!(e.note&&String(e.note).trim())&&!photoKeys.has(k)) continue; var sp=k.split('#');
+  for(k in o){ e=o[k]; if(!e) continue; var rated=(typeof e.score==='number')&&siteCounts(k), tags=tagsOf(k);   /* a set-aside trailer site's score stays out of the journal */
+    if(!rated&&!e.want&&!tags.length&&!(e.note&&String(e.note).trim())&&!photoKeys.has(k)) continue; var sp=k.split('#');
     push(sp[0],{type:'site',k:k,title:TL('Site')+' '+sp.slice(2).join('#'),sub:sp[1],
-      score:rated?e.score:null,want:!!e.want,note:!!(e.note&&String(e.note).trim()),photo:photoKeys.has(k),trailer:!!e.trailer}); }
+      score:rated?e.score:null,want:!!e.want,tags:tags,note:!!(e.note&&String(e.note).trim()),photo:photoKeys.has(k),trailer:!!e.trailer}); }
   o=state.campground||{};
   for(k in o){ e=o[k]; if(!e) continue; var cgRated=(typeof e.score==='number');
     if(!cgRated&&!(e.note&&String(e.note).trim())&&!photoKeys.has(k)) continue; var cp=k.split('#'), pid=cp[0],
@@ -1773,13 +1851,17 @@ function journalEntries(){ var byPark={};
     if((p.trails||[]).some(function(t){ return t.name===name; })) push(pid,{type:'trail',k:k,title:name,sub:TL('Trail'),score:null,want:false,note:false,photo:true});
     else push(pid,{type:'campground',k:k,title:name,sub:name===p.name?TL('Park rating'):TL('Campground'),score:null,want:false,note:false,photo:true}); });
   return byPark; }
-/* a park counts as visited once it holds a rating, a note or a photo the
-   Journal shows; wishlist and trailer marks are plans, not visits. Journal,
-   Favourites and Account all count with this. */
+/* a park counts as visited once it holds a rating, a tag, a note or a photo
+   the Journal shows, or a trip that has begun; wishlist and trailer marks are
+   plans, not visits. Journal, Favourites and Account all count with this. */
 function visitedParkIds(byPark){ byPark=byPark||journalEntries();
-  return Object.keys(byPark).filter(function(pid){ return byPark[pid].some(function(e){ return e.score!=null||e.note||e.photo; }); }); }
-function openJournalEntry(k,type){ var parts=k.split('#'), pid=parts[0]; if(!PARK_BY_ID[pid]) return;
-  openPark(pid,'view-journal');
+  var ids=Object.keys(byPark).filter(function(pid){ return byPark[pid].some(function(e){ return e.score!=null||e.note||e.photo||(e.tags&&e.tags.length); }); });
+  var now=todayIso(); allTrips().forEach(function(t){ if(t.from<=now&&ids.indexOf(t.pid)<0) ids.push(t.pid); });
+  return ids; }
+function openJournalEntry(k,type){ var pid=k.split('#')[0]; if(!PARK_BY_ID[pid]) return;
+  openPark(pid,'view-journal'); openEntrySheet(k,type); }
+/* the rating sheet for a stored key, on the park page that is open */
+function openEntrySheet(k,type){ var parts=k.split('#');
   if(type==='site'){ expandCg(parts[1]); openSheet('site',k,parts[1],parts.slice(2).join('#')); }
   else if(type==='trail'){ openSheet('trail',k,parts.slice(1).join('#')); }
   else{ openSheet('campground',k,parts.slice(1).join('#')); } }
@@ -1787,19 +1869,23 @@ var _jOpen={};  /* journal parks the user has expanded this session */
 /* Journal filters, for someone choosing what to book: a rating range, only
    wishlisted, noted or photographed entries, and an order. Kept on this
    device between visits (a view setting, so it is not in backups). */
-var JF_KEY='site-journal-jfilter', JF_DEF={min:'any',want:false,notes:false,photos:false,sort:'recent'};
+var JF_KEY='site-journal-jfilter', JF_DEF={min:'any',want:false,notes:false,photos:false,tags:[],sort:'recent'};
 var JF_MIN=['any','5','4','3','low'], JF_SORT=['recent','top','low','az'];
 var _jf=(function(){ var f={}; try{ f=JSON.parse(localStorage.getItem(JF_KEY))||{}; }catch(e){ f={}; }
-  return { min:JF_MIN.indexOf(f.min)>=0?f.min:'any', want:!!f.want, notes:!!f.notes, photos:!!f.photos, sort:JF_SORT.indexOf(f.sort)>=0?f.sort:'recent' }; })();
+  return { min:JF_MIN.indexOf(f.min)>=0?f.min:'any', want:!!f.want, notes:!!f.notes, photos:!!f.photos, tags:Array.isArray(f.tags)?f.tags.filter(function(t){ return TAG_IDS.indexOf(t)>=0; }):[], sort:JF_SORT.indexOf(f.sort)>=0?f.sort:'recent' }; })();
 var _jFold={};  /* parks folded by hand while a filter is on */
 function saveJF(){ try{ localStorage.setItem(JF_KEY,JSON.stringify(_jf)); }catch(e){} }
-function jfActive(){ return _jf.min!=='any'||_jf.want||_jf.notes||_jf.photos; }
+function jfActive(){ return _jf.min!=='any'||_jf.want||_jf.notes||_jf.photos||_jf.tags.length>0; }
 function jfMatch(en){
   if(_jf.min!=='any'){ if(en.score==null) return false;
     if(_jf.min==='low'){ if(en.score>2) return false; } else if(en.score<+_jf.min) return false; }
   if(_jf.want&&!en.want) return false; if(_jf.notes&&!en.note) return false; if(_jf.photos&&!en.photo) return false;
+  if(!_jf.tags.every(function(t){ return (en.tags||[]).indexOf(t)>=0; })) return false;
   return true; }
 function jfFiltersHtml(){
+  /* only the tags in use, so the row is not there until a site has one */
+  var used={}; Object.keys(state.site||{}).forEach(function(k){ tagsOf(k).forEach(function(t){ used[t]=1; }); }); _jf.tags.forEach(function(t){ used[t]=1; });
+  var tags=TAG_IDS.filter(function(t){ return used[t]; });
   function chip(attr,val,label,on){ return '<button class="fchip'+(on?' on':'')+'" type="button" '+attr+'="'+val+'" aria-pressed="'+(on?'true':'false')+'"><span class="fct">'+label+'</span></button>'; }
   var mins=[['any',TL('All')],['5','5/5'],['4','4+'],['3','3+'],['low',TL('2 or less')]];
   var sorts=[['recent',TL('Recent')],['top',TL('Best')],['low',TL('Lowest')],['az',TL('A to Z')]];
@@ -1809,6 +1895,8 @@ function jfFiltersHtml(){
     +'<div class="jf-row"><span class="jf-label" id="jfShowL">'+TL('Show')+'</span><div class="jf-chips" role="group" aria-labelledby="jfShowL">'
       +chip('data-jtog','want','<span class="wstar" aria-hidden="true">★</span> '+TL('Wishlist'),_jf.want)
       +chip('data-jtog','notes',TL('Notes'),_jf.notes)+chip('data-jtog','photos',TL('Photos'),_jf.photos)+'</div></div>'
+    +(tags.length?'<div class="jf-row"><span class="jf-label" id="jfTagL">'+TL('Tags')+'</span><div class="jf-chips" role="group" aria-labelledby="jfTagL">'
+      +tags.map(function(t){ return chip('data-jtag',t,tagLabel(t),_jf.tags.indexOf(t)>=0); }).join('')+'</div></div>':'')
     +'<div class="jf-row"><span class="jf-label" id="jfSortL">'+TL('Sort')+'</span><div class="jf-chips" role="group" aria-labelledby="jfSortL">'
       +sorts.map(function(o){ return chip('data-jsort',o[0],o[1],_jf.sort===o[0]); }).join('')+'</div></div>'
     +'</div>'; }
@@ -1821,6 +1909,8 @@ function avgRateHtml(avg,half){
   var num=avg.toLocaleString(LANG==='fr'?'fr-CA':'en-CA',{minimumFractionDigits:1,maximumFractionDigits:1});   /* 3,5 in French */
   return '<span class="jpark-rate" role="img" aria-label="'+num+' '+TL('of')+' 5"><span class="jmeter" aria-hidden="true">'+cells+'</span><span class="jnum tnum">'+num+'</span></span>'; }
 function renderJournal(){ var box=document.getElementById('journalBody'); if(!box) return;
+  paintJournalSeg();
+  if(_jView==='trips'){ renderTrips(box); return; }
   var byPark=journalEntries(), pids=Object.keys(byPark);
   if(!pids.length){
     box.innerHTML='<div class="jempty">'
@@ -1864,7 +1954,7 @@ function renderJournal(){ var box=document.getElementById('journalBody'); if(!bo
   function rowHtml(en){ var col=(en.score!=null)?scoreColor(en.score):null, glyphs=(en.photo?PHOTO_G:'');
     return '<button class="ios-row ios-row--plain jrow" type="button" data-key="'+en.k.replace(/"/g,'&quot;')+'" data-type="'+en.type+'">'
       +'<span class="ios-row-body"><span class="ios-row-title">'+(en.want?'<span class="wstar" aria-hidden="true">★</span><span class="sr-only">'+TL('Wishlist')+', </span>':'')+en.title+'</span>'
-      +((en.sub||en.trailer)?'<span class="ios-row-sub">'+(en.sub||'')+(en.trailer?(en.sub?' · ':'')+TL('Trailer site'):'')+'</span>':'')+'</span>'
+      +'<span class="ios-row-sub">'+[en.sub].concat(en.trailer?[TL('Trailer site')]:[],(en.tags||[]).map(tagLabel)).filter(Boolean).join(' · ')+'</span></span>'
       +(glyphs?'<span class="j-glyphs">'+glyphs+'</span>':'')
       +(col?'<span class="tr-rate rated" style="background:'+col+'">'+en.score+'/5</span>':'')
       +'</button>'; }
@@ -1875,12 +1965,13 @@ function renderJournal(){ var box=document.getElementById('journalBody'); if(!bo
     var rated=list.filter(function(e){ return e.score!=null; }), n=rated.length;
     var avg=n?rated.reduce(function(a,e){ return a+e.score; },0)/n:0, half=Math.round(avg*2)/2;   /* the mark fills to the nearest half */
     var sitesRated=rated.filter(function(e){ return e.type==='site'; }).length;
-    var wants=list.filter(function(e){ return e.want; }).length, photos=list.filter(function(e){ return e.photo; }).length, notes=list.filter(function(e){ return e.note; }).length;
+    var tagged=list.filter(function(e){ return e.tags&&e.tags.length; }).length, wants=list.filter(function(e){ return e.want; }).length, photos=list.filter(function(e){ return e.photo; }).length, notes=list.filter(function(e){ return e.note; }).length;
     /* the second line says what the park holds: sites rated, else other
        ratings (a campground or a trail), else what was saved without one */
     var sub=sitesRated?sitesRated+' '+TL(sitesRated===1?'site rated':'sites rated')
       :n?n+' '+TL(n===1?'rating':'ratings')
       :[wants?wants+' '+TL(wants===1?'wishlist site':'wishlist sites'):'',
+        tagged?tagged+' '+TL(tagged===1?'tagged site':'tagged sites'):'',
         photos?photos+' '+TL(photos===1?'photo':'photos'):'',
         notes?notes+' '+TL(notes===1?'note':'notes'):''].filter(Boolean).join(' \u00b7 ');
     /* with a filter on, matching parks open to their entries (that is the
@@ -1909,17 +2000,459 @@ function renderJournal(){ var box=document.getElementById('journalBody'); if(!bo
     _jf.min=(b.dataset.jmin===_jf.min&&b.dataset.jmin!=='any')?'any':b.dataset.jmin; refilter('[data-jmin="'+b.dataset.jmin+'"]'); }); });
   box.querySelectorAll('[data-jtog]').forEach(function(b){ b.addEventListener('click',function(){ buzz(6);
     var k=b.dataset.jtog; _jf[k]=!_jf[k]; refilter('[data-jtog="'+k+'"]'); }); });
+  box.querySelectorAll('[data-jtag]').forEach(function(b){ b.addEventListener('click',function(){ buzz(6);
+    var t=b.dataset.jtag, i=_jf.tags.indexOf(t); if(i>=0) _jf.tags.splice(i,1); else _jf.tags.push(t); refilter('[data-jtag="'+t+'"]'); }); });
   box.querySelectorAll('[data-jsort]').forEach(function(b){ b.addEventListener('click',function(){ buzz(6);
     _jf.sort=b.dataset.jsort; saveJF(); renderJournal(); var f=box.querySelector('[data-jsort="'+_jf.sort+'"]'); if(f){ try{ f.focus({preventScroll:true}); }catch(e){} } }); });
   var jc=document.getElementById('jfClear'); if(jc) jc.addEventListener('click',function(){ buzz(6);
-    _jf.min='any'; _jf.want=_jf.notes=_jf.photos=false; refilter('[data-jmin="any"]'); });
+    _jf.min='any'; _jf.want=_jf.notes=_jf.photos=false; _jf.tags=[]; refilter('[data-jmin="any"]'); });
   box.querySelectorAll('.jrow').forEach(function(b){ b.addEventListener('click',function(){ buzz(6); openJournalEntry(b.dataset.key,b.dataset.type); }); });
 }
 
+/* =====================================================================
+   Tags, what a park has, trips, the booking shortlist, packing, friends'
+   ratings, and search over your own words. Trips and packing live in the
+   journal state, so a backup carries them; friends' ratings have a key of
+   their own, since they are read often and written almost never.
+   ===================================================================== */
+
+/* ---- site tags: why a site scored what it did, one tap each ---- */
+var SITE_TAGS={shady:'Shady',sunny:'Sunny',private:'Private',quiet:'Quiet',flat:'Flat',roomy:'Roomy',water:'Near water',
+  washrooms:'Near washrooms',noisy:'Noisy',buggy:'Buggy',sloped:'Sloped',muddy:'Muddy'};
+var TAG_IDS=Object.keys(SITE_TAGS);
+function tagLabel(id){ return TL(SITE_TAGS[id]||id); }
+/* always in the order above, whatever order they were tapped in */
+function cleanTags(list){ return Array.isArray(list)?TAG_IDS.filter(function(t){ return list.indexOf(t)>=0; }):[]; }
+function tagsOf(k){ var e=(state.site||{})[k]; return e?cleanTags(e.tags):[]; }
+/* one strip that scrolls sideways, so the rating row stays under the thumb;
+   the tags a site already has come first */
+function paintTags(){ var box=document.getElementById('tagStrip'); if(!box) return;
+  box.hidden=cur.type!=='site'; if(box.hidden) return;
+  var on=tagsOf(cur.k), rest=TAG_IDS.filter(function(t){ return on.indexOf(t)<0; });
+  box.innerHTML=on.concat(rest).map(function(t){ var is=on.indexOf(t)>=0;
+    return '<button class="fchip'+(is?' on':'')+'" type="button" data-tag="'+t+'" aria-pressed="'+is+'"><span class="fct">'+tagLabel(t)+'</span></button>'; }).join('');
+  box.scrollLeft=0; }
+(function(){ var box=document.getElementById('tagStrip'); if(!box) return;
+  box.addEventListener('click',function(ev){ var b=ev.target.closest('[data-tag]'); if(!b||cur.type!=='site') return;
+    var e=ensure(), t=b.dataset.tag, list=cleanTags(e.tags), i=list.indexOf(t);
+    if(i>=0) list.splice(i,1); else list.push(t);
+    if(list.length) e.tags=cleanTags(list); else { delete e.tags; if(emptyShell(e)) delete state.site[cur.k]; }
+    b.classList.toggle('on',i<0); b.setAttribute('aria-pressed',String(i<0));
+    afterChange(); updateFootAll(); }); })();
+
+/* ---- dates: plain yyyy-mm-dd strings, always the reader's own calendar ---- */
+function isoOf(d){ function p(n){ return (n<10?'0':'')+n; } return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
+function todayIso(){ return isoOf(new Date()); }
+function dayOf(iso){ var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||''); return m?new Date(+m[1],m[2]-1,+m[3]):null; }
+function addDays(iso,n){ var d=dayOf(iso); d.setDate(d.getDate()+n); return isoOf(d); }
+function daysBetween(a,b){ return Math.round((dayOf(b)-dayOf(a))/864e5); }
+function fmtDate(iso,opt){ var d=dayOf(iso); if(!d) return ''; var o={month:'short',day:'numeric'}; for(var k in opt||{}) o[k]=opt[k];
+  if(d.getFullYear()!==new Date().getFullYear()) o.year='numeric';
+  return d.toLocaleDateString(LANG==='fr'?'fr-CA':'en-CA',o); }
+/* "Jul 10 to 13", "Jul 30 to Aug 2, 2027", "10 au 13 juill. 2027" */
+function fmtRange(from,to){ var a=dayOf(from), b=dayOf(to); if(!a) return ''; if(!b||to<=from) return fmtDate(from);
+  var loc=LANG==='fr'?'fr-CA':'en-CA', y=new Date().getFullYear(), yr=(a.getFullYear()!==y||b.getFullYear()!==y)?b.getFullYear():0;
+  function md(d){ return d.toLocaleDateString(loc,{month:'short',day:'numeric'}); }
+  var same=a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear();
+  if(LANG==='fr') return (same?a.getDate():md(a))+' au '+md(b)+(yr?' '+yr:'');
+  return md(a)+' to '+(same?b.getDate():md(b))+(yr?', '+yr:''); }
+
+/* ---- what a park has: the guide's own facilities as filters ---- */
+var parkHas=[];
+var PARK_HAS=[
+  ['Ways to camp',['Electrical sites','Walk-in sites','Backcountry sites','Cabins / yurts','Barrier-free sites','Group camping','Winter camping','Radio-free areas','Pet-free areas']],
+  ['Comforts',['Showers','Flush toilets','Vault toilets','Water taps','Laundry','Firewood','Park store','Trailer dump station','EV charging']],
+  ['On the water',['Beaches','Pet beach','Boat launch','Canoe/kayak rentals']],
+  ['Around the park',['Hiking trails','Bike trail','Playground','Visitor centre','Amphitheatre','Sand dunes']]];
+function parksWith(has,region){ return PARKS.filter(function(p){ return (region==='All'||broadOf(p)===region)
+  &&has.every(function(f){ return (p.facilities||[]).indexOf(f)>=0; }); }); }
+
+/* ---- search: your own notes and tags, and what parks have ---- */
+function searchMine(q){ q=q.trim().toLowerCase(); if(q.length<3) return []; var out=[];
+  ['site','campground','trail'].forEach(function(kind){ var o=state[kind]||{};
+    for(var k in o){ var e=o[k], parts=k.split('#'), p=PARK_BY_ID[parts[0]]; if(!e||!p) continue;
+      var note=String(e.note||''), at=note.toLowerCase().indexOf(q);
+      var tags=kind==='site'?tagsOf(k):[], hit=tags.some(function(t){ return tagLabel(t).toLowerCase().indexOf(q)===0; });
+      if(at<0&&!hit) continue;
+      var from=Math.max(0,at-24); if(from) from=Math.min(at,(note.indexOf(' ',from)+1)||at);
+      var bit=at<0?tags.map(tagLabel).join(' \u00b7 ')
+        :(from?'\u2026':'')+esc(note.slice(from,at))+'<b>'+esc(note.slice(at,at+q.length))+'</b>'+esc(note.slice(at+q.length,at+q.length+60));
+      var name=kind==='site'?TL('Site')+' '+parts.slice(2).join('#')+' \u00b7 '+parts[1]:parts.slice(1).join('#');
+      out.push({type:'mine',kind:kind,k:k,parkId:p.id,when:(state.touched||{})[p.id]||0,title:esc(name),sub:(name===p.name?'':esc(p.name)+' \u00b7 ')+bit}); } });
+  return out.sort(function(a,b){ return b.when-a.when; }).slice(0,12); }
+function searchHas(q){ q=q.trim().toLowerCase(); if(q.length<3||/\d/.test(q)) return []; var out=[];
+  PARK_HAS.forEach(function(g){ g[1].forEach(function(f){
+    if(![f,TL(f)].some(function(n){ return n.toLowerCase().split(/[\s/]+/).some(function(w){ return w.indexOf(q)===0; })||n.toLowerCase().indexOf(q)===0; })) return;
+    out.push({type:'has',has:f,title:TL(f),sub:parksWith([f],'All').length+'/'+PARKS.length+' '+TL('parks')}); }); });
+  return out.slice(0,4); }
+
+/* ---- friends' ratings ----
+   A friend sends a file, you add it under a name you choose, and their
+   scores sit beside yours, always labelled as theirs. They never count in
+   your averages, your progress or your Journal. */
+var FRIENDS_KEY='onsite-friends', FRIENDS=[];
+function loadFriends(){ var v=null; try{ v=JSON.parse(localStorage.getItem(FRIENDS_KEY)); }catch(e){}
+  FRIENDS=(v&&Array.isArray(v.list))?v.list.filter(function(f){ return f&&f.id&&f.name&&f.r&&typeof f.r==='object'; }):[]; }
+function saveFriends(){ try{ if(FRIENDS.length) localStorage.setItem(FRIENDS_KEY,JSON.stringify({v:1,list:FRIENDS})); else localStorage.removeItem(FRIENDS_KEY); return true; }catch(e){ return false; } }
+function friendsFor(type,k){ var out=[]; FRIENDS.forEach(function(f){ var e=(f.r[type]||{})[k];
+  if(e) out.push({name:f.name,s:typeof e.s==='number'?e.s:null,n:String(e.n||''),t:cleanTags(e.t),w:!!e.w}); }); return out; }
+function friendAvg(k){ var l=friendsFor('site',k).filter(function(f){ return f.s!=null; });
+  return l.length?l.reduce(function(a,f){ return a+f.s; },0)/l.length:null; }
+/* a small dot in the corner of a site a friend rated, in their score's colour */
+function friendDot(b,k){ var a=FRIENDS.length?friendAvg(k):null; if(a==null) return;
+  var d=document.createElement('i'); d.className='fdot'; d.style.background=scoreColor(Math.round(a)); b.appendChild(d); }
+function friendCount(r){ var n=0; ['site','campground','trail'].forEach(function(t){ n+=Object.keys(r[t]||{}).length; }); return n; }
+function buildRatingsFile(){ var r={site:{},campground:{},trail:{}};
+  ['site','campground','trail'].forEach(function(t){ var o=state[t]||{};
+    for(var k in o){ var e=o[k], x={}; if(!e) continue;
+      if(typeof e.score==='number') x.s=e.score; if(e.note&&String(e.note).trim()) x.n=String(e.note).trim();
+      if(t==='site'){ var g=tagsOf(k); if(g.length) x.t=g; if(e.want) x.w=1; }
+      if(Object.keys(x).length) r[t][k]=x; } });
+  return {app:'site-journal',kind:'ratings',format:1,appVersion:APP_VERSION,exported:new Date().toISOString(),ratings:r}; }
+/* someone else's file: keep only what this guide knows and what fits */
+function readRatings(txt){ var p=null; try{ p=JSON.parse(txt); }catch(e){} if(!p||p.app!=='site-journal') return null;
+  var src=null, old=false;
+  if(p.kind==='ratings'&&p.ratings&&typeof p.ratings==='object') src=p.ratings;
+  else { try{ var s=JSON.parse(p.data['ontario-scout-v2']); old=!s._s5; src={};
+    ['site','campground','trail'].forEach(function(t){ src[t]={}; var o=s[t]||{};
+      for(var k in o) if(o[k]) src[t][k]={s:o[k].score,n:o[k].note,t:o[k].tags,w:o[k].want}; }); }catch(e){ return null; } }
+  var r={site:{},campground:{},trail:{}};
+  ['site','campground','trail'].forEach(function(t){ var o=src[t]||{};
+    for(var k in o){ var e=o[k], q=k.split('#'), pk=PARK_BY_ID[q[0]], x={}; if(!e||typeof e!=='object'||!pk||!pk.campgrounds||q.length<2) continue;
+      var name=q.slice(1).join('#');
+      if(t==='site'){ if(q.length!==3||!/^[\w\-. ]{1,16}$/.test(q[2])||!pk.campgrounds.some(function(c){ return c.id===q[1]; })) continue; }
+      else if(t==='trail'){ if(!(pk.trails||[]).some(function(a){ return a.name===name; })) continue; }
+      else if(name!==pk.name&&!pk.campgrounds.some(function(c){ return c.id===name; })) continue;
+      var v=e.s; if(typeof v==='number'&&old) v=v>0?Math.max(1,Math.round(v/2)):null;
+      if(typeof v==='number'&&v>=0&&v<=5) x.s=Math.round(v);
+      if(typeof e.n==='string'&&e.n.trim()) x.n=e.n.trim().slice(0,2000);
+      if(t==='site'){ var g=cleanTags(e.t); if(g.length) x.t=g; if(e.w) x.w=1; }
+      if(Object.keys(x).length) r[t][k]=x; } });
+  return friendCount(r)?r:null; }
+function renderFriendCount(){ var el=document.getElementById('friendCountValue'); if(el) el.textContent=FRIENDS.length||''; }
+function renderFriends(){ var box=document.getElementById('friendsBody'); if(!box) return;
+  function act(id,tile,icon,title,sub){ return '<button class="ios-row" id="'+id+'" type="button"><span class="ios-tile ios-tile--'+tile+'"><svg aria-hidden="true"><use href="assets/icons.svg#'+icon+'"/></svg></span>'
+    +'<span class="ios-row-body"><span class="ios-row-title wraps">'+TL(title)+'</span><span class="ios-row-sub wraps">'+TL(sub)+'</span></span>'+CHEV_RIGHT+'</button>'; }
+  var html='<div class="ios-group">'+act('frAdd','green','plus','Add a friend’s ratings','From a file they send you')
+    +act('frShare','blue','share','Share my ratings','Scores, tags and notes. No photos and no trips.')+'</div>';
+  if(FRIENDS.length) html+='<div class="seclabel">'+TL('Added')+'</div><div class="ios-group">'+FRIENDS.map(function(f){ var n=friendCount(f.r);
+      return '<button class="ios-row ios-row--plain" type="button" data-friend="'+esc(f.id)+'" aria-label="'+esc(TL('Remove')+' '+f.name)+'"><span class="ios-row-body"><span class="ios-row-title">'+esc(f.name)+'</span>'
+        +'<span class="ios-row-sub">'+n+' '+TL(n===1?'entry':'entries')+' \u00b7 '+esc(fmtDate(String(f.when||'').slice(0,10)))+'</span></span><span class="ios-row-value remove">'+TL('Remove')+'</span></button>'; }).join('')+'</div>'
+      +'<p class="ios-group-foot">'+TL('A dot on a site means a friend rated it. Open the site to see what they said. Their ratings never change yours.')+'</p>';
+  box.innerHTML=html;
+  document.getElementById('frAdd').addEventListener('click',function(){ var fi=document.getElementById('friendInput'); fi.value=''; fi.click(); });
+  document.getElementById('frShare').addEventListener('click',function(){ var data=buildRatingsFile();
+    if(!friendCount(data.ratings)){ showThemeToast('Rate a site first, then share.'); return; }
+    deliverFile(new File([JSON.stringify(data)],'ON site ratings '+todayIso()+'.json',{type:'application/json'}),'Ratings shared.'); });
+  box.querySelectorAll('[data-friend]').forEach(function(b){ var t=null;
+    b.addEventListener('click',function(){ var v=b.querySelector('.remove');
+      if(!t){ b.classList.add('armed'); v.textContent=TL('Tap again'); t=setTimeout(function(){ t=null; b.classList.remove('armed'); v.textContent=TL('Remove'); },4000); return; }
+      clearTimeout(t); FRIENDS=FRIENDS.filter(function(f){ return f.id!==b.dataset.friend; }); saveFriends(); renderFriends(); showThemeToast('Removed.'); }); }); }
+(function(){ var fi=document.getElementById('friendInput'); if(!fi) return;
+  fi.addEventListener('change',function(){ var f=fi.files&&fi.files[0]; if(!f) return;
+    f.text().then(function(txt){ var r=readRatings(txt); if(!r){ showThemeToast('No ON site ratings in that file.'); return; } openPlan('friend',{r:r}); })
+      .catch(function(){ showThemeToast('Could not read that file.'); }); }); })();
+/* under the rating row: when you stayed here, and what your friends said */
+function paintFacts(){ var box=document.getElementById('siteFacts'); if(!box) return; var h='';
+  if(cur.type==='site') allTrips().filter(function(t){ return t.from<=todayIso()&&t.site&&keyOf(t.pid,t.cg,t.site)===cur.k; }).forEach(function(t){
+    h+='<div class="fact"><svg aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg><div>'+TL('Stayed here')+' '+esc(fmtRange(t.from,t.to))+'</div></div>'; });
+  friendsFor(cur.type,cur.k).forEach(function(f){ var bits=f.t.map(tagLabel); if(f.w) bits.unshift(TL('Wishlist'));
+    h+='<div class="fact"><svg aria-hidden="true"><use href="assets/icons.svg#users"/></svg><div><b>'+esc(f.name)+'</b>'+(bits.length?' \u00b7 '+bits.join(' \u00b7 '):'')+(f.n?'<p>'+esc(f.n)+'</p>':'')+'</div>'
+      +(f.s!=null?'<span class="tr-rate rated" style="background:'+scoreColor(f.s)+'">'+f.s+'/5</span>':'')+'</div>'; });
+  box.innerHTML=h; box.hidden=!h; }
+
+/* ---- the booking shortlist ----
+   Your wishlist first, then every other site you rated 4 or 5, best first,
+   then what a friend rated 4 or 5 where you have no score of your own. */
+function shortlist(pid){ var p=PARK_BY_ID[pid], out=[]; if(!p) return out;
+  p.campgrounds.forEach(function(cg,ci){ sitesOf(pid,cg).forEach(function(s,si){ var k=keyOf(pid,cg.id,s); if(skipSite(k)) return;
+    var own=sc('site',k), want=wantOf(k), fa=own==null&&FRIENDS.length?friendAvg(k):null;
+    if(!want&&!(own>=4)&&!(fa>=4)) return;
+    out.push({k:k,cg:cg.id,s:s,own:own,want:want,fa:fa,rank:want?0:own!=null?1:2,score:own!=null?own:fa!=null?fa:0,at:ci*1e4+si}); }); });
+  return out.sort(function(a,b){ return (a.rank-b.rank)||(b.score-a.score)||(a.at-b.at); }).slice(0,20); }
+function shortlistText(pid,t){ return parkFull(PARK_BY_ID[pid])+', '+TL('booking shortlist')+(t&&t.from?'\n'+fmtRange(t.from,t.to):'')+'\n'
+    +shortlist(pid).map(function(x,i){ var bits=[x.cg,TL('Site')+' '+x.s]; if(x.own!=null) bits.push(x.own+'/5'); if(x.want) bits.push(TL('Wishlist'));
+      return (i+1)+'. '+bits.concat(tagsOf(x.k).map(tagLabel)).join(' \u00b7 '); }).join('\n')+'\nON site'; }
+
+/* ---- trips ----
+   A park, two dates and, once you know it, the site. Past trips stay as a
+   record of where you slept. */
+function allTrips(){ return (state.trips||[]).filter(function(t){ return t&&t.id&&dayOf(t.from)&&PARK_BY_ID[t.pid]; }); }
+function tripEnd(t){ return (t.to&&t.to>t.from)?t.to:t.from; }
+function tripPast(t){ return tripEnd(t)<todayIso(); }
+function upcomingTrips(){ return allTrips().filter(function(t){ return !tripPast(t); }).sort(function(a,b){ return a.from<b.from?-1:a.from>b.from?1:0; }); }
+function pastTrips(){ return allTrips().filter(tripPast).sort(function(a,b){ return a.from<b.from?1:a.from>b.from?-1:0; }); }
+/* outside the guide's lists a park needs its full name */
+function parkFull(p){ return (p.region||'').indexOf('Algonquin')===0?p.name+', Algonquin':p.name; }
+function tripWhen(t){ var n=daysBetween(todayIso(),t.from); if(n<0) return tripPast(t)?'':TL('Now'); if(n===0) return TL('Today'); if(n===1) return TL('Tomorrow');
+  return LANG==='fr'?'dans '+n+' jours':'in '+n+' days'; }
+/* Ontario Parks takes bookings five months before the arrival date, from
+   7 a.m. Eastern (ontarioparks.ca/reservations/rules, read 26 Dec 2026).
+   July 29 to 31 have no such day in February, so those open on March 1. */
+function bookingDay(from){ var d=dayOf(from), o=new Date(d.getFullYear(),d.getMonth()-5,d.getDate());
+  if(o.getDate()!==d.getDate()) o=new Date(o.getFullYear(),o.getMonth(),1);
+  return isoOf(o); }
+/* 7 a.m. in Toronto on that day, as a moment: UTC is 4 or 5 hours ahead */
+function easternTime(iso,h,m){ var p=iso.split('-').map(Number), hour=NaN, t=Date.UTC(p[0],p[1]-1,p[2],h+5,m);
+  try{ hour=+new Intl.DateTimeFormat('en-US',{timeZone:'America/Toronto',hour:'numeric',hourCycle:'h23'}).format(new Date(t)); }catch(e){}
+  return new Date(hour===h+1?t-36e5:t); }
+function bookingOpen(t){ return Date.now()>=easternTime(bookingDay(t.from),7,0).getTime(); }
+function canBook(t){ var p=PARK_BY_ID[t.pid]; return !!p&&!p.dayuse&&!!t.from&&t.from>=todayIso(); }
+function tripRowHtml(t,named){ var p=PARK_BY_ID[t.pid], past=tripPast(t), bits=[], book=''; if(named) bits.push(fmtRange(t.from,t.to));
+  if(t.site) bits.push(TL('Site')+' '+t.site); if(t.cg&&t.cg!==p.name) bits.push(t.cg);
+  if(!past){ if(t.booked) book=TL('Booked'); else if(canBook(t)) book=bookingOpen(t)?TL('Booking is open'):(LANG==='fr'?'Réservations dès le ':'Booking opens ')+dayOf(bookingDay(t.from)).toLocaleDateString(LANG==='fr'?'fr-CA':'en-CA',{month:'short',day:'numeric'}); }
+  var v=past&&t.site?sc('site',keyOf(t.pid,t.cg,t.site)):null;
+  return '<button class="ios-row ios-row--plain" type="button" data-trip="'+esc(t.id)+'"><span class="ios-row-body"><span class="trip-top"><span class="ios-row-title">'+(named?esc(p.name):fmtRange(t.from,t.to))+'</span>'+(past?'':'<span class="ios-row-value small">'+tripWhen(t)+'</span>')+'</span>'
+    +(bits.length?'<span class="ios-row-sub wraps">'+esc(bits.join(' \u00b7 '))+'</span>':'')+(book?'<span class="ios-row-sub wraps">'+book+'</span>':'')+'</span>'
+    +(v!=null?'<span class="tr-rate rated" style="background:'+scoreColor(v)+'">'+v+'/5</span>':'')+CHEV_RIGHT+'</button>'; }
+var PLAN_ROW='<button class="ios-row ios-row--plain" type="button" data-plan><span class="ios-row-body"><span class="ios-row-title act"></span></span><svg class="act-i" aria-hidden="true"><use href="assets/icons.svg#plus"/></svg></button>';
+function planRowHtml(){ return PLAN_ROW.replace('act"></span>','act">'+TL('Plan a trip')+'</span>'); }
+function wireTripRows(box,pid){
+  box.querySelectorAll('[data-trip]').forEach(function(b){ b.addEventListener('click',function(){ openTrip(b.dataset.trip); }); });
+  box.querySelectorAll('[data-plan]').forEach(function(b){ b.addEventListener('click',function(){ planTrip(pid); }); }); }
+/* on a park page: its trips, a way to plan one, and its shortlist */
+function renderParkTrips(){ var box=document.getElementById('parkTrips'); if(!box||!curPark) return; var pid=curPark.id;
+  var mine=upcomingTrips().concat(pastTrips()).filter(function(t){ return t.pid===pid; }), n=shortlist(pid).length;
+  box.innerHTML='<div class="seclabel">'+TL('Trips')+'</div><div class="ios-group">'+mine.map(function(t){ return tripRowHtml(t,false); }).join('')+planRowHtml()
+    +(n?'<button class="ios-row ios-row--plain" type="button" id="shortRow"><span class="ios-row-body"><span class="ios-row-title">'+TL('Booking shortlist')+'</span></span><span class="ios-row-value">'+n+'</span>'+CHEV_RIGHT+'</button>':'')+'</div>';
+  wireTripRows(box,pid);
+  var sr=document.getElementById('shortRow'); if(sr) sr.addEventListener('click',function(){ openPlan('short',{pid:pid}); }); }
+/* the Journal has two halves: what you rated, and where you stayed */
+var _jView='ratings';
+function paintJournalSeg(){ document.querySelectorAll('#journalSeg [data-jview]').forEach(function(b){ var on=b.dataset.jview===_jView;
+  b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on)); }); }
+document.querySelectorAll('#journalSeg [data-jview]').forEach(function(b){ b.addEventListener('click',function(){ _jView=b.dataset.jview; renderJournal(); }); });
+function renderTrips(box){ var up=upcomingTrips(), past=pastTrips();
+  if(!up.length&&!past.length){
+    box.innerHTML='<div class="jempty"><svg aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg><h3>'+TL('No trips yet')+'</h3>'
+      +'<p>'+TL('Plan one to see when booking opens, keep a packing list and count the days. Add past stays too.')+'</p>'
+      +'<button class="btn-share primary" type="button" data-plan>'+TL('Plan a trip')+'</button></div>';
+    wireTripRows(box); return; }
+  box.innerHTML='<div class="seclabel">'+TL('Coming up')+'</div><div class="ios-group">'+up.map(function(t){ return tripRowHtml(t,true); }).join('')+planRowHtml()+'</div>'
+    +(past.length?'<div class="seclabel">'+TL('Past')+'</div><div class="ios-group">'+past.map(function(t){ return tripRowHtml(t,true); }).join('')+'</div>':'');
+  wireTripRows(box); }
+/* a trip changed: redraw what shows trips, and tell the shell */
+function tripsChanged(){ persist(); renderParkTrips();
+  var vj=document.getElementById('view-journal'); if(vj&&!vj.hidden) renderJournal();
+  var vf=document.getElementById('view-favs'); if(vf&&!vf.hidden) renderFavs();
+  postShell(); }
+
+/* ---- packing: one list you shape once, ticked off for each trip ---- */
+var PACK=[
+  ['Sleep',[['tent','Tent and pegs','tent'],['tarp','Tarp and rope','tent'],['pads','Sleeping pads','tent'],['bags','Sleeping bags'],['pillows','Pillows'],['lamp','Headlamps and batteries']]],
+  ['Trailer',[['blocks','Levelling blocks','rv'],['chocks','Wheel chocks','rv'],['cord','Power cord and adapter','rv'],['hose','Water hose','rv'],['sewer','Sewer hose and gloves','rv']]],
+  ['Kitchen',[['stove','Stove and fuel'],['lighter','Lighter or matches'],['cooler','Cooler and ice'],['jug','Water jug'],['pots','Pots and utensils'],['plates','Plates, cups and cutlery'],['soap','Dish soap and cloth'],['garbage','Garbage bags']]],
+  ['Clothing',[['rain','Rain jacket'],['warm','Warm layers'],['shoes','Closed shoes'],['swim','Swimsuit and towel'],['toiletries','Toiletries']]],
+  ['At the site',[['chairs','Camp chairs'],['firstaid','First aid kit'],['bugs','Bug spray'],['sun','Sunscreen'],['permit','Booking confirmation'],['firewood','Firewood, bought near the park']]]];
+function packGroups(){ var gear=gearIsRV()?'rv':'tent', off=(state.pack&&state.pack.off)||[], own=(state.pack&&state.pack.own)||[];
+  return PACK.map(function(g){ return [g[0],g[1].filter(function(i){ return (!i[2]||i[2]===gear)&&off.indexOf(i[0])<0; }).map(function(i){ return {id:i[0],t:TL(i[1])}; })]; })
+    .concat([['Your items',own.map(function(i){ return {id:i.id,t:i.t}; })]]); }
+function packCount(t){ var n=0, done=0; packGroups().forEach(function(g){ g[1].forEach(function(i){ n++; if(t.pack&&t.pack[i.id]) done++; }); }); return {n:n,done:done}; }
+
+/* ---- the plan sheet: one sheet for a trip, its packing list, a shortlist,
+   the park filter and naming a friend. A view opened from a trip gets a back
+   button to it. ---- */
+var _plan={view:null}, _packEdit=false;
+var planSheet=document.getElementById('planSheet'), planBody=document.getElementById('planBody'), planFoot=document.getElementById('planFoot');
+function openPlan(view,data){ _plan=data||{}; _plan.view=view; _packEdit=false; renderPlan(); planSheet.scrollTop=0;
+  if(planSheet.classList.contains('on')) return;
+  settingsBackdrop.classList.add('on'); planSheet.classList.add('on'); lockScroll(); sheetA11yOpen(planSheet); }
+function closePlan(){ if(!planSheet||!planSheet.classList.contains('on')) return;
+  /* a date still being picked is read when its field lets go */
+  var a=document.activeElement; if(a&&planSheet.contains(a)&&a.type==='date') a.blur();
+  settingsBackdrop.classList.remove('on'); planSheet.classList.remove('on'); planSheet.style.transform=''; unlockScroll(); sheetA11yClose();
+  if(_plan.view==='has') renderParks(); }
+function planTrip(pid,cg,site){ openPlan('trip',{t:{id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),pid:pid||'',from:'',to:'',cg:cg||'',site:site||'',booked:false,remind:false,pack:{}},isNew:true}); }
+function openTrip(id){ var t=allTrips().filter(function(x){ return x.id===id; })[0]; if(t) openPlan('trip',{t:t}); return !!t; }
+function setPlanHead(kicker,title,opt){ opt=opt||{};
+  var k=document.getElementById('planKind'); k.textContent=kicker||''; k.hidden=!kicker;
+  document.getElementById('planTitle').textContent=title;
+  document.getElementById('planBack').hidden=!opt.back;
+  var a=document.getElementById('planAct'); a.hidden=!opt.act; a.textContent=opt.act||''; a.onclick=opt.onAct||null; }
+/* foot buttons: [label, class, handler]; without a handler it is a line of text */
+function setPlanFoot(list){ planFoot.innerHTML=''; list.forEach(function(x){ if(!x) return; var b=document.createElement(x[2]?'button':'span'); b.className=x[1]; b.innerHTML=x[0];
+  if(!x[2]){ planFoot.appendChild(b); return; } b.type='button'; if(x[3]) b.setAttribute('aria-label',x[3]); b.addEventListener('click',function(){ x[2](b); }); planFoot.appendChild(b); }); }
+var SHARE_G='<svg aria-hidden="true"><use href="assets/icons.svg#share"/></svg>';
+function renderPlan(){ ({trip:planTripView,pack:planPackView,short:planShortView,has:planHasView,friend:planFriendView})[_plan.view](); }
+/* a redraw puts focus back on the control that caused it */
+function replan(sel){ renderPlan(); var f=sel&&planSheet.querySelector(sel); if(f) try{ f.focus({preventScroll:true}); }catch(e){} }
+
+function switchRow(id,title,on,sub){ return '<button class="ios-row ios-row--plain" type="button" role="switch" id="'+id+'" aria-checked="'+!!on+'"><span class="ios-row-body"><span class="ios-row-title wraps">'+title+'</span>'
+  +(sub?'<span class="ios-row-sub wraps">'+sub+'</span>':'')+'</span><span class="ios-switch" aria-hidden="true"><i></i></span></button>'; }
+function pickRow(id,title,opts,val,none){ return '<label class="ios-row ios-row--plain"><span class="ios-row-title">'+title+'</span><select class="plan-pick" id="'+id+'"><option value="">'+none+'</option>'
+  +opts.map(function(o){ return '<option value="'+esc(o[0])+'"'+(String(o[0])===String(val)?' selected':'')+'>'+esc(o[1])+'</option>'; }).join('')+'</select></label>'; }
+function linkRow(id,title,value){ return '<button class="ios-row ios-row--plain" type="button" id="'+id+'"><span class="ios-row-body"><span class="ios-row-title wraps">'+title+'</span></span>'+(value!=null?'<span class="ios-row-value small">'+value+'</span>':'')+CHEV_RIGHT+'</button>'; }
+function planTripView(){ var t=_plan.t, p=PARK_BY_ID[t.pid], past=!!t.from&&tripPast(t), saved=!_plan.isNew;
+  setPlanHead(saved?(past?TL('Past trip'):tripWhen(t)):'',saved&&p?p.name:TL('Plan a trip'));
+  var parks=PARKS.slice().sort(function(a,b){ return a.name.localeCompare(b.name); }).map(function(x){ return [x.id,parkFull(x)]; });
+  var cgs=p?p.campgrounds:[], cg=cgs.filter(function(c){ return c.id===t.cg; })[0];
+  var h='<div class="ios-group">'+pickRow('tpPark',TL('Park'),parks,t.pid,TL('Choose a park'))
+    +'<label class="ios-row ios-row--plain"><span class="ios-row-title">'+TL('Arrive')+'</span><input class="plan-date" type="date" id="tpFrom" value="'+esc(t.from)+'"></label>'
+    +'<label class="ios-row ios-row--plain"><span class="ios-row-title">'+TL('Leave')+'</span><input class="plan-date" type="date" id="tpTo" value="'+esc(t.to)+'"'+(t.from?' min="'+esc(t.from)+'"':' disabled')+'></label></div>';
+  if(!saved) h+='<p class="ios-group-foot">'+TL('Pick a park and an arrival date and the trip is saved.')+'</p>';
+  if(cgs.length) h+='<div class="ios-group">'+pickRow('tpCg',TL('Campground'),cgs.map(function(c){ return [c.id,c.id]; }),t.cg,TL('Not chosen'))
+    +(cg?pickRow('tpSite',TL('Site'),sitesOf(p.id,cg).map(function(s){ return [s,s]; }),t.site,TL('Not chosen')):'')
+    +(cg&&t.site?(function(v){ return linkRow('tpOpen',TL(past&&v==null?'Rate this site':'Open this site'),v!=null?v+'/5':null); })(sc('site',keyOf(p.id,t.cg,t.site))):'')+'</div>';
+  if(saved&&canBook(t)){ var day=bookingDay(t.from), open=bookingOpen(t), n=shortlist(t.pid).length;
+    h+='<div class="seclabel">'+TL('Booking')+'</div><div class="ios-group">'+switchRow('tpBooked',TL('Booked'),t.booked);
+    if(!t.booked){
+      if(!open){ h+='<div class="ios-row ios-row--plain"><span class="ios-row-title">'+TL('Opens')+'</span><span class="ios-row-value small">'+esc(fmtDate(day,{weekday:'short'}))+', '+TL('7 a.m.')+'</span></div>';
+        h+=IN_APP?switchRow('tpRemind',TL('Remind me'),t.remind&&_remindState!=='denied',TL('That morning, 15 minutes before')):linkRow('tpCal',TL('Add a reminder to my calendar')); }
+      if(n) h+=linkRow('tpShort',TL('Booking shortlist'),n);
+      h+='<a class="ios-row ios-row--plain" href="https://reservations.ontarioparks.ca/" target="_blank" rel="noopener"><span class="ios-row-body"><span class="ios-row-title wraps">'+TL('Book with Ontario Parks')+'</span></span>'+CHEV_RIGHT+'</a>'; }
+    h+='</div>';
+    if(!t.booked) h+='<p class="ios-group-foot">'+TL(open?'Booking for these dates is open.':'Ontario Parks opens bookings five months before you arrive, at 7 a.m. Eastern. Check their site, the rule can change.')+'</p>'; }
+  if(saved&&!past){ var c=packCount(t); h+='<div class="ios-group">'+linkRow('tpPack',TL('Packing list'),c.done+'/'+c.n)+'</div>'; }
+  planBody.innerHTML=h;
+  function set(id,ev,fn){ var el=document.getElementById(id); if(el) el.addEventListener(ev,function(){ fn(el); }); }
+  function commit(sel){ if(_plan.isNew&&t.pid&&t.from){ state.trips.push(t); _plan.isNew=false; buzz(9); showThemeToast(TL('Trip saved.'),null,1800); }
+    if(!_plan.isNew) tripsChanged(); replan(sel); }
+  set('tpPark','change',function(el){ if(!el.value&&!_plan.isNew){ el.value=t.pid; return; } if(el.value!==t.pid){ t.pid=el.value; t.cg=''; t.site='';
+    var q=PARK_BY_ID[t.pid]; if(q&&q.campgrounds.length===1) t.cg=q.campgrounds[0].id; } commit('#tpPark'); });
+  /* read on blur as well as change: the wheel fires as it turns, and a redraw
+     under an open picker would close it */
+  function dates(el,which){ if(el.value===t[which]) return;
+    if(which==='from'){ if(!el.value){ if(!_plan.isNew) el.value=t.from; return; }
+      var nights=t.from&&t.to>t.from?daysBetween(t.from,t.to):2; t.from=el.value; t.to=addDays(t.from,nights); }
+    else t.to=(el.value&&el.value>=t.from)?el.value:t.from;
+    commit(null); }
+  ['tpFrom','tpTo'].forEach(function(id){ var which=id==='tpFrom'?'from':'to'; set(id,'blur',function(el){ dates(el,which); });
+    set(id,'change',function(el){ if(document.activeElement!==el||!IS_TOUCH) dates(el,which); }); });
+  set('tpCg','change',function(el){ if(el.value!==t.cg){ t.cg=el.value; t.site=''; } commit('#tpCg'); });
+  set('tpSite','change',function(el){ t.site=el.value; commit('#tpSite'); });
+  set('tpOpen','click',function(){ var k=keyOf(t.pid,t.cg,t.site); closePlan(); openSiteAnywhere(k); });
+  set('tpBooked','click',function(){ t.booked=!t.booked; commit('#tpBooked'); });
+  set('tpRemind','click',function(){ if(t.remind&&_remindState!=='denied'){ t.remind=false; commit('#tpRemind'); return; }
+    t.remind=true; _remindAsk=true; persist(); postReminders(true); replan('#tpRemind'); });
+  set('tpCal','click',function(){ downloadFile(bookingIcs(t),TL('Open the file to add it to your calendar.')); });
+  set('tpShort','click',function(){ openPlan('short',{pid:t.pid,t:t}); });
+  set('tpPack','click',function(){ openPlan('pack',{t:t}); });
+  setPlanFoot([saved?[TL('Delete trip'),'btn-clear plan-left',function(b){
+      if(!b.dataset.armed){ b.dataset.armed='1'; b.textContent=TL('Tap again to delete'); setTimeout(function(){ delete b.dataset.armed; b.textContent=TL('Delete trip'); },4000); return; }
+      state.trips=state.trips.filter(function(x){ return x!==t; }); closePlan(); tripsChanged();
+      showThemeToast(TL('Trip deleted.'),function(){ state.trips.push(t); tripsChanged(); },6000); }]:null,
+    [TL(saved?'Done':'Cancel'),saved?'btn-done':'btn-done quiet',closePlan]]); }
+var IS_TOUCH=('ontouchstart' in window)||navigator.maxTouchPoints>0;
+/* a site's rating sheet from anywhere: stay on its park page when it is open */
+function openSiteAnywhere(k){ var pid=k.split('#')[0], vp=document.getElementById('view-park');
+  if(!(curPark&&curPark.id===pid&&vp&&!vp.hidden)){ var j=document.getElementById('view-journal'); openPark(pid,(j&&!j.hidden)?'view-journal':undefined); }
+  openEntrySheet(k,'site'); }
+
+function planPackView(){ var t=_plan.t, c=packCount(t), h='';
+  setPlanHead(PARK_BY_ID[t.pid].name,TL('Packing list'),{back:true,act:TL(_packEdit?'Finish editing':'Edit'),onAct:function(){ _packEdit=!_packEdit; replan('#planAct'); }});
+  packGroups().forEach(function(g){ var own=g[0]==='Your items'; if(!g[1].length&&!own) return;
+    h+='<div class="seclabel">'+TL(g[0])+'</div><div class="ios-group">'+g[1].map(function(i){ var on=!!(t.pack&&t.pack[i.id]);
+      return _packEdit?'<button class="ios-row ios-row--plain" type="button" data-off="'+esc(i.id)+'" aria-label="'+esc(TL('Remove')+' '+i.t)+'"><span class="ios-row-title wraps">'+esc(i.t)+'</span><span class="ios-row-value small remove">'+TL('Remove')+'</span></button>'
+        :'<button class="ios-row ios-row--plain pack" type="button" role="checkbox" aria-checked="'+on+'" data-pack="'+esc(i.id)+'"><i class="tick"><svg aria-hidden="true"><use href="assets/icons.svg#check"/></svg></i><span class="ios-row-title wraps">'+esc(i.t)+'</span></button>'; }).join('')
+      +(own?'<form class="ios-row ios-row--plain" id="packAdd"><input class="plan-text" id="packNew" type="text" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="'+esc(TL('Add an item'))+'" aria-label="'+esc(TL('Add an item'))+'"><button class="jf-clear" type="submit">'+TL('Add')+'</button></form>':'')+'</div>'; });
+  if(_packEdit&&state.pack.off.length) h+='<div class="ios-group">'+linkRow('packBack',TL('Bring back removed items'),state.pack.off.length)+'</div>';
+  planBody.innerHTML=h;
+  function foot(){ var x=packCount(t); setPlanFoot([['<span class="tnum">'+x.done+'/'+x.n+' '+TL('packed')+'</span>','plan-count'],
+    x.done?[TL('Untick all'),'btn-clear',function(){ t.pack={}; persist(); replan(); }]:null,[TL('Done'),'btn-done',closePlan]]); }
+  foot();
+  planBody.querySelectorAll('[data-pack]').forEach(function(b){ b.addEventListener('click',function(){ t.pack=t.pack||{}; var id=b.dataset.pack;
+    if(t.pack[id]) delete t.pack[id]; else t.pack[id]=1; b.setAttribute('aria-checked',String(!!t.pack[id])); persist(); foot(); }); });
+  planBody.querySelectorAll('[data-off]').forEach(function(b){ b.addEventListener('click',function(){ var id=b.dataset.off, n=state.pack.own.length;
+    state.pack.own=state.pack.own.filter(function(i){ return i.id!==id; }); if(state.pack.own.length===n) state.pack.off.push(id);
+    persist(); replan('#planAct'); }); });
+  var back=document.getElementById('packBack'); if(back) back.addEventListener('click',function(){ state.pack.off=[]; persist(); replan('#planAct'); });
+  document.getElementById('packAdd').addEventListener('submit',function(ev){ ev.preventDefault(); var f=document.getElementById('packNew'), v=f.value.trim(); if(!v) return;
+    state.pack.own.push({id:'o'+Date.now().toString(36),t:v.slice(0,60)}); persist(); replan('#packNew'); }); }
+
+function planShortView(){ var pid=_plan.pid, list=shortlist(pid), t=_plan.t;
+  setPlanHead(PARK_BY_ID[pid].name+(t&&t.from?' \u00b7 '+fmtRange(t.from,t.to):''),TL('Booking shortlist'),{back:!!t});
+  planBody.innerHTML='<p class="plan-lead">'+TL('Your wishlist first, then the sites rated 4 or 5, best first.')+'</p>'
+    +(list.length?'<div class="ios-group">'+list.map(function(x,i){ var bits=[x.cg].concat(tagsOf(x.k).map(tagLabel));
+      friendsFor('site',x.k).forEach(function(f){ if(f.s!=null) bits.push(f.name+' '+f.s+'/5'); });
+      return '<button class="ios-row ios-row--plain" type="button" data-short="'+esc(x.k)+'"><span class="plan-rank tnum">'+(i+1)+'</span><span class="ios-row-body"><span class="ios-row-title">'
+        +(x.want?'<span class="wstar" aria-hidden="true">\u2605</span><span class="sr-only">'+TL('Wishlist')+', </span>':'')+TL('Site')+' '+esc(x.s)+'</span><span class="ios-row-sub wraps">'+esc(bits.join(' \u00b7 '))+'</span></span>'
+        +(x.own!=null?'<span class="tr-rate rated" style="background:'+scoreColor(x.own)+'">'+x.own+'/5</span>':'')+'</button>'; }).join('')+'</div>'
+      :'<p class="plan-lead">'+TL('Star a site or rate one 4 or 5 and it shows up here.')+'</p>');
+  planBody.querySelectorAll('[data-short]').forEach(function(b){ b.addEventListener('click',function(){ closePlan(); openSiteAnywhere(b.dataset.short); }); });
+  setPlanFoot([list.length?[SHARE_G,'foot-share',function(){ var text=shortlistText(pid,t);
+      if(navigator.share) navigator.share({text:text}).catch(function(err){ if(err&&err.name==='AbortError') return; copyShareText(text); }); else copyShareText(text); },TL('Share')]:null,
+    [TL('Done'),'btn-done plan-right',closePlan]]); }
+
+function planHasView(){ setPlanHead('',TL('What the park has'));
+  planBody.innerHTML=PARK_HAS.map(function(g){ return '<div class="seclabel">'+TL(g[0])+'</div><div class="has-chips" role="group" aria-label="'+TL(g[0])+'">'
+    +g[1].map(function(f){ return '<button class="fchip" type="button" data-has="'+esc(f)+'"><span class="fct">'+TL(f)+'</span></button>'; }).join('')+'</div>'; }).join('');
+  function paint(){ var n=parksWith(parkHas,regionFilter).length;
+    planBody.querySelectorAll('[data-has]').forEach(function(b){ var on=parkHas.indexOf(b.dataset.has)>=0; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on));
+      /* a choice that would leave nothing is dimmed, so a dead end never happens */
+      b.disabled=!on&&!parksWith(parkHas.concat(b.dataset.has),regionFilter).length; });
+    var done=LANG==='fr'?'Afficher '+n+' '+(n===1?'parc':'parcs'):'Show '+n+' '+(n===1?'park':'parks');
+    setPlanFoot([parkHas.length?[TL('Clear'),'btn-clear',function(){ parkHas=[]; paint(); }]:null,[done,'btn-done plan-right',closePlan]]); }
+  paint();
+  planBody.querySelectorAll('[data-has]').forEach(function(b){ b.addEventListener('click',function(){ var i=parkHas.indexOf(b.dataset.has); if(i>=0) parkHas.splice(i,1); else parkHas.push(b.dataset.has); paint(); }); }); }
+
+function planFriendView(){ var r=_plan.r, n=friendCount(r), parks={};
+  ['site','campground','trail'].forEach(function(t){ Object.keys(r[t]).forEach(function(k){ parks[k.split('#')[0]]=1; }); }); var m=Object.keys(parks).length;
+  setPlanHead(n+' '+TL(n===1?'entry':'entries')+' \u00b7 '+m+' '+TL(m===1?'park':'parks'),TL('Whose ratings are these?'));
+  planBody.innerHTML='<form id="frForm"><div class="ios-group"><label class="ios-row ios-row--plain"><span class="ios-row-title">'+TL('Name')+'</span><input class="plan-text end" id="frName" type="text" maxlength="24" autocomplete="off" enterkeyhint="done" placeholder="'+esc(TL('Their name'))+'"></label></div>'
+    +'<p class="ios-group-foot">'+TL('Shown beside their ratings. Use the same name again to replace an earlier file.')+'</p></form>';
+  function add(){ var f=document.getElementById('frName'), name=f.value.trim(); if(!name){ f.focus(); return; }
+    var before=FRIENDS.slice(); FRIENDS=FRIENDS.filter(function(x){ return x.name.toLowerCase()!==name.toLowerCase(); });
+    FRIENDS.push({id:'f'+Date.now().toString(36),name:name,when:todayIso(),r:r});
+    if(!saveFriends()){ FRIENDS=before; showThemeToast('Those ratings could not be saved. Your device storage may be full.'); return; }
+    closePlan(); renderFriends(); showThemeToast(LANG==='fr'?'Ajouté : '+name+'.':'Added '+name+'.'); }
+  document.getElementById('frForm').addEventListener('submit',function(ev){ ev.preventDefault(); add(); });
+  setPlanFoot([[TL('Cancel'),'btn-clear quiet',closePlan],[TL('Add'),'btn-done',add]]); }
+
+if(planSheet){ makeSheetSwipe(planSheet,closePlan); settingsBackdrop.addEventListener('click',closePlan);
+  document.getElementById('planBack').addEventListener('click',function(){ var t=_plan.t; openPlan('trip',{t:t}); }); }
+
+/* a calendar file with an alarm, for the web version: a page cannot wake up
+   on its own to remind anyone */
+function bookingIcs(t){ var p=PARK_BY_ID[t.pid], at=easternTime(bookingDay(t.from),7,0);
+  function z(d){ return d.toISOString().replace(/[-:]|\.\d{3}/g,''); } function txt(s){ return String(s).replace(/([\\;,])/g,'\\$1'); }
+  var title=TL('Booking opens')+': '+parkFull(p);
+  var lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ON site//EN','BEGIN:VEVENT','UID:'+t.id+'@katsuma.ca','DTSTAMP:'+z(new Date()),'DTSTART:'+z(at),'DTEND:'+z(new Date(at.getTime()+18e5)),
+    'SUMMARY:'+txt(title),'DESCRIPTION:'+txt(fmtRange(t.from,t.to)),'URL:https://reservations.ontarioparks.ca/',
+    'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-PT15M','DESCRIPTION:'+txt(title),'END:VALARM','END:VEVENT','END:VCALENDAR'];
+  return new File([lines.join('\r\n')+'\r\n'],'ON site booking '+bookingDay(t.from)+'.ics',{type:'text/calendar'}); }
+
+/* ---- the iPhone and iPad app: booking reminders and the widget ----
+   The page sends the whole list each time and the shell matches it, so a
+   deleted or booked trip takes its reminder with it. Permission is asked
+   only when Remind me is switched on. */
+var _remindState='unasked', _remindAsk=false, _shellT=null;
+function shellHandler(name){ try{ return window.webkit.messageHandlers[name]||null; }catch(e){ return null; } }
+function postReminders(ask){ var h=shellHandler('reminders'); if(!h) return;
+  var items=upcomingTrips().filter(function(t){ return t.remind&&!t.booked&&canBook(t)&&!bookingOpen(t); }).map(function(t){ var p=PARK_BY_ID[t.pid], top=shortlist(t.pid)[0];
+    return {id:t.id,day:bookingDay(t.from),hour:6,minute:45,title:LANG==='fr'?'Les réservations ouvrent à 7 h (HE)':'Booking opens at 7 a.m. Eastern',
+      body:parkFull(p)+', '+fmtRange(t.from,t.to)+(top?'. '+TL('First on your shortlist')+': '+top.cg+' '+top.s:'')+'.'}; });
+  try{ h.postMessage({ask:!!ask,items:items}); }catch(e){} }
+/* the shell's answer: 'granted', 'denied' or 'unasked' */
+window.onsiteReminderState=function(s){ _remindState=s;
+  if(_remindAsk&&s==='denied') showThemeToast('Notifications are off for ON site. Turn them on in the Settings app.',null,5000);
+  if(s!=='unasked') _remindAsk=false;
+  if(planSheet&&planSheet.classList.contains('on')&&_plan.view==='trip'&&!_plan.isNew){ var el=document.getElementById('tpRemind'); if(el) el.setAttribute('aria-checked',String(!!_plan.t.remind&&s!=='denied')); }
+  return true; };
+/* the widget: the next trips, and one photo of a site you like, a different
+   one each day */
+function widgetPhotoKey(){ var ks=Array.from(photoKeys).filter(function(k){ var q=k.split('#'); return q.length>=3&&PARK_BY_ID[q[0]]&&(isFav('sites',k)||wantOf(k)||sc('site',k)>=4); }).sort();
+  return ks.length?ks[Math.floor(Date.now()/864e5)%ks.length]:null; }
+function shrinkPhoto(src,max){ return new Promise(function(res){ var img=new Image(); img.onload=function(){ var s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)), c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round(img.naturalWidth*s)); c.height=Math.max(1,Math.round(img.naturalHeight*s)); c.getContext('2d').drawImage(img,0,0,c.width,c.height); res(c.toDataURL('image/jpeg',.7)); };
+  img.onerror=function(){ res(''); }; img.src=src; }); }
+async function postWidget(){ var h=shellHandler('widget'); if(!h) return;
+  var msg={lang:LANG,trips:upcomingTrips().slice(0,6).map(function(t){ var p=PARK_BY_ID[t.pid]; return {id:t.id,park:parkFull(p),place:t.site?TL('Site')+' '+t.site:(t.cg&&t.cg!==p.name?t.cg:''),from:t.from,to:tripEnd(t)}; }),photo:'',photoKey:'',photoTitle:'',photoPark:''};
+  var k=widgetPhotoKey(); if(k){ var l=await getPhotos(k), q=k.split('#'); if(l[0]&&l[0].data){ msg.photo=(await shrinkPhoto(l[0].data,900)).split(',')[1]||'';
+    if(msg.photo){ msg.photoKey=k; msg.photoTitle=TL('Site')+' '+q.slice(2).join('#'); msg.photoPark=parkFull(PARK_BY_ID[q[0]]); } } }
+  try{ h.postMessage(msg); }catch(e){} }
+function postShell(){ clearTimeout(_shellT); _shellT=setTimeout(function(){ postReminders(); postWidget(); },300); }
+/* leaving the app is when a new rating or photo reaches the widget */
+document.addEventListener('visibilitychange',function(){ if(document.hidden){ clearTimeout(_shellT); postReminders(); postWidget(); } });
+/* a tapped reminder or widget lands here */
+window.onsiteOpenTrip=function(id){ closeOverlays(); clearGSearch(); _jView='trips'; showTab('journal'); openTrip(id); return true; };
+window.onsiteOpenEntry=function(k){ var q=String(k).split('#'), p=PARK_BY_ID[q[0]]; if(!p||q.length<3||!p.campgrounds.some(function(c){ return c.id===q[1]; })) return true;
+  closeOverlays(); clearGSearch(); showTab('guide'); openPark(q[0],'view-parks'); openEntrySheet(k,'site'); return true; };
+
 /* ---- shared footer tab bar ---- */
 var LAST_TAB_BEFORE_SEARCH='guide';
-var TAB_SECTIONS={guide:'view-parks',favs:'view-favs',journal:'view-journal',more:'view-more',photos:'view-photos',about:'view-about',search:'view-search'};
-var ALL_VIEWS=['view-parks','view-park','view-favs','view-journal','view-more','view-shared','view-photos','view-about','view-search'];
+var TAB_SECTIONS={guide:'view-parks',favs:'view-favs',journal:'view-journal',more:'view-more',photos:'view-photos',about:'view-about',friends:'view-friends',search:'view-search'};
+var ALL_VIEWS=['view-parks','view-park','view-favs','view-journal','view-more','view-shared','view-photos','view-about','view-friends','view-search'];
+var MORE_SCREENS=['photos','about','friends'];   /* pushed from More, and back to it */
 var learnRendered=false;
 function setHeaderHidden(h){ var el=document.getElementById('iosHeader'); if(el) el.hidden=!!h; }
 /* blended headers: transparent at rest, frosted only once content actually runs
@@ -1954,8 +2487,8 @@ function showTab(tab){
     target.hidden=false;
     /* More's own screens push in from the right and back out to it, as in Settings */
     if(!reduceMotion()){
-      if((tab==='photos'||tab==='about')&&fromTab==='more'){ void target.offsetWidth; target.classList.add('view-anim','push'); }
-      else if(tab==='more'&&(fromTab==='photos'||fromTab==='about')){ void target.offsetWidth; target.classList.add('view-anim','pop'); } }
+      if(MORE_SCREENS.indexOf(tab)>=0&&fromTab==='more'){ void target.offsetWidth; target.classList.add('view-anim','push'); }
+      else if(tab==='more'&&MORE_SCREENS.indexOf(fromTab)>=0){ void target.offsetWidth; target.classList.add('view-anim','pop'); } }
   }
   setHeaderHidden(false);
   setTabActive(tab);
@@ -1965,11 +2498,12 @@ function showTab(tab){
   requestAnimationFrame(function(){ try{ window.scrollTo(0,0); }catch(e){} });
   if(tab==='guide'){ renderParks(); }
   if(tab==='favs'){ renderFavs(); }
-  if(tab==='more'){ if(typeof renderAppearancePanel==='function') renderAppearancePanel(); renderPhotoCount();
+  if(tab==='more'){ if(typeof renderAppearancePanel==='function') renderAppearancePanel(); renderPhotoCount(); renderFriendCount();
     if(!learnRendered){ renderLearn(); learnRendered=true; } }
   if(tab==='journal'){ renderJournal(); }
   if(tab==='photos'){ renderPhotosScreen(); }
   if(tab==='about'){ fillAboutStats(); }
+  if(tab==='friends'){ renderFriends(); }
 }
 function openSettings(){ showTab('more'); }
 function closeSettings(){}
@@ -1989,7 +2523,7 @@ function haptic(kind){
   buzz(kind==='medium'?14:8); }
 function reduceMotion(){ try{ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } }
 var CTX_SEL='.site[data-key]:not(.add-site), [data-cgrate], #parkRate, #parkList [data-park], #favsBody [data-park]:not([data-site]), #journalBody .jpark[data-pid] > .jpark-head';
-var CTX_ICON={ open:'chevron-right', star:'star', tent:'tent', heart:'heart', link:'link-out', share:'share', trash:'trash' };
+var CTX_ICON={ open:'chevron-right', star:'star', tent:'tent', heart:'heart', link:'link-out', share:'share', trash:'trash', calendar:'calendar' };
 function ctxTarget(type,k,cg,site){ return {type:type,k:k,cg:cg,site:site,trailName:null}; }
 /* run a change as the rating sheet would, against a target that is not open */
 function ctxApply(t,fn){ cur=ctxTarget(t.type,t.k,t.cg,t.site); var e=ensure(); fn(e);
@@ -2000,6 +2534,7 @@ function ctxSpec(el){
     var items=[{label:TL('Open'),icon:'open',run:function(){ openSheet('site',k,cg,s); }},
       {label:TL(w?'Remove from wishlist':'Add to wishlist'),icon:'star',run:function(){ ctxApply(t,function(e){ e.want=!w; }); if(!w&&v==null) showThemeToast(TL('Added to your wishlist.')); }},
       {label:TL(tr?'Not a trailer site':'Mark as trailer site'),icon:'tent',run:function(){ ctxApply(t,function(e){ if(tr) delete e.trailer; else e.trailer=true; }); if(typeof updateFootAll==='function') updateFootAll(); }}];
+    items.push({label:TL('Plan a trip here'),icon:'calendar',run:function(){ planTrip(curPark.id,cg,s); }});
     if(v!=null) items.push({label:TL('Share rating'),icon:'share',run:function(){ cur=ctxTarget('site',k,cg,s); shareRating(); }});
     if(v!=null) items.push({label:TL('Clear rating'),icon:'trash',destructive:true,run:function(){ ctxApply(t,function(e){ e.score=null; }); }});
     return {title:TL('Site')+' '+s,rate:{t:t,v:v},items:items}; }
@@ -2016,6 +2551,7 @@ function ctxSpec(el){
     var its=[{label:TL('Open'),icon:'open',run:function(){ if(host) openPark(pid,host); else openParkFromOutside(pid); }},
       {label:TL(fav?'Remove from favourites':'Add to favourites'),icon:'heart',destructive:fav,run:function(){ toggleFav('parks',pid);
         var vf=document.getElementById('view-favs'); if(vf&&!vf.hidden) renderFavs(); }}];
+    its.push({label:TL('Plan a trip'),icon:'calendar',run:function(){ planTrip(pid); }});
     if(p.url) its.push({label:TL('Official page'),icon:'link',run:function(){ window.open(p.url,'_blank','noopener'); }});
     return {title:p.name,items:its}; }
   return null; }
@@ -2156,23 +2692,27 @@ var ISSUES='<a href="https://github.com/katsuma0/on-site/issues" target="_blank"
 var LEGAL_PAGES={
   privacy:{t:'Privacy policy',h:''
     +'<p><b>The short version.</b> There are no accounts, no advertising and no analytics. Nothing you write, rate or photograph is sent to me. It is stored on this device and it stays here. I cannot read it and I never see that it exists.</p>'
-    +'<p><b>What the app stores.</b> Your ratings, notes, wishlist marks and photos, your favourites and your settings. All of it is kept on this device, '+(IN_APP?'inside the app':'in this browser’s storage')+'.</p>'
-    +'<p><b>What leaves this device.</b> Nothing is sent to me. A backup you export goes only where you send it. '
+    +'<p><b>What the app stores.</b> Your ratings, tags, notes, wishlist marks and photos, your trips and packing list, any friends’ ratings you add, your favourites and your settings. All of it is kept on this device, '+(IN_APP?'inside the app':'in this browser’s storage')+'.</p>'
+    +'<p><b>What leaves this device.</b> Nothing is sent to me. A backup or a ratings file goes only where you send it. '
       +(IN_APP?'The Map tab is Apple Maps: when you are online it loads map images from Apple, under Apple’s privacy policy, and it never sends Apple your journal. Everything else makes no network requests and works the same in airplane mode. A link to an official park page or to katsuma.ca opens in Safari.'
               :'The web version is served from GitHub Pages, which keeps ordinary server logs. A link to an official park page opens that site.')+'</p>'
-    +(IN_APP?'<p><b>Home Screen search.</b> So you can find a park by searching from the Home Screen, the app adds the names of the parks in its guide to this device’s search index. Your own ratings, notes and photos are never added. You can turn this off for ON site in the Settings app.</p>':'')
-    +'<p><b>Permissions.</b> The camera and photo library are used only when you attach a photo to a site, and a photo is saved to your library only when you choose to save it. The app never asks for your location. If you decline, everything else still works'+(IN_APP?', and you can change your mind in the Settings app at any time':'')+'.</p>'
+    +(IN_APP?'<p><b>Home Screen search.</b> So you can find a park by searching from the Home Screen, the app adds the names of the parks in its guide to this device’s search index. Your own ratings, notes and photos are never added. You can turn this off for ON site in the Settings app.</p>'
+      +'<p><b>Widget.</b> If you add the Home Screen widget, it shows your next trip or a photo of a site you like, so anyone who can see your screen can see it. The app keeps a small copy of both on this device for the widget to read.</p>':'')
+    +'<p><b>Permissions.</b> The camera and photo library are used only when you attach a photo to a site, and a photo is saved to your library only when you choose to save it. '
+      +(IN_APP?'Your location is asked for only when you tap Near me on the Map tab. It is used on this device to find the closest parks and is never stored or sent. Notifications are asked for only when you turn on a booking reminder, and the reminder is made on this device. ':'The app never asks for your location. ')+'If you decline, everything else still works'+(IN_APP?', and you can change your mind in the Settings app at any time':'')+'.</p>'
     +'<p><b>Keeping and deleting.</b> Your data is kept until you delete it. More, then Your data, then Reset all data removes everything, and '+(IN_APP?'deleting the app':'clearing this site’s data')+' does the same. Export a backup writes your whole journal to one file, and Import a backup reads it back on any device, replacing what is there. There is no server copy, so nothing can be recovered once it is gone.</p>'
     +'<p><b>Children.</b> The app is safe for a child to use. Nothing in it collects personal information from anyone, of any age.</p>'
     +'<p>The full policy is at '+siteLink('privacy.html')+'. Questions: '+MAIL+'.</p>',
     hFr:''
     +'<p><b>La version courte.</b> Il n’y a aucun compte, aucune publicité et aucune analyse d’audience. Rien de ce que vous écrivez, notez ou photographiez ne m’est envoyé. C’est stocké sur cet appareil et cela y reste. Je ne peux pas le lire et je ne vois jamais que cela existe.</p>'
-    +'<p><b>Ce que l’application stocke.</b> Vos évaluations, vos notes, vos marques de liste de souhaits et vos photos, vos favoris et vos réglages. Tout cela est conservé sur cet appareil, '+(IN_APP?'dans l’application':'dans le stockage de ce navigateur')+'.</p>'
-    +'<p><b>Ce qui quitte cet appareil.</b> Rien ne m’est envoyé. Une sauvegarde que vous exportez va seulement là où vous l’envoyez. '
+    +'<p><b>Ce que l’application stocke.</b> Vos évaluations, vos étiquettes, vos notes, vos marques de liste de souhaits et vos photos, vos séjours et votre liste de bagages, les évaluations d’amis que vous ajoutez, vos favoris et vos réglages. Tout cela est conservé sur cet appareil, '+(IN_APP?'dans l’application':'dans le stockage de ce navigateur')+'.</p>'
+    +'<p><b>Ce qui quitte cet appareil.</b> Rien ne m’est envoyé. Une sauvegarde ou un fichier d’évaluations va seulement là où vous l’envoyez. '
       +(IN_APP?'L’onglet Carte est Plans d’Apple : quand vous êtes en ligne, il charge les images de la carte depuis Apple, selon la politique de confidentialité d’Apple, et il n’envoie jamais votre journal à Apple. Tout le reste ne fait aucune requête réseau et fonctionne de la même façon en mode avion. Un lien vers une page officielle d’un parc ou vers katsuma.ca s’ouvre dans Safari.'
               :'La version Web est servie par GitHub Pages, qui conserve des journaux de serveur ordinaires. Un lien vers une page officielle d’un parc ouvre ce site.')+'</p>'
-    +(IN_APP?'<p><b>Recherche de l’écran d’accueil.</b> Pour que vous puissiez trouver un parc en cherchant depuis l’écran d’accueil, l’application ajoute le nom des parcs de son guide à l’index de recherche de cet appareil. Vos propres évaluations, notes et photos n’y sont jamais ajoutées. Vous pouvez désactiver cette fonction pour ON site dans l’app Réglages.</p>':'')
-    +'<p><b>Autorisations.</b> L’appareil photo et la photothèque ne sont utilisés que lorsque vous joignez une photo à un emplacement, et une photo n’est enregistrée dans votre photothèque que si vous choisissez de l’enregistrer. L’application ne demande jamais votre position. Si vous refusez, tout le reste fonctionne quand même'+(IN_APP?', et vous pouvez changer d’avis dans l’app Réglages à tout moment':'')+'.</p>'
+    +(IN_APP?'<p><b>Recherche de l’écran d’accueil.</b> Pour que vous puissiez trouver un parc en cherchant depuis l’écran d’accueil, l’application ajoute le nom des parcs de son guide à l’index de recherche de cet appareil. Vos propres évaluations, notes et photos n’y sont jamais ajoutées. Vous pouvez désactiver cette fonction pour ON site dans l’app Réglages.</p>'
+      +'<p><b>Widget.</b> Si vous ajoutez le widget à l’écran d’accueil, il montre votre prochain séjour ou une photo d’un emplacement que vous aimez, et toute personne qui voit votre écran peut le voir. L’application en garde une petite copie sur cet appareil pour que le widget puisse la lire.</p>':'')
+    +'<p><b>Autorisations.</b> L’appareil photo et la photothèque ne sont utilisés que lorsque vous joignez une photo à un emplacement, et une photo n’est enregistrée dans votre photothèque que si vous choisissez de l’enregistrer. '
+      +(IN_APP?'Votre position est demandée seulement quand vous touchez Près de moi dans l’onglet Carte. Elle sert sur cet appareil à trouver les parcs les plus proches, et elle n’est jamais conservée ni envoyée. Les notifications sont demandées seulement quand vous activez un rappel de réservation, et le rappel est créé sur cet appareil. ':'L’application ne demande jamais votre position. ')+'Si vous refusez, tout le reste fonctionne quand même'+(IN_APP?', et vous pouvez changer d’avis dans l’app Réglages à tout moment':'')+'.</p>'
     +'<p><b>Conservation et suppression.</b> Vos données sont conservées jusqu’à ce que vous les supprimiez. Plus, puis Vos données, puis Réinitialiser toutes les données efface tout, et '+(IN_APP?'supprimer l’application':'effacer les données de ce site')+' fait de même. Exporter une sauvegarde écrit tout votre journal dans un seul fichier, et Importer une sauvegarde le relit sur n’importe quel appareil, en remplaçant ce qui s’y trouve. Il n’y a aucune copie sur un serveur, donc rien ne peut être récupéré une fois que c’est parti.</p>'
     +'<p><b>Enfants.</b> L’application peut être utilisée sans danger par un enfant. Rien en elle ne recueille de renseignements personnels de quiconque, à tout âge.</p>'
     +'<p>La politique complète se trouve à '+siteLink('privacy.html')+'. Questions : '+MAIL+'.</p>'},
@@ -2180,7 +2720,7 @@ var LEGAL_PAGES={
     +'<p><b>Safety first.</b> This app is a reference, not safety equipment. It cannot call for help. Carry a way to reach emergency services where you are going, and tell someone your plan. Park and site details are approximate.</p>'
     +'<p><b>Your content is yours.</b> What you write, rate and photograph belongs to you. It is stored on your device and never sent to me, so I acquire no rights to it.</p>'
     +'<p><b>Acceptable use.</b> Do not use the app to break the law, to harass anyone, or to harm a park. Do not photograph occupied sites, and leave a site the way you would want to find it.</p>'
-    +'<p><b>No warranty.</b> The app is provided as it is, free of charge, with no warranty of any kind. Park information can be incomplete or out of date. Book through Ontario Parks’ official site.</p>'
+    +'<p><b>No warranty.</b> The app is provided as it is, free of charge, with no warranty of any kind. Park information can be incomplete or out of date. Booking dates are worked out from Ontario Parks’ published rule, so check their official site, and book there.</p>'
     +'<p><b>Data loss.</b> Everything is stored on your device and nothing is backed up to a server, so your journal can be lost if you '+(IN_APP?'delete the app or lose the device':'clear this site’s data or lose the device')+'. Export a backup regularly.</p>'
     +'<p><b>Not affiliated.</b> This is an independent app, not made by or endorsed by Ontario Parks, the Government of Ontario or Apple.</p>'
     +'<p>The full terms are at '+siteLink('terms.html')+'. These terms are governed by the laws of Ontario, Canada.</p>',
@@ -2188,13 +2728,15 @@ var LEGAL_PAGES={
     +'<p><b>La sécurité d’abord.</b> Cette application est une référence, pas un équipement de sécurité. Elle ne peut pas appeler à l’aide. Emportez un moyen de joindre les services d’urgence là où vous allez, et dites à quelqu’un votre plan. Les renseignements sur les parcs et les emplacements sont approximatifs.</p>'
     +'<p><b>Votre contenu vous appartient.</b> Ce que vous écrivez, notez et photographiez vous appartient. C’est stocké sur votre appareil et jamais envoyé à moi, donc je n’acquiers aucun droit dessus.</p>'
     +'<p><b>Utilisation acceptable.</b> N’utilisez pas l’application pour enfreindre la loi, pour harceler qui que ce soit, ou pour nuire à un parc. Ne photographiez pas les emplacements occupés, et laissez un emplacement tel que vous voudriez le trouver.</p>'
-    +'<p><b>Aucune garantie.</b> L’application est fournie telle quelle, gratuitement, sans aucune garantie d’aucune sorte. Les renseignements sur les parcs peuvent être incomplets ou périmés. Réservez par le site officiel de Parcs Ontario.</p>'
+    +'<p><b>Aucune garantie.</b> L’application est fournie telle quelle, gratuitement, sans aucune garantie d’aucune sorte. Les renseignements sur les parcs peuvent être incomplets ou périmés. Les dates de réservation sont calculées selon la règle publiée par Parcs Ontario : vérifiez sur leur site officiel, et réservez-y.</p>'
     +'<p><b>Perte de données.</b> Tout est stocké sur votre appareil et rien n’est sauvegardé sur un serveur, donc votre journal peut être perdu si vous '+(IN_APP?'supprimez l’application ou perdez l’appareil':'effacez les données de ce site ou perdez l’appareil')+'. Exportez une sauvegarde régulièrement.</p>'
     +'<p><b>Sans affiliation.</b> Il s’agit d’une application indépendante, qui n’est ni conçue ni approuvée par Parcs Ontario, le gouvernement de l’Ontario ou Apple.</p>'
     +'<p>Les conditions complètes se trouvent à '+siteLink('terms.html')+'. Ces conditions sont régies par les lois de l’Ontario, au Canada.</p>'},
   support:{t:'Support',h:''
     +'<p><b>Reach me.</b> Email '+MAIL+' and I will reply. Problems can also be filed at '+ISSUES+'.</p>'
     +'<p><b>Moving to a new device.</b> On the old device: More, then Your data, then Export a backup. Send that file to yourself. On the new device: More, then Your data, then Import a backup, and pick the file. Importing replaces what is on that device, so do it before you start rating there.</p>'
+    +'<p><b>Sharing ratings with a friend.</b> More, then Friends’ ratings, then Share my ratings makes a file to send. They add it on the same screen, and your scores appear beside theirs under the name they choose. Nothing of theirs is replaced.</p>'
+    +'<p><b>Booking reminders.</b> Open the Journal, then Trips, and plan a trip. '+(IN_APP?'Turn on Remind me and a notification arrives at 6:45 a.m. Eastern the morning booking opens. No notification? Check that they are on for ON site in the Settings app.':'Add a reminder to my calendar saves a calendar file with an alert 15 minutes before booking opens.')+'</p>'
     +'<p><b>'+(IN_APP?'Deleted the app?':'Cleared your browser’s data?')+'</b> The journal went with it, because nothing is stored on a server. Export a backup before you '+(IN_APP?'delete the app':'clear your data')+' or change devices. I have no copy and cannot recover anything.</p>'
     +'<p><b>No signal?</b> '+(IN_APP?'Everything works offline, in airplane mode too. Only the map images need a connection; the park pins show either way.':'Every park, site and rating works offline once the app has loaded.')+'</p>'
     +(IN_APP?'<p><b>Updates.</b> Updates come through the App Store, and your journal stays in place when the app updates.</p>'
@@ -2204,6 +2746,8 @@ var LEGAL_PAGES={
     hFr:''
     +'<p><b>Me joindre.</b> Écrivez à '+MAIL+' et je répondrai. Les problèmes peuvent aussi être signalés à '+ISSUES+'.</p>'
     +'<p><b>Passer à un nouvel appareil.</b> Sur l’ancien appareil : Plus, puis Vos données, puis Exporter une sauvegarde. Envoyez-vous ce fichier. Sur le nouvel appareil : Plus, puis Vos données, puis Importer une sauvegarde, et choisissez le fichier. L’importation remplace ce qui se trouve sur cet appareil, alors faites-la avant de commencer à noter.</p>'
+    +'<p><b>Partager ses évaluations avec un ami.</b> Plus, puis Évaluations d’amis, puis Partager mes évaluations crée un fichier à envoyer. Votre ami l’ajoute sur le même écran, et vos notes apparaissent à côté des siennes sous le nom de son choix. Rien n’est remplacé chez lui.</p>'
+    +'<p><b>Rappels de réservation.</b> Ouvrez le Journal, puis Séjours, et planifiez un séjour. '+(IN_APP?'Activez Me le rappeler et une notification arrive à 6 h 45, heure de l’Est, le matin où les réservations ouvrent. Pas de notification ? Vérifiez qu’elles sont activées pour ON site dans l’app Réglages.':'Ajouter un rappel à mon calendrier enregistre un fichier de calendrier avec une alerte 15 minutes avant l’ouverture des réservations.')+'</p>'
     +'<p><b>'+(IN_APP?'Vous avez supprimé l’application ?':'Vous avez effacé les données du navigateur ?')+'</b> Le journal est parti avec elle, car rien n’est stocké sur un serveur. Exportez une sauvegarde avant de '+(IN_APP?'supprimer l’application':'effacer vos données')+' ou de changer d’appareil. Je n’ai aucune copie et ne peux rien récupérer.</p>'
     +'<p><b>Pas de signal ?</b> '+(IN_APP?'Tout fonctionne hors ligne, en mode avion aussi. Seules les images de la carte ont besoin d’une connexion ; les repères des parcs s’affichent dans tous les cas.':'Chaque parc, emplacement et évaluation fonctionne hors ligne une fois l’application chargée.')+'</p>'
     +(IN_APP?'<p><b>Mises à jour.</b> Les mises à jour arrivent par l’App Store, et votre journal reste en place quand l’application se met à jour.</p>'
@@ -2245,7 +2789,7 @@ makeSheetSwipe(sheet,closeSheet);
 /* ================= boot ================= */
 (async function(){
   applyAppearance(); applyLang();
-  buildDots(); load(); migrateAlgonquin(); migrateScale5(); migratePinsToFavs();
+  buildDots(); load(); loadFriends(); migrateAlgonquin(); migrateScale5(); migratePinsToFavs();
   loadParksEmbedded(); buildSearchIndex(); wireGlobalSearch(); renderAppearancePanel();
   renderParks();                 /* instant first paint, no network wait */
   await loadPhotoIndex();        /* fast local IndexedDB */
@@ -2253,6 +2797,7 @@ makeSheetSwipe(sheet,closeSheet);
   renderParks();                 /* photos now count toward My parks */
   refreshParksFromNetwork();     /* background: pick up any hosted data update */
   postSpotlight();               /* iPhone app: parks for the Home Screen search */
+  postShell();                   /* iPhone app: booking reminders and the widget */
 })();
 /* the system hands the app a park: iPhone search, a #park= link or a sibling
    app. Whatever is on screen gives way, and the park opens on the Parks tab
@@ -2288,7 +2833,7 @@ if(NATIVE_TABS){
   }catch(e){}
   postModalState(); }
 window.onsiteShowTab=function(tab){ closeOverlays(); hideThemeToast(); if(tab!=='search') clearGSearch(); showTab(tab); return true; };
-window.onsiteShowRegion=function(region){ closeOverlays(); clearGSearch(); regionFilter=region; showTab('guide'); return true; };
+window.onsiteShowRegion=function(region){ closeOverlays(); clearGSearch(); parkHas=[]; regionFilter=region; showTab('guide'); return true; };
 /* what the map needs to colour its pins: favourite and visited parks */
 window.onsiteMapState=function(){
   return JSON.stringify({ fav:PARKS.filter(function(p){ return isFav('parks',p.id); }).map(function(p){ return p.id; }),
