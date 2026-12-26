@@ -18,10 +18,11 @@ and a paid Apple Developer account:
 
 2. Click the blue project icon, pick the ONsite target, open
    **Signing & Capabilities**, tick **Automatically manage signing** and
-   choose your team. Keep the bundle ID `ca.katsuma.onsite`: it is the
+   choose your team, then do the same for the ONsiteWidget target. Keep the
+   bundle ID `ca.katsuma.onsite`: it is the
    App Store app's identity and cannot change after the first upload. (For a
    throwaway test on a free Personal Team you can change it, but never commit
-   that.)
+   that. A Personal Team may also refuse the App Group the widget reads.)
 
 3. If Xcode offers **Update to recommended settings**, untick **User Script
    Sandboxing**: the build phase that copies the web app fails with it on.
@@ -57,6 +58,16 @@ and a paid Apple Developer account:
   page sends the list after it loads and again when the language changes.
   `App.swift` hands a picked result, or a Search in App query, back to the
   page through `WebRouter`.
+- `Reminders.swift` files the booking reminders as local notifications. The
+  page works out the day and the wording and sends the whole list
+  (`reminders`); permission is asked for only when Remind me is turned on.
+- `NearMe.swift` is the Near me button and card on the map. Location is asked
+  for on that tap, read once, compared with the pins, and forgotten.
+- `Widget/` is the Home Screen and Lock Screen widget, its own target. The
+  page sends the next trips and one photo (`widget`), `WidgetFeed.swift` puts
+  them in the App Group `group.ca.katsuma.onsite`, and the widget reads them
+  from there. A tap comes back as an `onsite://` link through `WebRouter`.
+  `WidgetStore.swift` is compiled into both targets.
 - The in-app theme (Auto, Light, Dark) and language reach the shell too, so
   the status bar, alerts and share sheet match the page.
 - Links to official park pages, katsuma.ca and on-fishing open in Safari;
@@ -65,6 +76,7 @@ and a paid Apple Developer account:
   (`InfoPlist.strings`), with the English copies also set as
   `INFOPLIST_KEY_*` build settings. `App/Info.plist` holds only what build
   settings cannot: one window on iPad, the launch colour and Search in App.
+  The widget's own words are in `Widget/en.lproj` and `Widget/fr.lproj`.
 - `Logo/ONsite-logo.png` is the icon's source. The 1024 px PNG in
   `Assets.xcassets` and the web icons (`icon-192.png`, `icon-512.png`,
   `apple-touch-icon.png`) are scaled from it, with no transparency.
@@ -79,4 +91,5 @@ or `statsearch` into the Parks search.
 
 Bump `APP_VERSION` in `app.js` and `MARKETING_VERSION` in the project
 together (`node tools/check.js` checks they match), raise
-`CURRENT_PROJECT_VERSION` for every upload, then Product, Archive.
+`CURRENT_PROJECT_VERSION` for every upload, then Product, Archive. The app and
+the widget carry the same two numbers, in all four configurations.

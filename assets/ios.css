@@ -2151,7 +2151,7 @@ html.native-tabs body:has(> .ios-tabbar) {
 :root .ios-row:active, :root .ctx-item:active { transition: none; }
 /* buttons spring: down quickly, back with a little overshoot */
 :root :is(.fchip, .chip, .seg-opt, .segmented > button, .btn-share, .pa-btn, .want-btn, .cg-rate, .favpill, .official, .fmz,
-  .btn-clear, .btn-done, .btn-all, .foot-share, .site, .dot, .extra-toggle, .acct-back, .backbtn, .ios-glass-btn, .search-cancel) {
+  .btn-clear, .btn-done, .btn-all, .foot-share, .site, .dot, .extra-toggle, .acct-back, .backbtn, .ios-glass-btn, .search-cancel, .jf-clear) {
   transition: transform .45s var(--spring), background-color .2s, color .2s, box-shadow .2s;
 }
 :root :is(.fchip, .chip, .seg-opt, .segmented > button, .btn-share, .pa-btn, .want-btn, .cg-rate, .favpill, .official, .fmz,
@@ -2241,3 +2241,110 @@ body > .ios-header, body > .ios-header.scrolled, body > .ios-header.is-scrolled,
   padding: 0 var(--row-pad) 10px;
 }
 :root .az-sec { scroll-margin-top: calc(var(--sa-top) + 64px); }
+
+/* =====================================================================
+   v1.1: tags, the park filter, trips, packing, the shortlist, friends.
+   Everything here reuses the rows, chips and sheets above; these rules
+   only place them.
+   ===================================================================== */
+/* a line that may wrap: names and explanations in the new rows run long in
+   French and at the larger text sizes */
+.ios-row-title.wraps, .ios-row-sub.wraps { white-space: normal; overflow: visible; }
+.ios-row-value.small { font-size: var(--fs-footnote); letter-spacing: var(--ls-footnote); }
+.ios-row-title.act { color: var(--tint-text); }
+.ios-row > .act-i { width: 20px; height: 20px; flex: none; margin-left: auto; color: var(--tint-text); }
+.ios-row .tr-rate { flex: none; margin-left: auto; min-width: 44px; padding: 6px 10px; }
+.ios-row .tr-rate + .ios-chevron { margin-left: 8px; }
+.ios-row .remove { color: var(--red-text); }
+.ios-row .wstar { color: var(--orange-text); margin-right: 5px; }
+a.ios-row { text-decoration: none; }
+.sheet a.ios-row { color: var(--label); }
+
+/* the Journal's two halves */
+#journalSeg { margin: 8px 0 var(--stack); }
+
+/* site tags: one line that scrolls sideways to the sheet's edges */
+.tagstrip {
+  display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain;
+  margin: 6px 0 0; padding: 8px 0;
+  scrollbar-width: none; touch-action: pan-x;
+}
+.tagstrip::-webkit-scrollbar { display: none; }
+.tagstrip[hidden], .facts[hidden] { display: none; }
+.tagstrip .fchip { flex: none; font-size: var(--fs-footnote); }
+
+/* what the sheet already knows: your stays, your friends' scores */
+.facts { margin-top: 8px; background: var(--card); border-radius: var(--r-sm); }
+.fact { position: relative; display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; font-size: var(--fs-footnote); line-height: var(--lh-footnote); color: var(--label-2); }
+.fact + .fact::before { content: ""; position: absolute; top: 0; left: 14px; right: 14px; height: .5px; background: var(--sep); }
+.fact svg { width: 18px; height: 18px; flex: none; }
+.fact > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.fact b { color: var(--label); font-weight: 600; }
+.fact p { margin: 4px 0 0; color: var(--label); white-space: pre-wrap; }
+.fact .tr-rate { min-width: 44px; padding: 5px 10px; margin: -3px 0; }
+
+/* a friend's score on a site you have not rated: a dot in the top corner */
+.site .fdot { position: absolute; top: 5px; left: 5px; width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--card); }
+
+/* the park filter's own chip leads the regions */
+.fchip--has svg { width: 15px; height: 15px; }
+
+/* the plan sheet */
+#planSheet { padding-bottom: 0; }
+#planSheet .sheet-foot { position: sticky; bottom: 0; z-index: 2; background: var(--bg); margin: 0 -16px;
+  padding: 12px 16px calc(24px + env(safe-area-inset-bottom)); }
+#planSheet.kb { padding-bottom: 12px; }
+#planSheet.kb .sheet-foot { position: static; padding: 0; margin: 0; }
+.plan-head { display: flex; align-items: center; gap: var(--gap-l); margin: 0 0 var(--stack); }
+.plan-head .acct-back { margin: 0; }
+.plan-head [hidden] { display: none; }
+.plan-names { flex: 1; min-width: 0; }
+.plan-names .kind { text-transform: none; letter-spacing: var(--ls-footnote); }
+.sheet .plan-names h2.d-title { font-size: var(--fs-title2); line-height: var(--lh-title2); letter-spacing: var(--ls-title2); margin: 0; }
+.plan-head .jf-clear { margin: 0; font-size: var(--fs-body); }
+.plan-lead { margin: 0 0 var(--stack); padding: 0 var(--row-pad); font-size: var(--fs-footnote); line-height: var(--lh-footnote); color: var(--label-2); }
+.plan-rank { flex: none; min-width: 20px; color: var(--label-2); font-size: var(--fs-subhead); font-weight: 600; }
+#planBody .ios-group { margin-left: 0; margin-right: 0; }
+#planBody .ios-group-foot { margin-left: 0; margin-right: 0; }
+#planBody .ios-group:last-child { margin-bottom: 8px; }
+#planBody .ios-row:has(> .plan-pick, > .plan-date, > .plan-text) { padding-top: 2px; padding-bottom: 2px; }
+#planBody .seclabel:first-child { margin-top: 0; }
+#planBody .ios-row-title { flex: none; max-width: 100%; }
+#planBody .ios-row-body .ios-row-title, #planBody .pack .ios-row-title, #planBody [data-off] .ios-row-title { flex: 1; min-width: 0; }
+/* fields that read as a row's value, as in Calendar's new event */
+.plan-pick, .plan-date, .plan-text {
+  -webkit-appearance: none; appearance: none;
+  min-width: 0; min-height: var(--ctl); margin: 0; padding: 0; border: 0; border-radius: 0; background: none; outline: none;
+  font: 400 max(16px, var(--fs-body))/1.3 var(--font-sys); color: var(--tint-text);
+}
+.plan-pick { flex: 1; text-align: right; text-align-last: right; text-overflow: ellipsis; }
+.plan-date { flex: none; margin-left: auto; text-align: right; min-width: 9em; }
+.plan-date::-webkit-date-and-time-value { text-align: right; }
+.plan-date:disabled { opacity: .4; }
+.plan-text { flex: 1; color: var(--label); }
+.plan-text.end { text-align: right; }
+.plan-text::placeholder { color: var(--label-2); }
+.plan-pick option { color: var(--label); background: var(--card); }
+.plan-pick:focus-visible, .plan-date:focus-visible { outline: 2px solid var(--tint); outline-offset: -2px; border-radius: 6px; }
+.has-chips { display: flex; flex-wrap: wrap; gap: 10px 8px; }
+.has-chips .fchip { max-width: 100%; }
+.has-chips .fchip .fct { white-space: normal; text-align: start; }
+/* a trip's name shares its line with the countdown; the lines under it get
+   the whole width */
+.trip-top { display: flex; align-items: baseline; gap: 12px; }
+.trip-top .ios-row-title { flex: 1; min-width: 0; }
+.sheet-foot .plan-left { margin: 0 auto 0 0; }
+.sheet-foot .plan-right { margin-left: auto; }
+.sheet-foot .btn-clear + .btn-done.plan-right { margin-left: 0; }
+.sheet-foot .plan-count { margin-right: auto; font: 400 var(--fs-subhead)/1.2 var(--font-sys); color: var(--label-2); }
+.sheet-foot .btn-clear { min-height: var(--ctl); }
+.sheet-foot .quiet { color: var(--tint-text); }
+.sheet-foot .btn-done.quiet { margin-left: auto; background: var(--fill-strong); }
+.sheet-foot .btn-done.quiet:active { background: var(--fill); }
+
+/* a packing row: an empty ring that fills with a check */
+.pack .tick { flex: none; width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--label-3); display: flex; align-items: center; justify-content: center; color: transparent; transition: background .2s, box-shadow .2s; }
+.pack .tick svg { width: 14px; height: 14px; stroke-width: 3; }
+.pack[aria-checked="true"] .tick { background: var(--tint-fill); box-shadow: none; color: var(--on-tint); }
+.pack[aria-checked="true"] .ios-row-title { color: var(--label-2); }
+:root .ios-row.pack + .ios-row.pack::before { left: calc(var(--row-pad) + 36px); }

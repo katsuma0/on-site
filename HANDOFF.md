@@ -55,28 +55,38 @@ katsuma.ca/on-fishing. on-wildlife is not active.
   everything touchable, haptics on meaningful taps, and never enough bounce
   to show an edge behind a page.
 
-## 3. What is in the app (v1.0)
+## 3. What is in the app (v1.1)
 
-- **Parks:** every park A to Z with a letter rail, a region filter, and one
-  search box that finds parks, campgrounds, sites ("Hemlock 112") and trails.
+- **Parks:** every park A to Z with a letter rail, a region filter, a filter
+  for what a park has (showers, a pet beach, electrical sites), and one search
+  box that finds parks, campgrounds, sites ("Hemlock 112"), trails, and your
+  own notes and tags.
   Parks show up in the iPhone and iPad Home Screen search too.
 - **Park page:** park rating, campgrounds with site grids coloured by score,
   wishlist, top sites, stats (once something is rated), trails, and About:
   the blurb, facilities, fishing (with a link to on-fishing for the zone) and
   the official park page. Favourite pill, and a reset row for that park.
-- **Rating sheet:** 0 to 5, Wishlist, Trailer site, then "Add a note or
+- **Rating sheet:** 0 to 5, Wishlist, Trailer site, tags (quiet, shady, near
+  water and so on), then "Add a note or
   photo" with the camera or the photo library. Typing stays above the
   keyboard. A share button at the bottom left sends the rating as a line of
   text (park, campground, site, score) through the iOS share sheet.
 - **Map (app only):** Apple Maps with a pin for each of the 116 visitable
   provincial parks; a tapped pin opens the park in the app or its official
-  page.
+  page. Near me lists the five closest.
 - **Favourites:** favourite parks, favourite sites, and visited parks that
   are not already favourites.
 - **Journal:** everything rated, with filters (score, wishlist, notes,
   photos) and sorting, built for deciding what to book. Each park is a row
   like the Parks list, "N sites rated" under the name, with its average as a
   five-cell meter at the right. Stars mean wishlist and nothing else.
+- **Trips:** the other half of the Journal. A park and dates, with the morning
+  booking opens, a reminder, a shortlist of your best sites, and a packing
+  list for a tent or a trailer. Past stays sit under it.
+- **Friends' ratings:** swap a file with the people you camp with, and their
+  scores show beside yours. No account, no server.
+- **Widget (app only):** counts down to the next trip, or shows a photo of a
+  site you liked.
 - **More:** Learn (bear safety, ticks, campfires, leave no trace, wildlife on
   the roads, cold water), Appearance (theme, text size S to XL, language,
   Car/tent or RV/trailer), Your data (export, import, reset), About, and
@@ -138,6 +148,10 @@ for history only.
 1.0 is the first App Store release, ready to be built in Xcode and
 submitted: a native Liquid Glass tab bar, Apple Maps with every park, the
 look of iOS, no Profile, and the ON site logo as its icon.
+1.1 adds trips and booking reminders, the packing list, tags, the park
+filter, the shortlist, friends' ratings, note search, Near me and the widget.
+Its Swift has not been built in Xcode yet, so that comes first.
+
 Everything that can be done in the repo is done: Home Screen search, French
 throughout (permission prompts included), accurate privacy, terms and
 support pages inside the app, one window on iPad, iOS 17 or later, the

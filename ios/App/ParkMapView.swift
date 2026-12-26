@@ -4,10 +4,12 @@
    tent, and a park the guide does not cover yet is a grey leaf. Tapping a
    pin raises a glass card with what the park offers and a way in: the
    park's page in the app, Algonquin's campgrounds, or the official page.
-   No location is asked for; the map opens framed on Ontario. */
+   The map opens framed on Ontario. Near me (NearMe.swift) lists the closest
+   parks; location is asked for only when it is tapped. */
 
 import SwiftUI
 import MapKit
+import UIKit
 
 struct ParkMapView: View {
     @ObservedObject var shell = ShellState.shared
@@ -16,6 +18,7 @@ struct ParkMapView: View {
 
     @State private var position: MapCameraPosition = .region(ParkMapView.ontario)
     @State private var selection: String?
+    @StateObject private var near = NearMe()
     @Environment(\.openURL) private var openURL
 
     init(barClearance: CGFloat = 0) {
@@ -40,6 +43,7 @@ struct ParkMapView: View {
                     .tint(tint(for: park))
                     .tag(park.slug)
             }
+            if !near.closest.isEmpty { UserAnnotation() }
         }
         .mapStyle(.standard(elevation: .realistic, pointsOfInterest: .excludingAll))
         .mapControls {
@@ -58,6 +62,17 @@ struct ParkMapView: View {
                     .padding(.bottom, 12)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                     .id(park.slug)
+            } else if !near.closest.isEmpty {
+                NearCard(parks: near.closest, lang: shell.language,
+                         onPick: { park in selection = park.slug },
+                         onClose: { withAnimation(.snappy) { near.clear() } })
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 12)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            } else {
+                NearMeButton(lang: shell.language, searching: near.searching) { near.find() }
+                    .padding(.bottom, 12)
+                    .transition(.opacity)
             }
         }
         // after the overlay, so the card, the controls and Apple's legal
@@ -68,6 +83,34 @@ struct ParkMapView: View {
         .onChange(of: shell.tab) { _, tab in
             if tab == .map { shell.refreshMapState() }
         }
+        .onChange(of: near.closest.map { $0.id }) { _, _ in
+            if let area = near.area { withAnimation(.easeInOut) { position = .rect(area) } }
+        }
+        .alert(problemTitle, isPresented: hasProblem) {
+            if near.problem == .off, let settings = URL(string: UIApplication.openSettingsURLString) {
+                Button(fr ? "Ouvrir Réglages" : "Open Settings") { openURL(settings) }
+            }
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(problemText)
+        }
+    }
+
+    private var fr: Bool { shell.language == "fr" }
+
+    private var hasProblem: Binding<Bool> {
+        Binding(get: { near.problem != nil }, set: { if !$0 { near.problem = nil } })
+    }
+    private var problemTitle: String {
+        near.problem == .off
+            ? (fr ? "La position est désactivée" : "Location is off")
+            : (fr ? "Position introuvable" : "No location found")
+    }
+    private var problemText: String {
+        near.problem == .off
+            ? (fr ? "Activez la position pour ON site dans l’app Réglages pour voir les parcs les plus proches."
+                  : "Turn on location for ON site in the Settings app to see the closest parks.")
+            : (fr ? "Réessayez à ciel ouvert." : "Try again with a clear view of the sky.")
     }
 
     private func open(_ park: MapPark) {

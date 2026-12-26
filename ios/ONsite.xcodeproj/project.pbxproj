@@ -18,7 +18,39 @@
 		B00000000000000000000009 /* TabShell.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000012 /* TabShell.swift */; };
 		B00000000000000000000010 /* ParkMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000013 /* ParkMapView.swift */; };
 		B00000000000000000000011 /* MapParks.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000014 /* MapParks.swift */; };
+		B00000000000000000000012 /* Reminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000015 /* Reminders.swift */; };
+		B00000000000000000000013 /* WidgetFeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000016 /* WidgetFeed.swift */; };
+		B00000000000000000000014 /* NearMe.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000017 /* NearMe.swift */; };
+		B00000000000000000000015 /* WidgetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000019 /* WidgetStore.swift */; };
+		B00000000000000000000016 /* WidgetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000019 /* WidgetStore.swift */; };
+		B00000000000000000000017 /* ONsiteWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000020 /* ONsiteWidget.swift */; };
+		B00000000000000000000018 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000002 /* Localizable.strings */; };
+		B00000000000000000000019 /* ONsiteWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F00000000000000000000025 /* ONsiteWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D00000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 900000000000000000000002 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 900000000000000000000003;
+			remoteInfo = ONsiteWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		800000000000000000000005 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B00000000000000000000019 /* ONsiteWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		F00000000000000000000001 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
@@ -35,10 +67,28 @@
 		F00000000000000000000012 /* TabShell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabShell.swift; sourceTree = "<group>"; };
 		F00000000000000000000013 /* ParkMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParkMapView.swift; sourceTree = "<group>"; };
 		F00000000000000000000014 /* MapParks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapParks.swift; sourceTree = "<group>"; };
+		F00000000000000000000015 /* Reminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminders.swift; sourceTree = "<group>"; };
+		F00000000000000000000016 /* WidgetFeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetFeed.swift; sourceTree = "<group>"; };
+		F00000000000000000000017 /* NearMe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearMe.swift; sourceTree = "<group>"; };
+		F00000000000000000000018 /* ONsite.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ONsite.entitlements; sourceTree = "<group>"; };
+		F00000000000000000000019 /* WidgetStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetStore.swift; sourceTree = "<group>"; };
+		F00000000000000000000020 /* ONsiteWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ONsiteWidget.swift; sourceTree = "<group>"; };
+		F00000000000000000000021 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F00000000000000000000022 /* ONsiteWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ONsiteWidget.entitlements; sourceTree = "<group>"; };
+		F00000000000000000000023 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		F00000000000000000000024 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		F00000000000000000000025 /* ONsiteWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ONsiteWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		800000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		800000000000000000000007 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -52,6 +102,7 @@
 			isa = PBXGroup;
 			children = (
 				700000000000000000000002 /* App */,
+				700000000000000000000004 /* Widget */,
 				700000000000000000000003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -68,17 +119,34 @@
 				F00000000000000000000012 /* TabShell.swift */,
 				F00000000000000000000013 /* ParkMapView.swift */,
 				F00000000000000000000014 /* MapParks.swift */,
+				F00000000000000000000015 /* Reminders.swift */,
+				F00000000000000000000016 /* WidgetFeed.swift */,
+				F00000000000000000000017 /* NearMe.swift */,
 				F00000000000000000000005 /* Assets.xcassets */,
 				A00000000000000000000001 /* InfoPlist.strings */,
 				F00000000000000000000007 /* Info.plist */,
+				F00000000000000000000018 /* ONsite.entitlements */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		700000000000000000000004 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000020 /* ONsiteWidget.swift */,
+				F00000000000000000000019 /* WidgetStore.swift */,
+				A00000000000000000000002 /* Localizable.strings */,
+				F00000000000000000000021 /* Info.plist */,
+				F00000000000000000000022 /* ONsiteWidget.entitlements */,
+			);
+			path = Widget;
 			sourceTree = "<group>";
 		};
 		700000000000000000000003 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				F00000000000000000000010 /* ONsite.app */,
+				F00000000000000000000025 /* ONsiteWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -93,16 +161,35 @@
 				800000000000000000000001 /* Sources */,
 				800000000000000000000002 /* Frameworks */,
 				800000000000000000000003 /* Resources */,
+				800000000000000000000005 /* Embed Foundation Extensions */,
 				800000000000000000000004 /* Bundle Web App */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				E00000000000000000000001 /* PBXTargetDependency */,
 			);
 			name = ONsite;
 			productName = ONsite;
 			productReference = F00000000000000000000010 /* ONsite.app */;
 			productType = "com.apple.product-type.application";
+		};
+		900000000000000000000003 /* ONsiteWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C00000000000000000000009 /* Build configuration list for PBXNativeTarget "ONsiteWidget" */;
+			buildPhases = (
+				800000000000000000000006 /* Sources */,
+				800000000000000000000007 /* Frameworks */,
+				800000000000000000000008 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ONsiteWidget;
+			productName = ONsiteWidget;
+			productReference = F00000000000000000000025 /* ONsiteWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -115,6 +202,9 @@
 				LastUpgradeCheck = 1500;
 				TargetAttributes = {
 					900000000000000000000001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					900000000000000000000003 = {
 						CreatedOnToolsVersion = 15.0;
 					};
 				};
@@ -134,6 +224,7 @@
 			projectRoot = "";
 			targets = (
 				900000000000000000000001 /* ONsite */,
+				900000000000000000000003 /* ONsiteWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -145,6 +236,14 @@
 			files = (
 				B00000000000000000000005 /* Assets.xcassets in Resources */,
 				B00000000000000000000007 /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		800000000000000000000008 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00000000000000000000018 /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -186,10 +285,31 @@
 				B00000000000000000000009 /* TabShell.swift in Sources */,
 				B00000000000000000000010 /* ParkMapView.swift in Sources */,
 				B00000000000000000000011 /* MapParks.swift in Sources */,
+				B00000000000000000000012 /* Reminders.swift in Sources */,
+				B00000000000000000000013 /* WidgetFeed.swift in Sources */,
+				B00000000000000000000014 /* NearMe.swift in Sources */,
+				B00000000000000000000015 /* WidgetStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		800000000000000000000006 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00000000000000000000016 /* WidgetStore.swift in Sources */,
+				B00000000000000000000017 /* ONsiteWidget.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E00000000000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 900000000000000000000003 /* ONsiteWidget */;
+			targetProxy = D00000000000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		A00000000000000000000001 /* InfoPlist.strings */ = {
@@ -199,6 +319,15 @@
 				F00000000000000000000009 /* fr */,
 			);
 			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000002 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				F00000000000000000000023 /* en */,
+				F00000000000000000000024 /* fr */,
+			);
+			name = Localizable.strings;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */
@@ -329,14 +458,16 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/ONsite.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = App/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "ON site";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Add photos of a campsite to your journal.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Find the provincial parks closest to you. Your location stays on this device.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Save campsite photos to your photo library when you choose to.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Pick campsite photos from your library for your journal.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -347,7 +478,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = ca.katsuma.onsite;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -361,14 +492,16 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/ONsite.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = App/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "ON site";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Add photos of a campsite to your journal.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Find the provincial parks closest to you. Your location stays on this device.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Save campsite photos to your photo library when you choose to.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Pick campsite photos from your library for your journal.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -379,9 +512,61 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = ca.katsuma.onsite;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C00000000000000000000007 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Widget/ONsiteWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "ON site";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = ca.katsuma.onsite.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C00000000000000000000008 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Widget/ONsiteWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "ON site";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = ca.katsuma.onsite.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -405,6 +590,15 @@
 			buildConfigurations = (
 				C00000000000000000000003 /* Debug */,
 				C00000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C00000000000000000000009 /* Build configuration list for PBXNativeTarget "ONsiteWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C00000000000000000000007 /* Debug */,
+				C00000000000000000000008 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
