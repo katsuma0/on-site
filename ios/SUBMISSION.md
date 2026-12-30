@@ -1,7 +1,7 @@
 # Submitting ON site to the App Store
 
 Everything App Store Connect will ask for, with the answer already worked
-out and checked against the app as it is in this repo (v1.1).
+out and checked against the app as it is in this repo (v1.2).
 
 Checked against the App Review Guidelines last updated 16 October 2026 and the
 Program License Agreement revised 13 October 2026. On the day you submit,
@@ -15,10 +15,10 @@ paste it as it is.
 
 Done in the repo:
 
-- Version 1.1, build 3, the same in the app and its widget.
+- Version 1.2, build 4, the same in the app and its widget.
   `MARKETING_VERSION` matches `APP_VERSION` in `app.js`, and
   `node tools/check.js` fails if they ever drift.
-- New in 1.1: trips with a booking reminder and a packing list, site tags, a
+- New since 1.0: trips with a booking reminder and a packing list, site tags, a
   park filter, a booking shortlist, friends' ratings, search in your notes,
   Near me on the map, and a Home Screen and Lock Screen widget. The Swift for
   these was written without a Mac, so build it and go through section 3
@@ -69,7 +69,7 @@ Connect, take screenshots, submit. The checklist at the end has every step.
 | Bundle ID | `ca.katsuma.onsite` (fixed forever after the first upload) |
 | Widget bundle ID | `ca.katsuma.onsite.widget` |
 | App Group | `group.ca.katsuma.onsite`, shared by the app and the widget |
-| Version / build | `MARKETING_VERSION = 1.1`, `CURRENT_PROJECT_VERSION = 3`, on both targets |
+| Version / build | `MARKETING_VERSION = 1.2`, `CURRENT_PROJECT_VERSION = 4`, on both targets |
 | Minimum iOS | 17.0 |
 | Devices | iPhone and iPad (`TARGETED_DEVICE_FAMILY = 1,2`) |
 | iPhone orientation | Portrait. iPad: all four. |
@@ -194,9 +194,9 @@ Apps, then the plus button, then New App.
 | SKU | `onsite-ios` |
 | User access | Full access |
 
-If 1.0 is already on the store, add a new version, **1.1**, and use the
+If 1.0 is already on the store, add a new version, **1.2**, and use the
 What's New text below. If it is not, rename the version on the record to
-**1.1** and attach the 1.1 build; if an earlier build is in review, remove it
+**1.2** and attach the 1.2 build; if an earlier build is in review, remove it
 first (App Review, then the submission, then Remove).
 
 ### App Information
@@ -280,12 +280,12 @@ text sizes stop well short of the 200% Apple asks for.
 Walk the campground, rate each site out of five, and next year you will know which one to book.
 ```
 
-**Description** (2,148 of 4,000):
+**Description** (2,142 of 4,000):
 
 ```text
 Choosing a campsite you have never seen is a gamble. Some are lovely, some back onto the road, and a year later you cannot remember which was which. ON site is the notebook for that.
 
-Walk a campground and rate each site out of five. Tag it quiet, shady or close to the water, add a note or a photo, and mark the ones worth booking again. You can rate the campgrounds, the trails and the park itself too.
+Walk a campground and rate each site out of five. Tag it private, waterfront or roomy, add a note or a photo, and mark the ones worth booking again. You can rate the campgrounds, the trails and the park itself too.
 
 Then plan the next one. Pick a park and a date, and the app shows the morning booking opens, reminds you that day, keeps a shortlist of your best sites for when one is taken, and holds the packing list.
 
@@ -324,9 +324,9 @@ provincial,camping,campground,ratings,journal,offline,trails,tent,trailer,notes,
 | --- | --- |
 | Support URL | `https://katsuma.ca/support.html` |
 | Marketing URL | `https://katsuma.ca/projects/on-site/` (optional) |
-| Version | `1.1` |
+| Version | `1.2` |
 | Copyright | `2026 Katsuma Onishi` (no ©; Apple adds it. Use your legal name.) |
-| Build | The 1.1 build you tested through TestFlight |
+| Build | The 1.2 build you tested through TestFlight |
 | Sign-in required | Unticked |
 | Contact | Your name, an email you check, and a phone number as `+1 ...` |
 | Version release | **Manually release this version** |
@@ -339,7 +339,7 @@ Plan the next trip, not just remember the last one.
 • Trips: pick a park and a date, see the morning booking opens, and get a reminder
 • A packing list for tents or trailers
 • A shortlist of your best sites, for when your first pick is taken
-• Tags for a site: quiet, shady, close to the water and more
+• Tags for a site: private, waterfront, near a washroom, flat or roomy
 • Filter parks by what they have
 • Swap ratings with the friends you camp with
 • Search your own notes
@@ -462,7 +462,7 @@ the iOS 27.1 SDK or later.
 
 ## 10. Submit, then release
 
-1. On the version page, check the build is the 1.1 one you tested, the
+1. On the version page, check the build is the 1.2 one you tested, the
    contact details are current and the notes are pasted.
 2. Open https://katsuma.ca/privacy.html, https://katsuma.ca/support.html and
    the marketing page on your phone over cellular, to be sure they load.
@@ -480,7 +480,7 @@ the iOS 27.1 SDK or later.
 - [ ] Your current journal exported, ready to import into the app
 - [ ] Signing team chosen on both targets, App Group registered; User Script
       Sandboxing still off
-- [ ] https://katsuma.ca/privacy.html updated for 1.1
+- [ ] https://katsuma.ca/privacy.html updated for 1.2
 - [ ] Device test list in section 3 passed on iPhone (and iPad)
 - [ ] Archive contains `Web/index.html`; validated and uploaded
 - [ ] TestFlight build passes the same list

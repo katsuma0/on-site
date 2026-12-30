@@ -55,7 +55,7 @@ katsuma.ca/on-fishing. on-wildlife is not active.
   everything touchable, haptics on meaningful taps, and never enough bounce
   to show an edge behind a page.
 
-## 3. What is in the app (v1.1)
+## 3. What is in the app (v1.2)
 
 - **Parks:** every park A to Z with a letter rail, a region filter, a filter
   for what a park has (showers, a pet beach, electrical sites), and one search
@@ -66,8 +66,8 @@ katsuma.ca/on-fishing. on-wildlife is not active.
   wishlist, top sites, stats (once something is rated), trails, and About:
   the blurb, facilities, fishing (with a link to on-fishing for the zone) and
   the official park page. Favourite pill, and a reset row for that park.
-- **Rating sheet:** 0 to 5, Wishlist, Trailer site, tags (quiet, shady, near
-  water and so on), then "Add a note or
+- **Rating sheet:** 0 to 5, Wishlist, Trailer site, five small tag logos
+  (private, waterfront, near a washroom, flat, roomy), then "Add a note or
   photo" with the camera or the photo library. Typing stays above the
   keyboard. A share button at the bottom left sends the rating as a line of
   text (park, campground, site, score) through the iOS share sheet.
@@ -150,7 +150,8 @@ submitted: a native Liquid Glass tab bar, Apple Maps with every park, the
 look of iOS, no Profile, and the ON site logo as its icon.
 1.1 adds trips and booking reminders, the packing list, tags, the park
 filter, the shortlist, friends' ratings, note search, Near me and the widget.
-Its Swift has not been built in Xcode yet, so that comes first.
+1.2 cuts the tags to five, drawn as logos.
+The Swift has not been built in Xcode yet, so that comes first.
 
 Everything that can be done in the repo is done: Home Screen search, French
 throughout (permission prompts included), accurate privacy, terms and

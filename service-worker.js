@@ -1,5 +1,5 @@
 /* on-camp, offline service worker */
-const CACHE = 'scout-v1003';
+const CACHE = 'scout-v1004';
 const CORE = [
   './',
   './index.html',
