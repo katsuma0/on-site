@@ -51,7 +51,7 @@ function sitesOf(pid,cg){
 /* ================= state ================= */
 let state={site:{},campground:{},trail:{}};
 const KEY='ontario-scout-v2';
-var APP_VERSION='1.1';
+var APP_VERSION='1.2';
 /* true inside the iPhone app: Bridge.swift sets window.Capacitor before this file runs */
 var IN_APP=!!window.Capacitor;
 
@@ -224,8 +224,7 @@ var FR={
   'trailer marks removed':'marques pour roulottes retirées','trailer mark removed':'marque pour roulottes retirée',
   'Undo':'Annuler','Undone.':'Annulé.','trailer mark':'marque pour roulottes','trailer marks':'marques pour roulottes',
   /* tags */
-  'Tags':'Étiquettes','Shady':'Ombragé','Sunny':'Ensoleillé','Quiet':'Calme','Flat':'Plat','Roomy':'Spacieux',
-  'Near water':'Près de l’eau','Near washrooms':'Près des toilettes','Noisy':'Bruyant','Buggy':'Moustiques','Sloped':'En pente','Muddy':'Boueux',
+  'Tags':'Étiquettes','Flat':'Plat','Roomy':'Spacieux','Waterfront':'Riverain','Near washroom':'Près des toilettes','Washroom':'Toilettes',
   'tagged site':'emplacement étiqueté','tagged sites':'emplacements étiquetés',
   /* what a park has */
   'Filter':'Filtrer','What the park has':'Ce que le parc offre','Ways to camp':'Façons de camper','Comforts':'Commodités',
@@ -1238,7 +1237,7 @@ function siteNav(dir){ if(_sheetBusy||!canSiteNav(dir)) return; if(typeof buzz==
   function clampRot(d){ let r=d/22; if(r>MAXROT) r=MAXROT; if(r<-MAXROT) r=-MAXROT; return r; }
   pane.addEventListener('touchstart',function(e){
     tracking=false; if(_sheetBusy||cur.type!=='site'||e.touches.length!==1) return;
-    if(e.target.closest('textarea,input,a,.tagstrip')) return;   /* the tags scroll sideways on their own */
+    if(e.target.closest('textarea,input,a')) return;
     if(siteSeqInfo().seq.length<2) return;
     if(_springAnim){ _springAnim.cancel(); }   /* re-grab mid-snap-back */
     sx=e.touches[0].clientX; sy=e.touches[0].clientY; dx=0; vel=0; lastX=sx; lastT=Date.now();
@@ -1896,7 +1895,7 @@ function jfFiltersHtml(){
       +chip('data-jtog','want','<span class="wstar" aria-hidden="true">★</span> '+TL('Wishlist'),_jf.want)
       +chip('data-jtog','notes',TL('Notes'),_jf.notes)+chip('data-jtog','photos',TL('Photos'),_jf.photos)+'</div></div>'
     +(tags.length?'<div class="jf-row"><span class="jf-label" id="jfTagL">'+TL('Tags')+'</span><div class="jf-chips" role="group" aria-labelledby="jfTagL">'
-      +tags.map(function(t){ return chip('data-jtag',t,tagLabel(t),_jf.tags.indexOf(t)>=0); }).join('')+'</div></div>':'')
+      +tags.map(function(t){ return chip('data-jtag',t,tagSvg(t)+' '+tagLabel(t),_jf.tags.indexOf(t)>=0); }).join('')+'</div></div>':'')
     +'<div class="jf-row"><span class="jf-label" id="jfSortL">'+TL('Sort')+'</span><div class="jf-chips" role="group" aria-labelledby="jfSortL">'
       +sorts.map(function(o){ return chip('data-jsort',o[0],o[1],_jf.sort===o[0]); }).join('')+'</div></div>'
     +'</div>'; }
@@ -1954,7 +1953,7 @@ function renderJournal(){ var box=document.getElementById('journalBody'); if(!bo
   function rowHtml(en){ var col=(en.score!=null)?scoreColor(en.score):null, glyphs=(en.photo?PHOTO_G:'');
     return '<button class="ios-row ios-row--plain jrow" type="button" data-key="'+en.k.replace(/"/g,'&quot;')+'" data-type="'+en.type+'">'
       +'<span class="ios-row-body"><span class="ios-row-title">'+(en.want?'<span class="wstar" aria-hidden="true">★</span><span class="sr-only">'+TL('Wishlist')+', </span>':'')+en.title+'</span>'
-      +'<span class="ios-row-sub">'+[en.sub].concat(en.trailer?[TL('Trailer site')]:[],(en.tags||[]).map(tagLabel)).filter(Boolean).join(' · ')+'</span></span>'
+      +subWithTags([en.sub].concat(en.trailer?[TL('Trailer site')]:[]).filter(Boolean).join(' · '),en.tags)+'</span>'
       +(glyphs?'<span class="j-glyphs">'+glyphs+'</span>':'')
       +(col?'<span class="tr-rate rated" style="background:'+col+'">'+en.score+'/5</span>':'')
       +'</button>'; }
@@ -2017,27 +2016,32 @@ function renderJournal(){ var box=document.getElementById('journalBody'); if(!bo
    ===================================================================== */
 
 /* ---- site tags: why a site scored what it did, one tap each ---- */
-var SITE_TAGS={shady:'Shady',sunny:'Sunny',private:'Private',quiet:'Quiet',flat:'Flat',roomy:'Roomy',water:'Near water',
-  washrooms:'Near washrooms',noisy:'Noisy',buggy:'Buggy',sloped:'Sloped',muddy:'Muddy'};
+/* id: the full name, then the word under its logo when that is shorter. The
+   ids are stored with the ratings, so they never change. */
+var SITE_TAGS={private:['Private'],water:['Waterfront'],washrooms:['Near washroom','Washroom'],flat:['Flat'],roomy:['Roomy']};
 var TAG_IDS=Object.keys(SITE_TAGS);
-function tagLabel(id){ return TL(SITE_TAGS[id]||id); }
-/* always in the order above, whatever order they were tapped in */
+function tagLabel(id){ return TL((SITE_TAGS[id]||[id])[0]); }
+function tagSvg(id){ return '<svg aria-hidden="true"><use href="assets/icons.svg#tag-'+id+'"/></svg>'; }
+/* the logos alone, for a row; a screen reader still hears the names */
+function tagIcons(list){ return list&&list.length?'<span class="tagicons" role="img" aria-label="'+esc(list.map(tagLabel).join(', '))+'">'+list.map(tagSvg).join('')+'</span>':''; }
+/* a row's second line: words that shorten, then the logos, which never do */
+function subWithTags(text,list){ return list&&list.length?'<span class="ios-row-sub withtags">'+(text?'<span class="subtext">'+text+'</span><span aria-hidden="true">\u00b7</span>':'')+tagIcons(list)+'</span>':'<span class="ios-row-sub">'+text+'</span>'; }
+/* always in the order above, whatever order they were tapped in; a tag that
+   is no longer on the list is left out */
 function cleanTags(list){ return Array.isArray(list)?TAG_IDS.filter(function(t){ return list.indexOf(t)>=0; }):[]; }
 function tagsOf(k){ var e=(state.site||{})[k]; return e?cleanTags(e.tags):[]; }
-/* one strip that scrolls sideways, so the rating row stays under the thumb;
-   the tags a site already has come first */
+/* five small logos in one row, always in the same place */
 function paintTags(){ var box=document.getElementById('tagStrip'); if(!box) return;
   box.hidden=cur.type!=='site'; if(box.hidden) return;
-  var on=tagsOf(cur.k), rest=TAG_IDS.filter(function(t){ return on.indexOf(t)<0; });
-  box.innerHTML=on.concat(rest).map(function(t){ var is=on.indexOf(t)>=0;
-    return '<button class="fchip'+(is?' on':'')+'" type="button" data-tag="'+t+'" aria-pressed="'+is+'"><span class="fct">'+tagLabel(t)+'</span></button>'; }).join('');
-  box.scrollLeft=0; }
+  var on=tagsOf(cur.k);
+  box.innerHTML=TAG_IDS.map(function(t){ var d=SITE_TAGS[t];
+    return '<button class="tagbtn" type="button" data-tag="'+t+'" aria-pressed="'+(on.indexOf(t)>=0)+'" aria-label="'+tagLabel(t)+'">'+tagSvg(t)+'<span>'+TL(d[1]||d[0])+'</span></button>'; }).join(''); }
 (function(){ var box=document.getElementById('tagStrip'); if(!box) return;
   box.addEventListener('click',function(ev){ var b=ev.target.closest('[data-tag]'); if(!b||cur.type!=='site') return;
     var e=ensure(), t=b.dataset.tag, list=cleanTags(e.tags), i=list.indexOf(t);
     if(i>=0) list.splice(i,1); else list.push(t);
     if(list.length) e.tags=cleanTags(list); else { delete e.tags; if(emptyShell(e)) delete state.site[cur.k]; }
-    b.classList.toggle('on',i<0); b.setAttribute('aria-pressed',String(i<0));
+    b.setAttribute('aria-pressed',String(i<0));
     afterChange(); updateFootAll(); }); })();
 
 /* ---- dates: plain yyyy-mm-dd strings, always the reader's own calendar ---- */
@@ -2156,8 +2160,8 @@ function renderFriends(){ var box=document.getElementById('friendsBody'); if(!bo
 function paintFacts(){ var box=document.getElementById('siteFacts'); if(!box) return; var h='';
   if(cur.type==='site') allTrips().filter(function(t){ return t.from<=todayIso()&&t.site&&keyOf(t.pid,t.cg,t.site)===cur.k; }).forEach(function(t){
     h+='<div class="fact"><svg aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg><div>'+TL('Stayed here')+' '+esc(fmtRange(t.from,t.to))+'</div></div>'; });
-  friendsFor(cur.type,cur.k).forEach(function(f){ var bits=f.t.map(tagLabel); if(f.w) bits.unshift(TL('Wishlist'));
-    h+='<div class="fact"><svg aria-hidden="true"><use href="assets/icons.svg#users"/></svg><div><b>'+esc(f.name)+'</b>'+(bits.length?' \u00b7 '+bits.join(' \u00b7 '):'')+(f.n?'<p>'+esc(f.n)+'</p>':'')+'</div>'
+  friendsFor(cur.type,cur.k).forEach(function(f){ var bits=f.w?[TL('Wishlist')]:[];
+    h+='<div class="fact"><svg aria-hidden="true"><use href="assets/icons.svg#users"/></svg><div><b>'+esc(f.name)+'</b>'+(bits.length?' \u00b7 '+bits.join(' \u00b7 '):'')+(f.t.length?' \u00b7 '+tagIcons(f.t):'')+(f.n?'<p>'+esc(f.n)+'</p>':'')+'</div>'
       +(f.s!=null?'<span class="tr-rate rated" style="background:'+scoreColor(f.s)+'">'+f.s+'/5</span>':'')+'</div>'; });
   box.innerHTML=h; box.hidden=!h; }
 
@@ -2362,10 +2366,10 @@ function planPackView(){ var t=_plan.t, c=packCount(t), h='';
 function planShortView(){ var pid=_plan.pid, list=shortlist(pid), t=_plan.t;
   setPlanHead(PARK_BY_ID[pid].name+(t&&t.from?' \u00b7 '+fmtRange(t.from,t.to):''),TL('Booking shortlist'),{back:!!t});
   planBody.innerHTML='<p class="plan-lead">'+TL('Your wishlist first, then the sites rated 4 or 5, best first.')+'</p>'
-    +(list.length?'<div class="ios-group">'+list.map(function(x,i){ var bits=[x.cg].concat(tagsOf(x.k).map(tagLabel));
+    +(list.length?'<div class="ios-group">'+list.map(function(x,i){ var bits=[x.cg], tg=tagsOf(x.k);
       friendsFor('site',x.k).forEach(function(f){ if(f.s!=null) bits.push(f.name+' '+f.s+'/5'); });
       return '<button class="ios-row ios-row--plain" type="button" data-short="'+esc(x.k)+'"><span class="plan-rank tnum">'+(i+1)+'</span><span class="ios-row-body"><span class="ios-row-title">'
-        +(x.want?'<span class="wstar" aria-hidden="true">\u2605</span><span class="sr-only">'+TL('Wishlist')+', </span>':'')+TL('Site')+' '+esc(x.s)+'</span><span class="ios-row-sub wraps">'+esc(bits.join(' \u00b7 '))+'</span></span>'
+        +(x.want?'<span class="wstar" aria-hidden="true">\u2605</span><span class="sr-only">'+TL('Wishlist')+', </span>':'')+TL('Site')+' '+esc(x.s)+'</span><span class="ios-row-sub wraps">'+esc(bits.join(' \u00b7 '))+(tg.length?' \u00b7 '+tagIcons(tg):'')+'</span></span>'
         +(x.own!=null?'<span class="tr-rate rated" style="background:'+scoreColor(x.own)+'">'+x.own+'/5</span>':'')+'</button>'; }).join('')+'</div>'
       :'<p class="plan-lead">'+TL('Star a site or rate one 4 or 5 and it shows up here.')+'</p>');
   planBody.querySelectorAll('[data-short]').forEach(function(b){ b.addEventListener('click',function(){ closePlan(); openSiteAnywhere(b.dataset.short); }); });

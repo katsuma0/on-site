@@ -52,7 +52,7 @@ before a big change.
    the widget: four places).
 3. Bump `CACHE` in `service-worker.js` to `scout-v` plus the version as
    major × 1000 + minor, plus 2 (0.239 went with `scout-v241`, 1.0 goes with
-   `scout-v1002`, 1.1 with `scout-v1003`).
+   `scout-v1002`, 1.2 with `scout-v1004`).
 4. Add one `.verline` at the top of the Versions sheet in `index.html`: one
    line, plain words, milestones only.
 5. `node tools/check.js` must print ALL CHECKS PASSED. It enforces 1 to 3,
@@ -179,8 +179,11 @@ Parks.
   the web. The sheet always says to check the official site.
 - The shortlist (`shortlist()`) is wishlist sites, then your best scores, then
   friends' picks. It shares as plain text.
-- Site tags (`SITE_TAGS`) are a fixed list of facts about a site, on the
-  rating sheet and in the Journal's filters. Never stars, never colours.
+- Site tags (`SITE_TAGS`) are five facts about a site and no more: private,
+  waterfront, near a washroom, flat, roomy. The rating sheet shows them as one
+  row of small logos (`#tag-*` in `icons.svg`) over a short word; rows show
+  the logos alone (`tagIcons`); shared text uses the words. Never stars,
+  never colours. The ids are stored, so never rename them.
 - Friends' ratings come and go as a file under More. They show as a dot on the
   chip and a line on the rating sheet, and never touch your own scores,
   progress or averages. Everything in such a file is untrusted: `readRatings`
@@ -227,6 +230,8 @@ Parks.
 
 ## Skipped or declined (do not re-suggest)
 
+- More site tags (shady, sunny, quiet, noisy, buggy, sloped and muddy were
+  removed in 1.2).
 - Maps on the web version (removed in v0.234), driving times, park themes and
   unlockables, sample or dummy data, the dedication page, the bear report
   (the on-wildlife app is not active), sharing review cards as images (a

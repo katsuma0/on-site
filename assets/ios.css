@@ -2151,11 +2151,11 @@ html.native-tabs body:has(> .ios-tabbar) {
 :root .ios-row:active, :root .ctx-item:active { transition: none; }
 /* buttons spring: down quickly, back with a little overshoot */
 :root :is(.fchip, .chip, .seg-opt, .segmented > button, .btn-share, .pa-btn, .want-btn, .cg-rate, .favpill, .official, .fmz,
-  .btn-clear, .btn-done, .btn-all, .foot-share, .site, .dot, .extra-toggle, .acct-back, .backbtn, .ios-glass-btn, .search-cancel, .jf-clear) {
+  .btn-clear, .btn-done, .btn-all, .foot-share, .site, .dot, .tagbtn, .extra-toggle, .acct-back, .backbtn, .ios-glass-btn, .search-cancel, .jf-clear) {
   transition: transform .45s var(--spring), background-color .2s, color .2s, box-shadow .2s;
 }
 :root :is(.fchip, .chip, .seg-opt, .segmented > button, .btn-share, .pa-btn, .want-btn, .cg-rate, .favpill, .official, .fmz,
-  .btn-clear, .btn-done, .btn-all, .foot-share, .site, .dot, .extra-toggle, .search-cancel):active {
+  .btn-clear, .btn-done, .btn-all, .foot-share, .site, .dot, .tagbtn, .extra-toggle, .search-cancel):active {
   transform: scale(.94); transition: transform .12s ease-out;
 }
 
@@ -2263,15 +2263,25 @@ a.ios-row { text-decoration: none; }
 /* the Journal's two halves */
 #journalSeg { margin: 8px 0 var(--stack); }
 
-/* site tags: one line that scrolls sideways to the sheet's edges */
-.tagstrip {
-  display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain;
-  margin: 6px 0 0; padding: 8px 0;
-  scrollbar-width: none; touch-action: pan-x;
+/* site tags: five small logos in one row, each over its name like a tab bar */
+.tagrow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 14px 0 0; }
+.tagrow[hidden], .facts[hidden] { display: none; }
+.tagbtn {
+  appearance: none; border: 0; cursor: pointer; font: inherit; min-width: 0; min-height: var(--ctl);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  padding: 8px 0 7px; border-radius: var(--r-sm); background: var(--card); color: var(--label-2);
+  /* five across has to fit the narrowest phone at the largest text size */
+  font-size: max(var(--fs-tab), min(var(--fs-caption2), 2.8vw)); line-height: var(--lh-caption2); font-weight: 500;
 }
-.tagstrip::-webkit-scrollbar { display: none; }
-.tagstrip[hidden], .facts[hidden] { display: none; }
-.tagstrip .fchip { flex: none; font-size: var(--fs-footnote); }
+.tagbtn svg { width: 22px; height: 22px; flex: none; }
+.tagbtn span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tagbtn[aria-pressed="true"] { background: var(--tint-fill); color: var(--on-tint); }
+/* the same logos, small, wherever a tagged site is listed */
+.tagicons { display: inline-flex; align-items: center; gap: 6px; flex: none; vertical-align: -3px; color: var(--label-2); }
+.tagicons svg { width: 15px; height: 15px; flex: none; }
+.withtags { display: flex; align-items: center; gap: 5px; }
+.withtags .subtext { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-jtag] svg { width: 15px; height: 15px; margin-right: 3px; vertical-align: -3px; }
 
 /* what the sheet already knows: your stays, your friends' scores */
 .facts { margin-top: 8px; background: var(--card); border-radius: var(--r-sm); }
